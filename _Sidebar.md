@@ -1,4 +1,5 @@
-### PowerAuth 2.0 Specification
+**PowerAuth 2.0 Specification**
+
 - Basic definitions
 - Activation
 - Key Derivation
