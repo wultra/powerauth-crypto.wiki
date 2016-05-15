@@ -6,13 +6,12 @@ A typical use-case for PowerAuth 2.0 protocol would be assuring the security of 
 
 ## PowerAuth 2.0 Specification
 
-- [Basic definitions](https://github.com/lime-company/lime-security-powerauth/blob/master/powerauth-docs/source/definitions.md)
-- [Activation](https://github.com/lime-company/lime-security-powerauth/blob/master/powerauth-docs/source/activation.md)
-- [Key Derivation](https://github.com/lime-company/lime-security-powerauth/blob/master/powerauth-docs/source/key-derivation.md)
-- [Computing and Validating Signatures](https://github.com/lime-company/lime-security-powerauth/blob/master/powerauth-docs/source/signatures.md)
-- [Standard RESTful API](https://github.com/lime-company/lime-security-powerauth/blob/master/powerauth-docs/source/api.md)
-- [Implementation notes](https://github.com/lime-company/lime-security-powerauth/blob/master/powerauth-docs/source/notes.md)
-
+- [[Basic definitions|Basic-definitions]]
+- [[Activation|Activation]]
+- [[Key Derivation|Key-derivation]]
+- [[Computing and Validating Signatures|Computing-and-validating-signatures]]
+- [[Standard RESTful API|Standard-restful-api]]
+- [[Implementation notes|Implementation-notes]]
 
 ## Deployment tutorials
 
