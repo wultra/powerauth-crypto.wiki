@@ -1,5 +1,3 @@
-# Deploying PowerAuth 2.0 Standard RESTful API
-
 This chapter explains how to deploy PowerAuth 2.0 Standard RESTful API.
 
 PowerAuth 2.0 Standard RESTful API is a Java EE application (packaged as an executable WAR file) responsible for exposing the [[RESTful API according to the specification|Standard-RESTful-API]]. It exposes services for end-user applications (PowerAuth 2.0 Clients), such as the mobile banking app or mobile token app.
