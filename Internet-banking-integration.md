@@ -27,7 +27,7 @@ To add a PowerAuth support in your application, add Maven dependency for PowerAu
 </dependency>
 ```
 
-To read about PowerAuth project Maven modules, visit [Maven modules](https://github.com/lime-company/lime-security-powerauth/blob/master/powerauth-docs/source/maven-modules.md) documentation.
+To read about PowerAuth project Maven modules, visit [[Maven modules|Maven-modules]] documentation.
 
 ### Configure PowerAuth SOAP Service
 
