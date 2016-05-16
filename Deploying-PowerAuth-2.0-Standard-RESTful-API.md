@@ -2,7 +2,7 @@
 
 This chapter explains how to deploy PowerAuth 2.0 Standard RESTful API.
 
-PowerAuth 2.0 Standard RESTful API is a Java EE application (packaged as an executable WAR file) responsible for exposing the [RESTful API according to the specification](https://github.com/lime-company/lime-security-powerauth/blob/master/powerauth-docs/source/api.md). It exposes services for end-user applications (PowerAuth 2.0 Clients), such as the mobile banking app or mobile token app.
+PowerAuth 2.0 Standard RESTful API is a Java EE application (packaged as an executable WAR file) responsible for exposing the [[RESTful API according to the specification|Standard-RESTful-API]]. It exposes services for end-user applications (PowerAuth 2.0 Clients), such as the mobile banking app or mobile token app.
 
 You can use this application in case you need to use PowerAuth 2.0 with application that cannot integrate with PowerAuth 2.0 Security Spring libraries.
 
