@@ -1,5 +1,3 @@
-# SOAP service methods
-
 This is a reference documentation of the methods published by the PowerAuth 2.0 Server SOAP service. It reflects the SOAP service methods as they are defined in the [WSDL file](https://github.com/lime-company/lime-security-powerauth/blob/master/powerauth-java-client/src/main/resources/soap/wsdl/service.wsdl).
 
 Following methods are published using the service:
