@@ -1,28 +1,26 @@
-# Deploying PowerAuth 2.0 Server
-
 This chapter explains how to deploy PowerAuth 2.0 Server.
 
 PowerAuth 2.0 Server is a Java EE application (packaged as an executable WAR file) responsible for the PowerAuth 2.0 server-side cryptography implementation and data persistence. It exposes SOAP and RESTful API for the integrating applications (not end-user applications!), such as the internet banking or mobile banking API.
 
-## Downloading PowerAuth 2.0 Server WAR
+# Downloading PowerAuth 2.0 Server WAR
 
 You can download the latest `powerauth-java-server.war` at the releases page:
 
 - https://github.com/lime-company/lime-security-powerauth/releases
 
-## Adding database connector on classpath
+# Adding database connector on classpath
 
 PowerAuth 2.0 Server supports any JPA 2.0 compatible database engine. In order for the database connectivity to work, you need to add appropriate DB client libraries on your classpath.
 
 For example, when using MySQL with Tomcat, make sure to add `mysql-connector-java-${VERSION}.jar` to the `${CATALINA_HOME}/lib` folder (server restart will be required).
 
-## Creating the database schema
+# Creating the database schema
 
 In order for the PowerAuth 2.0 Server to work, you need to have a correct schema in the database. To create the correct database schema, execute these SQL scripts for your database engine (MySQL is used by default):
 
 - [Default SQL Database Schema](https://github.com/lime-company/lime-security-powerauth/tree/master/powerauth-docs/sql)
 
-## Connecting PowerAuth 2.0 Server to database
+# Connecting PowerAuth 2.0 Server to database
 
 The default database connectivity parameters in `powerauth-java-server.war` are following (MySQL defaults):
 
@@ -42,7 +40,7 @@ Note that some database engines (for example MySQL) let you specify the default 
 spring.jpa.properties.hibernate.default_schema=powerauth
 ```
 
-## PowerAuth 2.0 Server configuration
+# PowerAuth 2.0 Server configuration
 
 _(optional)_ Optionally, you may set up following properties in order to configure your PowerAuth 2.0 Server instance:
 
@@ -53,7 +51,7 @@ powerauth.service.applicationDisplayName=PowerAuth 2.0 Server
 
 These properties are returned when calling the `getSystemStatus` method of the SOAP interface.
 
-## Deploying PowerAuth 2.0 Server WAR file
+# Deploying PowerAuth 2.0 Server WAR file
 
 You can deploy PowerAuth 2.0 Server WAR into any Java EE container.
 
@@ -61,7 +59,7 @@ The default configuration works best with Apache Tomcat server running on defaul
 
 To deploy PowerAuth 2.0 Server to Apache Tomcat, simply copy the WAR file in your `webapps` folder or deploy it using the "Tomcat Web Application Manager" application (usually deployed on default Tomcat address `http://localhost:8080/manager`).
 
-## Deploying PowerAuth 2.0 Server outside the container
+# Deploying PowerAuth 2.0 Server outside the container
 
 You can also execute PowerAuth 2.0 Server WAR file directly using the following command:
 
@@ -71,7 +69,7 @@ java -jar powerauth-java-server.war
 
 _Note: You can overwrite the port using `-Dserver.port=8090` parameter to avoid port conflicts._
 
-## Generating your first application
+# Generating your first application
 
 In order to initialize the database with an application, call PowerAuth 2.0 Server endpoint:
 
