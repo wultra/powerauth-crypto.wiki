@@ -1,5 +1,3 @@
-# Development
-
 Project can be easily build using Maven with JDK 7 or 8.
 
 ```shell
