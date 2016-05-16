@@ -1,5 +1,3 @@
-# PowerAuth 2.0 Server Error Codes
-
 PowerAuth 2.0 Server may return following errors:
 
 | Error Code | Error Message | Note |
