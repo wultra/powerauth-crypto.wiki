@@ -117,4 +117,4 @@ $ curl -s -H "Content-Type: application/json" -X POST -d '{ "requestObject": { "
 
 You can then use these values in your PowerAuth 2.0 Client application. Read the tutorial to the reference client for more information:
 
-- [Using PowerAuth 2.0 Reference Client](https://github.com/lime-company/lime-security-powerauth/blob/master/powerauth-docs/source/tutorial/console-client-app.md)
+- [[Using PowerAuth 2.0 Reference Client|Using-PowerAuth-2.0-Reference-Client]]
