@@ -1,5 +1,3 @@
-# PowerAuth 2.0 Database Structure
-
 PowerAuth 2.0 Server uses a very simple database structure that can be recreated in any SQL database (in order to work with PowerAuth 2.0 Server, the database must be JPA ready).
 
 You can see the overall database schema in this [MySQL Workbench file](https://github.com/lime-company/lime-security-powerauth/blob/master/powerauth-docs/sql/mysql/mysql-workbench-model.mwb):
