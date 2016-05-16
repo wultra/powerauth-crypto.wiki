@@ -1,5 +1,3 @@
-# Using PowerAuth 2.0 Reference Client
-
 This brief chapter serves as a documentation of the reference PowerAuth 2.0 Client - a simple utility connecting to the standard RESTful API.
 
 ## Downloading PowerAuth 2.0 Reference Client
