@@ -1,5 +1,3 @@
-# Integrate PowerAuth 2.0 Server with an Internet banking server app
-
 This tutorial shows the way internet banking (or other "master front-end application") developers integrate with PowerAuth 2.0 Server. There are several tasks a master front-end application must usually perform:
 
 - **Activation initialization** - Application must be able to generate a new activation data, in order to allow PowerAuth 2.0 Client to start the activation flow.
