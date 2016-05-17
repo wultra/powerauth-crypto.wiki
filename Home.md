@@ -22,6 +22,7 @@ A typical use-case for PowerAuth 2.0 protocol would be assuring the security of 
 
 ## Integration tutorials
 
+- [[Overview of system integration|Integration-tutorials]]
 - [[Integrate PowerAuth 2.0 Server with a mobile banking server app|Mobile-Banking-API]]
 - [[Integrate PowerAuth 2.0 Server with an Internet banking server app|Internet-banking-integration]]
 
