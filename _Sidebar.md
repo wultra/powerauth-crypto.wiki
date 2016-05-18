@@ -5,7 +5,8 @@
 - [[Key Derivation|Key-derivation]]
 - [[Signatures|Computing-and-validating-signatures]]
 - [[Standard RESTful API|Standard-restful-api]]
-- [[Implementation notes|Implementation-notes]]
+- [[Implementation details|Implementation-notes]]
+- [[List of used keys|List-of-used-keys]]
 
 **Deployment tutorials**
 
