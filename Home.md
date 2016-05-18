@@ -11,7 +11,8 @@ A typical use-case for PowerAuth 2.0 protocol would be assuring the security of 
 - [[Key Derivation|Key-derivation]]
 - [[Computing and Validating Signatures|Computing-and-validating-signatures]]
 - [[Standard RESTful API|Standard-restful-api]]
-- [[Implementation notes|Implementation-notes]]
+- [[Implementation details|Implementation-notes]]
+- [[List of used keys|List-of-used-keys]]
 
 ## Deployment tutorials
 
