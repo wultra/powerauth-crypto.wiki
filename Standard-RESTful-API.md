@@ -22,6 +22,7 @@ PowerAuth 2.0 Client sends following data on the server:
 - `activationIdShort` - Represents an `ACTIVATION_ID_SHORT` value (first half of an activation code).
 - `applicationKey` - Represents an application with a given `APPLICATION_KEY` which should be entitled to complete the activation.
 - `activationNonce` - Represents an activation nonce, used as an IV for AES encryption.
+- `ephemeralPublicKey` - A technical component for AES encryption - a public component of the on-the-fly generated key pair.
 - `activationName` - Visual representation of the device, for example "Johnny's iPhone" or "Samsung Galaxy S".
 - `applicationSignature` - Signature using an application secret, to prove that the activation was completed using a given application.
 	- `SecretKey signatureKey = KeyConversion.secretKeyFromBytes(Base64.decode(APPLICATION_SECRET))`

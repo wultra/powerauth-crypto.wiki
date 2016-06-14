@@ -102,19 +102,24 @@ To describe the steps more precisely, the activation process is performed in fol
 	- `PrivateKey KEY_DEVICE_PRIVATE = keyPair.getPrivate()`
 	- `PublicKey KEY_DEVICE_PUBLIC = keyPair.getPublic()`
 
-1. PowerAuth 2.0 Client sends a request with an `ACTIVATION_ID_SHORT`, `ACTIVATION_NONCE` (used as an initialization vector for AES encryption) and `C_KEY_DEVICE_PUBLIC` to the PowerAuth 2.0 Server (via Intermediate Server Application). Request also contains an application signature `APPLICATION_SIGNATURE` computed using `APPLICATION_SECRET` and activation data.
+1. PowerAuth 2.0 Client sends a request with an `ACTIVATION_ID_SHORT`, `ACTIVATION_NONCE` (used as an initialization vector for AES encryption), `C_KEY_DEVICE_PUBLIC` to the PowerAuth 2.0 Server (via Intermediate Server Application) and `KEY_EPHEMERAL_PUBLIC` (used in AES encryption). Request also contains an application signature `APPLICATION_SIGNATURE` computed using `APPLICATION_SECRET` and activation data. Note that the device public key is encrypted twice: first with a secret key deduced from activation OTP `KEY_ENCRYPTION_OTP` and then using a secret key `EPH_KEY` deduced using ephemeral private key `KEY_EPHEMERAL_PRIVATE` and master public key `KEY_SERVER_MASTER_PUBLIC`.
 
+	- `KeyPair keyPair = KeyGenerator.randomKeyPair()`
+	- `PrivateKey KEY_EPHEMERAL_PRIVATE = keyPair.getPrivate()`
+	- `PublicKey KEY_EPHEMERAL_PUBLIC = keyPair.getPublic()`
+	- `SecretKey EPH_KEY = ECDH.phase(KEY_EPHEMERAL_PRIVATE, KEY_SERVER_MASTER_PUBLIC)`
 	- `SecretKey KEY_ENCRYPTION_OTP = PBKDF2.expand(ACTIVATION_OTP, ACTIVATION_ID_SHORT.getBytes("UTF-8"), 10 000)`
 	- `byte[] ACTIVATION_NONCE = Generator.randomBytes(16)`
 	- `byte[] keyPublicBytes = KeyConversion.getBytes(KEY_DEVICE_PUBLIC)`
-	- `byte[] C_KEY_DEVICE_PUBLIC = AES.encrypt(keyPublicBytes, ACTIVATION_NONCE, KEY_ENCRYPTION_OTP)`
+	- `byte[] C_KEY_DEVICE_PUBLIC = AES.encrypt(AES.encrypt(keyPublicBytes, ACTIVATION_NONCE, KEY_ENCRYPTION_OTP), ACTIVATION_NONCE, EPH_KEY)`
 	- `SecretKey signingKey = KeyConversion.secretKeyFromBytes(Base64.decode(APPLICATION_SECRET))`
 	- `byte[] APPLICATION_SIGNATURE = Mac.hmacSha256(signingKey, ACTIVATION_ID_SHORT + "&" + ACTIVATION_NONCE + "&" + C_KEY_DEVICE_PUBLIC + "&" + APPLICATION_KEY)`
 
 1. PowerAuth 2.0 Server verifies that the application signature matches expected application and if it does, it decrypts and stores the public key at given record (otherwise, the server returns a generic error).
 
 	- `SecretKey KEY_ENCRYPTION_OTP = PBKDF2.expand(ACTIVATION_OTP, ACTIVATION_ID_SHORT.getBytes("UTF-8"), 10 000)`
-	- `byte[] keyPublicBytes = AES.decrypt(C_KEY_DEVICE_PUBLIC, ACTIVATION_NONCE, KEY_ENCRYPTION_OTP)`
+	- `SecretKey EPH_KEY = ECDH.phase(KEY_SERVER_MASTER_PRIVATE, KEY_EPHEMERAL_PUBLIC)`
+	- `byte[] keyPublicBytes = AES.decrypt(AES.decrypt(C_KEY_DEVICE_PUBLIC, ACTIVATION_NONCE, KEY_ENCRYPTION_OTP), ACTIVATION_NONCE, EPH_KEY)`
 	- `PublicKey KEY_DEVICE_PUBLIC = KeyConversion.publicKeyFromBytes(keyPublicBytes)`
 
 1. PowerAuth 2.0 Server changes the record status to `OTP_USED`.
