@@ -78,6 +78,7 @@ After that, it proceeds with key derivation. See a separate chapter "PowerAuth K
         "activationIdShort": "XDA57-24TBC",
         "applicationKey": "UNfS0VZX3JhbmRvbQ==",
         "activationNonce": "hbmRvbQRUNESF9QVUJMSUNfS0VZX3J==",
+		"ephemeralPublicKey": "RvbQSF9QRUNEVUJMSUNfS0VZX3Jhbm==",
         "activationName": "My iPhone",
         "applicationSignature": "SF9QRUNEVUJMSUNfS0VZX3JhbmRvbQ==",
         "encryptedDevicePublicKey": "RUNESF9QVUJMSUNfS0VZX3JhbmRvbQ==",
