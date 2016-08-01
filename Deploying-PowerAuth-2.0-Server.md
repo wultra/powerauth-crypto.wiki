@@ -42,7 +42,7 @@ Note that some database engines (for example MySQL) let you specify the default 
 spring.jpa.properties.hibernate.default_schema=powerauth
 ```
 
-Some application servers, such as **WildFly** by JBoss, are very restrictive in class loading. As a result, you might get "Cannot load driver class: oracle.jdbc.driver.OracleDriver" errors despite the fact "the proper driver is on the server classpath":https://developer.jboss.org/wiki/DataSourceConfigurationInAS7. In order to workaround this issue in a clean fashion, you need to create a JNDI datasource (named for example `jdbc/powerauth`) and use it instead of JDBC properties - you must set these to empty values. This way, server smartly recognizes that the driver library must be loaded. To use JNDI configuration, set the system properties like so:
+Some application servers, such as **WildFly** by JBoss, are very restrictive in class loading. As a result, you might get "Cannot load driver class: oracle.jdbc.driver.OracleDriver" errors despite the fact [the proper driver is on the server classpath](https://developer.jboss.org/wiki/DataSourceConfigurationInAS7). In order to workaround this issue in a clean fashion, you need to create a JNDI datasource (named for example `jdbc/powerauth`) and use it instead of JDBC properties - you must set these to empty values. This way, server smartly recognizes that the driver library must be loaded. To use JNDI configuration, set the system properties like so:
 
 ```sh
 spring.datasource.url=
