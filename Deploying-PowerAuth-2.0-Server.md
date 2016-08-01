@@ -34,10 +34,23 @@ spring.jpa.hibernate.ddl-auto=none
 
 These parameters are of course only for the testing purposes, they are not suitable for production environment. They should be overridden for your production environment using a standard [Spring database connectivity related properties](https://docs.spring.io/spring-boot/docs/current/reference/html/boot-features-sql.html#boot-features-connect-to-production-database).
 
-Note that some database engines (for example MySQL) let you specify the default schema as a part of a URL. Other engines (for example Oracle) do not allow this. In order to specify the correct schema, you need to use following property:
+### Troubleshooting database connectivity
+
+Note that some database engines (for example MySQL) let you specify the default schema as a part of a URL. Other engines, for example **Oracle**, do not allow this. In order to specify the correct default schema, you need to use a following property:
 
 ```sh
 spring.jpa.properties.hibernate.default_schema=powerauth
+```
+
+Some application servers, such as **WildFly** by JBoss, are very restrictive in class loading. As a result, you might get "Cannot load driver class: oracle.jdbc.driver.OracleDriver" errors despite the fact "the proper driver is on the server classpath":https://developer.jboss.org/wiki/DataSourceConfigurationInAS7. In order to workaround this issue in a clean fashion, you need to create a JNDI datasource (named for example `jdbc/powerauth`) and use it instead of JDBC properties - you must set these to empty values. This way, server smartly recognizes that the driver library must be loaded. To use JNDI configuration, set the system properties like so:
+
+```sh
+spring.datasource.url=
+spring.datasource.username=
+spring.datasource.password=
+spring.datasource.driver-class-name=
+spring.jpa.hibernate.ddl-auto=none
+spring.datasource.jndi-name=java:/jdbc/powerauth
 ```
 
 ## PowerAuth 2.0 Server configuration
@@ -47,6 +60,7 @@ _(optional)_ Optionally, you may set up following properties in order to configu
 ```sh
 powerauth.service.applicationName=powerauth
 powerauth.service.applicationDisplayName=PowerAuth 2.0 Server
+powerauth.service.applicationEnvironment=
 ```
 
 These properties are returned when calling the `getSystemStatus` method of the SOAP interface.
