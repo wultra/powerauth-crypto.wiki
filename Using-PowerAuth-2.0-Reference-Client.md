@@ -94,7 +94,13 @@ Use the `prepare` method to activate a PowerAuth 2.0 Reference client by calling
 _Note: If a `--password` option is not provided, this method requires interactive console input of the password, in order to encrypt the knowledge related signature key._
 
 ```bash
-java -jar powerauth-java-cmd.jar --url "http://localhost:8080/powerauth-restful-server" --status-file "/tmp/pa_status.json" --config-file "/tmp/pamk.json" --method "prepare" --password "1234" --activation-code "F3CCT-FNOUS-GEVJF-O3HMV"
+java -jar powerauth-java-cmd.jar \
+    --url "http://localhost:8080/powerauth-restful-server" \
+    --status-file "/tmp/pa_status.json" \
+    --config-file "/tmp/pamk.json" \
+    --method "prepare" \
+    --password "1234" \
+    --activation-code "F3CCT-FNOUS-GEVJF-O3HMV"
 ```
 
 ### Get activation status
@@ -102,7 +108,11 @@ java -jar powerauth-java-cmd.jar --url "http://localhost:8080/powerauth-restful-
 Use the `status` method to get the activation status for the activation ID stored in the status file `/tmp/pa_status.json`, by calling the PowerAuth 2.0 Standard RESTful API endpoint `/pa/activation/status` hosted on root URL `http://localhost:8080/powerauth-restful-server`. Use master public key and application identifiers stored in the `/tmp/pamk.json` file.
 
 ```bash
-java -jar powerauth-java-cmd.jar --url "http://localhost:8080/powerauth-restful-server" --status-file "/tmp/pa_status.json" --config-file "/tmp/pamk.json" --method "status"
+java -jar powerauth-java-cmd.jar \
+    --url "http://localhost:8080/powerauth-restful-server" \
+    --status-file "/tmp/pa_status.json" \
+    --config-file "/tmp/pamk.json" \
+    --method "status"
 ```
 
 ### Remove the activation
@@ -112,7 +122,12 @@ Use the `remove` method to remove activation with an activation ID stored in the
 _Note: If a `--password` option is not provided, this method requires interactive console input of the password, in order to unlock the knowledge related signature key._
 
 ```bash
-java -jar powerauth-java-cmd.jar --url "http://localhost:8080/powerauth-restful-server" --status-file "/tmp/pa_status.json" --config-file "/tmp/pamk.json" --method "remove" --password "1234"
+java -jar powerauth-java-cmd.jar \
+    --url "http://localhost:8080/powerauth-restful-server" \
+    --status-file "/tmp/pa_status.json" \
+    --config-file "/tmp/pamk.json" \
+    --method "remove" \
+    --password "1234"
 ```
 
 ### Validate the signature
@@ -122,7 +137,15 @@ Use the `sign` method to verify a signature for given data using activation reco
 _Note: If a `--password` option is not provided, this method requires interactive console input of the password, in order to unlock the knowledge related signature key._
 
 ```bash
-java -jar powerauth-java-cmd.jar --url "http://localhost:8080/powerauth-restful-server/pa/signature/validate" --status-file "/tmp/pa_status.json" --config-file "/tmp/pamk.json" --method "sign" --http-method "POST"  --endpoint "/pa/signature/validate" --signature-type "possession_knowledge" --data-file "/tmp/request.json"
+java -jar powerauth-java-cmd.jar \
+    --url "http://localhost:8080/powerauth-restful-server/pa/signature/validate" \
+    --status-file "/tmp/pa_status.json" \
+    --config-file "/tmp/pamk.json" \
+    --method "sign" \
+    --http-method "POST" \
+    --endpoint "/pa/signature/validate" \
+    --signature-type "possession_knowledge" \
+    --data-file "/tmp/request.json"
 ```
 
 ### Unlock the secure vault
@@ -132,7 +155,13 @@ Use the `unlock` method to unlock the secure vault for an activation with activa
 _Note: If a `--password` option is not provided, this method requires interactive console input of the password, in order to unlock the knowledge related signature key._
 
 ```bash
-java -jar powerauth-java-cmd.jar --url "http://localhost:8080/powerauth-restful-server" --status-file "/tmp/pa_status.json" --config-file "/tmp/pamk.json" --method "unlock" --signature-type "possession_knowledge" --password "1234"
+java -jar powerauth-java-cmd.jar \
+    --url "http://localhost:8080/powerauth-restful-server" \
+    --status-file "/tmp/pa_status.json" \
+    --config-file "/tmp/pamk.json" \
+    --method "unlock" \
+    --signature-type "possession_knowledge" \
+    --password "1234"
 ```
 
 ## Troubleshooting
