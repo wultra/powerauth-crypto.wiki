@@ -11,6 +11,32 @@ Following endpoints are published in PowerAuth 2.0 Standard RESTful API:
 - [`/pa/activation/remove`](#activation-remove) - Remove an activation (requires authentication).
 - [`/pa/vault/unlock`](#vault-unlock) - Get a key to unlock secure vault (requires authentication).
 
+## Error handling
+
+PowerAuth 2.0 Standard RESTful API uses a unified format for error response body, accompanied with an appropriate HTTP status code. Besides the HTTP error codes that application server may return regardless of server application (such as 404 when resource is not found or 503 when server is down), following status codes may be returned:
+
+| Code | Description |
+|------|-------------|
+| 200  | OK response, no issues |
+| 400  | Issue with a request format, or issue of the business logic |
+| 401  | Unauthorized, signature validation failed for authenticated endpoints |
+
+All error responses that are produced by the PowerAuth 2.0 Standard RESTful API have following body:
+
+```json
+{
+	"status": "ERROR",
+	"responseObject": [
+		{
+			"code": "ERROR_CODE",
+			"message": "ERROR_MESSAGE_IN_ENGLISH"
+		}
+	]
+}
+```
+
+Note that in case of PowerAuth, the code and message is usually very generic and does not provide a lot of information. Please consult the server log for details. On application level, use HTTP status codes to determine the type of the issue and present appropriate message to the user.
+
 ## Initiate activation
 
 Exchange the public keys between PowerAuth 2.0 Client and PowerAuth 2.0 Server.
@@ -252,6 +278,7 @@ _Note: Both the signature calculation / validation and `KEY_ENCRYPTION_VAULT_TRA
 - Headers:
 	- `Content-Type: application/json`
 	- `X-PowerAuth-Authorization: PowerAuth ...`
+- Body: empty
 
 ### Response
 
