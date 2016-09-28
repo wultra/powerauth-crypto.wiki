@@ -145,7 +145,8 @@ java -jar powerauth-java-cmd.jar \
     --http-method "POST" \
     --endpoint "/pa/signature/validate" \
     --signature-type "possession_knowledge" \
-    --data-file "/tmp/request.json"
+    --data-file "/tmp/request.json" \
+    --password "1234"
 ```
 
 ### Unlock the secure vault
