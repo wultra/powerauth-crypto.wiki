@@ -76,12 +76,7 @@ public Wss4jSecurityInterceptor securityInterceptor(){
     return wss4jSecurityInterceptor;
 }
 
-@Bean
-public Jaxb2Marshaller marshaller() {
-    Jaxb2Marshaller marshaller = new Jaxb2Marshaller();
-    marshaller.setContextPath("io.getlime.powerauth.soap");
-    return marshaller;
-}
+// ...
 
 @Bean
 public PowerAuthServiceClient powerAuthClient(Jaxb2Marshaller marshaller) {
