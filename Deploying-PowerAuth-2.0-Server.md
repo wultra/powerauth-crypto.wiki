@@ -20,6 +20,10 @@ In order for the PowerAuth 2.0 Server to work, you need to have a correct schema
 
 - [Default SQL Database Schema](https://github.com/lime-company/lime-security-powerauth/tree/master/powerauth-docs/sql)
 
+You can read more about PowerAuth 2.0 Server database schema in following guide:
+
+- [Database Structure](https://github.com/lime-company/lime-security-powerauth/wiki/Database-Structure)
+
 ## Connecting PowerAuth 2.0 Server to database
 
 The default database connectivity parameters in `powerauth-java-server.war` are following (MySQL defaults):
@@ -64,6 +68,25 @@ powerauth.service.applicationEnvironment=
 ```
 
 These properties are returned when calling the `getSystemStatus` method of the SOAP interface.
+
+## Enabling PowerAuth 2.0 Server Security
+
+_(optional)_ By default, PowerAuth 2.0 Server can be accessed by any application that can see the WSDL and SOAP services (or access the RESTful interface). To change this behavior, you can set up a restricted access flag in the server configuration:
+
+```sh
+powerauth.service.restrictAccess=true # 'false' is default value
+```
+
+If the restricted access is enabled, PowerAuth 2.0 Server uses credentials stored in `pa_integration` table to verify the access permission. Therefore, you must create a record for each application you that will integrate with PowerAuth 2.0 Server.
+
+```sql
+INSERT INTO `powerauth`.`pa_integration` (`id`, `name`, `client_token`, `client_secret`)
+    VALUES ("$(ID)", "$(NAME)", "$(CLIENT_TOKEN)", "$(CLIENT_SECRET)");
+```
+
+Values of `ID`, `CLIENT_TOKEN` and `CLIENT_SECRET` must be in UUID Level 4 format (for example `60586743-89d0-4689-b0fb-f4c597294b67`), `NAME` can be any name of the integration (for example, a name of the associated application).
+
+_Note: For SOAP interface, PowerAuth 2.0 Server uses WS-Security, `UsernameToken` validation (plain text password). The RESTful interface is secured using Basic HTTP Authentication (pre-emptive)._
 
 ## Deploying PowerAuth 2.0 Server WAR file
 
