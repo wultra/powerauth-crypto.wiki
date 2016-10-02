@@ -18,6 +18,19 @@ The default implementation of a PowerAuth 2.0 Standard RESTful API has only one 
 powerauth.service.url=http://localhost:8080/powerauth-java-server/soap
 ```
 
+## Setting Up Credentials
+
+_(optional)_ In case PowerAuth 2.0 Server uses a [restricted access flag in the server configuration](https://github.com/lime-company/lime-security-powerauth/wiki/Deploying-PowerAuth-2.0-Server#enabling-powerauth-20-server-security), you need to configure credentials for the PowerAuth 2.0 Standard RESTful API so that it can connect to the SOAP service:
+
+```sh
+powerauth.service.security.clientToken=
+powerauth.service.security.clientSecret=
+```
+
+The credentials are stored in the `pa_integration` table.
+
+_Note: For SOAP interface, PowerAuth 2.0 Server uses WS-Security, `UsernameToken` validation (plain text password). The RESTful interface is secured using Basic HTTP Authentication (pre-emptive)._
+
 ## Deploying PowerAuth 2.0 Standard RESTful API
 
 You can deploy PowerAuth 2.0 Standard RESTful API WAR into any Java EE container.
