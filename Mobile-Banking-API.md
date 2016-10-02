@@ -62,6 +62,52 @@ public class PowerAuthWebServiceConfiguration {
 }
 ```
 
+### Setting Up Credentials
+
+_(optional)_ In case PowerAuth 2.0 Server uses a [restricted access flag in the server configuration](https://github.com/lime-company/lime-security-powerauth/wiki/Deploying-PowerAuth-2.0-Server#enabling-powerauth-20-server-security), you need to configure credentials for the WS-Security so that your client can connect to the SOAP service:
+
+```java
+@Value("${powerauth.service.security.clientToken}")
+private String clientToken;
+
+@Value("${powerauth.service.security.clientSecret}")
+private String clientSecret;
+
+@Bean
+public Wss4jSecurityInterceptor securityInterceptor(){
+    Wss4jSecurityInterceptor wss4jSecurityInterceptor = new Wss4jSecurityInterceptor();
+    wss4jSecurityInterceptor.setSecurementActions("UsernameToken");
+    wss4jSecurityInterceptor.setSecurementUsername(clientToken);
+    wss4jSecurityInterceptor.setSecurementPassword(clientSecret);
+    wss4jSecurityInterceptor.setSecurementPasswordType(WSConstants.PW_TEXT);
+    return wss4jSecurityInterceptor;
+}
+
+@Bean
+public Jaxb2Marshaller marshaller() {
+    Jaxb2Marshaller marshaller = new Jaxb2Marshaller();
+    marshaller.setContextPath("io.getlime.powerauth.soap");
+    return marshaller;
+}
+
+@Bean
+public PowerAuthServiceClient powerAuthClient(Jaxb2Marshaller marshaller) {
+    PowerAuthServiceClient client = new PowerAuthServiceClient();
+    client.setDefaultUri(powerAuthServiceUrl);
+    client.setMarshaller(marshaller);
+    client.setUnmarshaller(marshaller);
+    // ****
+    // HERE ==> Add interceptors for the security
+    // ****
+    client.setInterceptors(new ClientInterceptor[] {
+            securityInterceptor()
+    });
+    return client;
+}
+```
+
+_Note: For SOAP interface, PowerAuth 2.0 Server uses WS-Security, `UsernameToken` validation (plain text password). The RESTful interface is secured using Basic HTTP Authentication (pre-emptive)._
+
 ### Register a PowerAuth components
 
 As a part of the PowerAuth integration setup, you need to register following components by registering appropriate `@Beans` and by adding these components to the Spring life-cycle in your `WebMvcConfigurerAdapter`:
