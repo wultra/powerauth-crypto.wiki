@@ -38,25 +38,6 @@ spring.jpa.hibernate.ddl-auto=none
 
 These parameters are of course only for the testing purposes, they are not suitable for production environment. They should be overridden for your production environment using a standard [Spring database connectivity related properties](https://docs.spring.io/spring-boot/docs/current/reference/html/boot-features-sql.html#boot-features-connect-to-production-database).
 
-### Troubleshooting database connectivity
-
-Note that some database engines (for example MySQL) let you specify the default schema as a part of a URL. Other engines, for example **Oracle**, do not allow this. In order to specify the correct default schema, you need to use a following property:
-
-```sh
-spring.jpa.properties.hibernate.default_schema=powerauth
-```
-
-Some application servers, such as **WildFly** by JBoss, are very restrictive in class loading. As a result, you might get "Cannot load driver class: oracle.jdbc.driver.OracleDriver" errors despite the fact [the proper driver is on the server classpath](https://developer.jboss.org/wiki/DataSourceConfigurationInAS7). In order to workaround this issue in a clean fashion, you need to create a JNDI datasource (named for example `jdbc/powerauth`) and use it instead of JDBC properties - you must set these to empty values. This way, server smartly recognizes that the driver library must be loaded. To use JNDI configuration, set the system properties like so:
-
-```sh
-spring.datasource.url=
-spring.datasource.username=
-spring.datasource.password=
-spring.datasource.driver-class-name=
-spring.jpa.hibernate.ddl-auto=none
-spring.datasource.jndi-name=java:/jdbc/powerauth
-```
-
 ## PowerAuth 2.0 Server configuration
 
 _(optional)_ Optionally, you may set up following properties in order to configure your PowerAuth 2.0 Server instance:
@@ -153,3 +134,28 @@ $ curl -s -H "Content-Type: application/json" -X POST -d '{ "requestObject": { "
 You can then use these values in your PowerAuth 2.0 Client application. Read the tutorial to the reference client for more information:
 
 - [[Using PowerAuth 2.0 Reference Client|Using-PowerAuth-2.0-Reference-Client]]
+
+## Troubleshooting
+
+### Issues with database connectivity
+
+Note that some database engines (for example MySQL) let you specify the default schema as a part of a URL. Other engines, for example **Oracle**, do not allow this. In order to specify the correct default schema, you need to use a following property:
+
+```sh
+spring.jpa.properties.hibernate.default_schema=powerauth
+```
+
+Some application servers, such as **WildFly** by JBoss, are very restrictive in class loading. As a result, you might get "Cannot load driver class: oracle.jdbc.driver.OracleDriver" errors despite the fact [the proper driver is on the server classpath](https://developer.jboss.org/wiki/DataSourceConfigurationInAS7). In order to workaround this issue in a clean fashion, you need to create a JNDI datasource (named for example `jdbc/powerauth`) and use it instead of JDBC properties - you must set these to empty values. This way, server smartly recognizes that the driver library must be loaded. To use JNDI configuration, set the system properties like so:
+
+```sh
+spring.datasource.url=
+spring.datasource.username=
+spring.datasource.password=
+spring.datasource.driver-class-name=
+spring.jpa.hibernate.ddl-auto=none
+spring.datasource.jndi-name=java:/jdbc/powerauth
+```
+
+### Issues with Bouncy Castle provider
+
+PowerAuth 2.0 uses Bouncy Castle as a Java cryptography provider. As a result, you should [install unlimited policy files in your JVM](http://www.bouncycastle.org/wiki/display/JA1/Provider+Installation). Also, some restrictive servers, such as Wildfly, [might require proper module setup](https://developer.jboss.org/thread/175395) to make Bouncy Castle work. Please follow the instructions provided by your server vendor on how to work with Bouncy Castle.
