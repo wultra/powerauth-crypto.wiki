@@ -1,6 +1,9 @@
-PowerAuth 2.0 Server uses a very simple database structure that can be recreated in any SQL database (in order to work with PowerAuth 2.0 Server, the database must be JPA ready).
+PowerAuth 2.0 Server uses a very simple database structure that can be recreated in any SQL database (in order to work with PowerAuth 2.0 Server, the database must be JPA ready). You can download SQL scripts for databases that are currently used in production:
 
-You can see the overall database schema in this [MySQL Workbench file](https://github.com/lime-company/lime-security-powerauth/blob/master/powerauth-docs/sql/mysql/mysql-workbench-model.mwb):
+- [MySQL Database Schema](https://github.com/lime-company/lime-security-powerauth/tree/master/powerauth-docs/sql/mysql)
+- [Oracle Database Schema](https://github.com/lime-company/lime-security-powerauth/tree/master/powerauth-docs/sql/oracle)
+
+You can also create the database structure manually quite easily - see the overall database schema in this [MySQL Workbench file](https://github.com/lime-company/lime-security-powerauth/blob/master/powerauth-docs/sql/mysql/mysql-workbench-model.mwb):
 
 <img src="https://github.com/lime-company/lime-security-powerauth/blob/master/powerauth-docs/export/powerauth-db-mysql-workbench.png" alt="PowerAuth 2.0 Server Database Schema"/>
 
@@ -104,3 +107,18 @@ Columns:
 | valid | INT(11) | - | Flag indicating if the provided signature was valid. |
 | note | TEXT | - | Additional information about the validation result. |
 | timestamp_created | DATETIME | - | A timestamp of the validation attempt. |
+
+### Integration credentials table
+
+Table name: `pa_integration`
+
+Purpose: Stores credentials for applications that integrate with PowerAuth 2.0 Server.
+
+Columns:
+
+| Name | Type | Info | Note |
+|------|------|---------|------|
+| id | VARCHAR(37) | primary key | Unique integration ID, UUID Level 4 format. |
+| name | VARCHAR(255) | - | Integration name, anything that visually identifies the associated application. |
+| client_token | VARCHAR(37) | - | Integration username, UUID Level 4 format. |
+| client_secret | VARCHAR(37) | - | Integration password, UUID Level 4 format. |
