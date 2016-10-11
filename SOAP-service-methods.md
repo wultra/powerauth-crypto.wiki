@@ -23,10 +23,12 @@ Following methods are published using the service:
     - unblockActivation
 - Signature verification
     - verifySignature
+    - verifyECDSASignature
 - Vault unlocking
     - vaultUnlock
 - Signature audit log
     - getSignatureAuditLog
+- Integration management
 
 ## System status
 
@@ -52,7 +54,7 @@ Get the server status information.
 | `String` | `applicationName` | A name of the application, the default value is `powerauth`. The value may be overriden by setting`powerauth.service.applicationName` property.
 | `String` | `applicationDisplayName` | A human readable name of the application, default value is "PowerAuth 2.0 Server". The value may be overriden by setting `powerauth.service.applicationDisplayName` property. |
 | `String` | `applicationEnvironment` | An identifier of the environment, by default, the value is empty. The value may be overriden by setting `powerauth.service.applicationEnvironment` property. |
-| `DateTime` | `timestamp` | A current system timestamp.""
+| `DateTime` | `timestamp` | A current system timestamp. |
 
 ### Method 'getErrorCodeList'
 
@@ -476,6 +478,28 @@ Verify signature correctness for given activation, application key, data and sig
 | `Integer` | `remainingAttempts` | How many attempts are left for authentication using this activation |
 | `Boolean` | `signatureValid` | Indicates if the signature was correctly validated or if it was invalid (incorrect) |
 
+### Method 'verifyECDSASignature'
+
+Verify asymmetric ECDSA signature correctness for given activation and data.
+
+#### Request
+
+`VerifyECDSASignatureRequest`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `String` | `activationId` | An identifier of an activation |
+| `String` | `data` | Base64 encoded data for the signature |
+| `String` | `signature` | Base64 encoded ECDSA signature |
+
+#### Response
+
+`VerifyECDSASignatureRequest`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `Boolean` | `signatureValid` | Indicates if the ECDSA signature was correctly validated or if it was invalid (incorrect) |
+
 ## Vault unlocking
 
 Methods related to secure vault.
@@ -552,6 +576,81 @@ Get the signature audit log for given user, application and date range. In case 
 | `String` | `note` | Extra info about the result of the signature verification |
 | `Boolean` | `valid` | Flag indicating if the provided signature was valid |
 | `DateTime` | `timestampCreated` | Timestamp when the record was created |
+
+## Integration management
+
+Methods used for managing integration credentials for PowerAuth 2.0 Server.
+
+### Method 'createIntegration'
+
+Create a new integration with given name, automatically generate credentials for the integration.
+
+#### Request
+
+`CreateIntegrationRequest`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `String` | `name` | New integration name. |
+
+#### Response
+
+`CreateIntegrationResponse`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `String` | `id` | Integration identifier (UUID4). |
+| `String` | `name` | A name of the integration. |
+| `String` | `clientToken` | An integration client token (serves as a "username"). |
+| `String` | `clientSecret` | An integration client secret (serves as a "password"). |
+
+### Method 'getIntegrationList'
+
+Get the list of all integrations that are configured on the server instance.
+
+#### Request
+
+`GetIntegrationListRequest`
+
+- _no attributes_
+
+#### Response
+
+`GetIntegrationListResponse`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `Item[]` | `items` | Collection of integration records. |
+
+`GetIntegrationListResponse.Item`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `String` | `id` | Integration identifier (UUID4). |
+| `String` | `name` | A name of the integration. |
+| `String` | `clientToken` | An integration client token (serves as a "username"). |
+| `String` | `clientSecret` | An integration client secret (serves as a "password"). |
+
+### Method 'removeIntegration'
+
+Remove integration with given ID.
+
+#### Request
+
+`RemoveIntegrationRequest`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `String` | `id` | ID of an integration to be removed. |
+
+#### Response
+
+`RemoveIntegrationResponse`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `String` | `id` | ID of an integration to be removed. |
+| `Boolean` | `removed` | Flag specifying if an integration was removed or not. |
 
 ## Used enums
 
