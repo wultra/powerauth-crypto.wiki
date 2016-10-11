@@ -3,7 +3,7 @@ This is a reference documentation of the methods published by the PowerAuth 2.0 
 Following methods are published using the service:
 
 - System status
-    - getStatus
+    - getSystemStatus
     - getErrorCodeList
 - Application management
     - getApplicationList
@@ -37,7 +37,7 @@ Following methods are published using the service:
 
 Methods used for getting the PowerAuth 2.0 Server system status.
 
-### Method 'getStatus'
+### Method 'getSystemStatus'
 
 Get the server status information.
 
