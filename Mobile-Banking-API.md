@@ -28,7 +28,7 @@ To add PowerAuth support in your RESTful API, add Maven dependency for PowerAuth
 <dependency>
   <groupId>io.getlime.security</groupId>
   <artifactId>powerauth-restful-security</artifactId>
-  <version>0.10.0</version>
+  <version>0.12.0</version>
 </dependency>
 ```
 
