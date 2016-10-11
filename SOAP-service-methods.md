@@ -29,6 +29,9 @@ Following methods are published using the service:
 - Signature audit log
     - getSignatureAuditLog
 - Integration management
+    - createIntegration
+    - getIntegrationList
+    - removeIntegration
 
 ## System status
 
