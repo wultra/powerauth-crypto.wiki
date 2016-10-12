@@ -22,7 +22,7 @@ Columns:
 | Name | Type | Info | Note |
 |------|------|---------|------|
 | id | BIGINT(20) | autoincrement | Unique application ID. |
-| name | VARCHAR[255] | - | Application name, for example "Mobile Banking". |
+| name | VARCHAR(255) | - | Application name, for example "Mobile Banking". |
 
 ### Application Versions Table
 
