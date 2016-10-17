@@ -26,7 +26,7 @@ You can download the latest `powerauth-admin.war` at the releases page:
 
 ## Configuring PowerAuth 2.0 Admin
 
-The default implementation of a PowerAuth 2.0 Admin has only one proprietary configuration parameter `powerauth.service.url` that configures the SOAP endpoint location of a PowerAuth 2.0 Server. The default value for this property points to `localhost`:
+The default implementation of a PowerAuth 2.0 Admin has only one compulsory configuration parameter `powerauth.service.url` that configures the SOAP endpoint location of a PowerAuth 2.0 Server. The default value for this property points to `localhost`:
 
 ```bash
 powerauth.service.url=http://localhost:8080/powerauth-java-server/soap

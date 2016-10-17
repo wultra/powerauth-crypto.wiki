@@ -23,6 +23,9 @@ Following basic cryptography algorithms and parameters are used in the PowerAuth
 - **KDF** - A key derivation function used to derive a symmetric key with specific "index" from a given master key. Uses AES algorithm with zero initialization vector to derive the new key in following way: `index` is converted to bytes, XORed with a 16 byte long zero array (to get 16 byte long array with bytes from the index) and AES encrypted using provided symmetric key `masterKey`.
 	- `SecretKey derivedKey = KDF.derive(SecretKey masterKey, long index)`
 
+- **KDF_INTERNAL** - A second key derivation function for the algorithm internal purposes used to derive a symmetric key with specific "index" (in this case, byte[16]) from a given master key. Uses HMAC-SHA256 to derive the new key in following way: `index` used as HMAC-SHA256 key, provided symmetric key `masterKey` is converted to key byres used as HMAC-SHA256 data, resulting 32B long byte array is then XORed on per-byte basis to obtain 16B ling byte array (0th with 16th, 1st with 17th, etc.).
+	- `SecretKey derivedKey = KDF_INTERNAL.derive(SecretKey masterKey, byte[] index)`
+
 ## Helper functions
 
 These functions are used in the pseudo-codes:
