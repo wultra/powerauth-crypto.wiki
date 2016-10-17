@@ -4,9 +4,9 @@ This chapter explains the principles of the key derivation and how the resulting
 
 ## Authenticated vs. Non-Authenticated Encryption
 
-"HTTPS" is an example of a non-authenticated encryption mechanism. Data that are transferred over the HTTPS can be encrypted without any identity being provided beforehand, since ad-hoc encryption keys are established for the purpose of encryption. While the need to protect resources that are available to anyone can be a subject of discussion, HTTPS is a great technology for common web, where people fill in sensitive data even before they are authenticated.
+"HTTPS" is an example of a "non-authenticated encryption" mechanism. Data that are transferred over the HTTPS can be encrypted without any identity being provided beforehand, since ad-hoc keys are established for the purpose of data encryption. While the need to protect resources that are available to anyone anytime can be a subject of discussion, HTTPS has proven to be a great technology for common web, and provides value in cases where people fill sensitive data in before they are authenticated.
 
-PowerAuth 2.0 end-to-end encryption is "authenticated" encryption. It means that the data are encrypted using a key specific for given activation (a given activated user device, in most cases). As a result, only the data that are available after user authentication (including the login response data) can be encrypted using PowerAuth 2.0 End-To-End Encryption. For the data that are available before login, the encryption key cannot be obtained on the server side, sicne there is no information on how to lookup the key.
+PowerAuth 2.0 end-to-end encryption is an "authenticated encryption" mechanism. It means that the data are encrypted using a key specific for given activation (activated user device, in most cases). As a result, only the data that are available after the user authentication (including the login response data) can be encrypted using PowerAuth 2.0 end-to-end encryption. For the data that are available before login, the encryption key cannot be obtained on the server side, since there is no information on how to look the key u[].
 
 There are 5 categories of service resources from the security perspective. Each of them can be protected with different combination of encryption mechanisms.
 
@@ -22,15 +22,15 @@ As you can see, you should **use HTTPS for all your resources**, including Power
 
 ## Double Key Derivation Principle
 
-PowerAuth 2.0 Server is able to reconstruct the `KEY_TRANSPORT` any time. However, using this key directly would be a bad practice, or too complex. To describe the issue in plain words, `KEY_TRANSPORT` must not be used directly, because either:
+PowerAuth 2.0 Server is able to reconstruct the `KEY_TRANSPORT` any time. However, using this key for end-to-end encryption directly would be a bad practice, or too computationally intensive. To describe the issue in detail, `KEY_TRANSPORT` must not be used directly, because either:
 
-- The PowerAuth 2.0 Server would have to handle all encryption / decryption itself so that other server applications that integrate with it do not have to hold the key. This, however, would create a lot of extra traffic on the PowerAuth 2.0 Server, which is undesired. _... or_
-- Other server applications that integrate with PowerAuth 2.0 Server would have to obtain and store the key value, so that they can use the key for encryption / decryption themselves. This would create possible key management issues.
+- The PowerAuth 2.0 Server would have to handle all encryption / decryption itself so that other server applications that integrate with it do not have to hold the `KEY_TRANSPORT` key. This, however, would create a lot of extra traffic on the PowerAuth 2.0 Server, which is undesired. _... or_
+- Other server applications that integrate with PowerAuth 2.0 Server would have to obtain and store the `KEY_TRANSPORT` key value, so that they can use the key for encryption / decryption themselves. This would create possible key management issues.
 
-In order to design a better mechanism, the key used for data encryption uses the "double key derivation principle" - a key is derived using following two indexes:
+In order to design a better mechanism, the key used for data encryption uses the "double key derivation principle". A key is derived using following two indexes:
 
-- `SESSION_INDEX` - An 16B long random byte index that is associated with a given "session". In this context, the "session" is any period of time for which the given index may be valid. It can be either an HTTP session established during the login, or a period between multiple device registrations to the push server, etc.
-- `AD_HOC_INDEX` - An 16B long random byte index that is generated for the given message, different and pseudo-unique for given data.
+- `SESSION_INDEX` - 16B long random byte index that is associated with a given "session". In this context, the "session" is any period of time for which the given index may be valid. It can be either an HTTP session established during the login, or a period between multiple device registrations to the push server, etc. In any case, client can use only a session index that is already established on the server.
+- `AD_HOC_INDEX` - 16B long random byte index that is generated for a given message, different and pseudo-unique for given data.
 
 The resulting key is therefore derived using following algorithm:
 
