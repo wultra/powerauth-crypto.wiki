@@ -1,12 +1,14 @@
-PowerAuth 2.0 supports end-to-end encryption mechanism based on the symmetric key established during the [[PowerAuth 2.0 Client activation|Activation]]. Only one master transport key `KEY_TRANSPORT` is established during the activation. This key is then used to generate ad hoc key using a key derivation function. This chapter explains the principles of this key derivation and how the resulting keys can be used in end-to-end encryption process.
+PowerAuth 2.0 supports end-to-end encryption mechanism based on the symmetric key established during the [[PowerAuth 2.0 Client activation|Activation]]. Only one master transport key `KEY_TRANSPORT` is established during the activation. This key is then used to generate ad-hoc key using a key derivation function (KDF).
+
+This chapter explains the principles of the key derivation and how the resulting derived keys can be used in end-to-end encryption scheme.
 
 ## Authenticated vs. Non-Authenticated Encryption
 
-"HTTPS" is an example of a non-authenticated encryption mechanism. Data that are transferred over the HTTPS can be encrypted without any identity being provided beforehand, since ad-hoc encryption keys are established. While the need to protect resources that are available to anyone anyway is questionable, HTTPS is a great approach is great technology for common web, where people fill in sensitive data before they are authenticated.
+"HTTPS" is an example of a non-authenticated encryption mechanism. Data that are transferred over the HTTPS can be encrypted without any identity being provided beforehand, since ad-hoc encryption keys are established for the purpose of encryption. While the need to protect resources that are available to anyone can be a subject of discussion, HTTPS is a great technology for common web, where people fill in sensitive data even before they are authenticated.
 
-PowerAuth 2.0 end-to-end encryption is "authenticated" encryption. It means that the data are encrypted using a key specific for given activation (a given activated user device). As a result, only data that are available after authentication (including the login response data) can be encrypted using PowerAuth 2.0. For data before login, the encryption key cannot be obtained on the server side (there is no information on how to lookup the key).
+PowerAuth 2.0 end-to-end encryption is "authenticated" encryption. It means that the data are encrypted using a key specific for given activation (a given activated user device, in most cases). As a result, only the data that are available after user authentication (including the login response data) can be encrypted using PowerAuth 2.0 End-To-End Encryption. For the data that are available before login, the encryption key cannot be obtained on the server side, sicne there is no information on how to lookup the key.
 
-There are 5 categories of service resources from the security perspective, each of them can be protected with different combination of encryption mechanism.
+There are 5 categories of service resources from the security perspective. Each of them can be protected with different combination of encryption mechanisms.
 
 | Resource type | Description | HTTPS | PowerAuth 2.0 Encryption |
 |---------------|-------------|-------|---------------|
