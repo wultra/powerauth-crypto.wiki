@@ -56,6 +56,7 @@ _Note: Since this endpoint is usually called by the back-end service, it is not 
 
 ```json
 {
+	"appId": 2,
     "token": "1234567890987654321234567890",
     "platform": "ios",
     "activationId": "49414e31-f3df-4cea-87e6-f214ca3b8412"
@@ -97,7 +98,7 @@ Update the status of given registration based on the associated activation statu
 ```json
 {
     "activationId": "49414e31-f3df-4cea-87e6-f214ca3b8412",
-    "status": 4
+    "status": "BLOCKED"
 }
 ```
 
@@ -135,6 +136,7 @@ Removes registered device based on the push token value.
 
 ```json
 {
+	"appId": 2,
     "token": "12456789098321234567890"
 }
 ```

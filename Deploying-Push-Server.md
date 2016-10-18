@@ -65,8 +65,8 @@ Columns:
 | push_token | VARCHAR(255) | - | Push token associated with a given device. Type of the token is determined by the `platform` column. |
 | last_registered | DATETIME | - | Timestamp of the last device registration. |
 | activation_status | INT(11) | - | PowerAuth 2.0 activation status, used as a cache so that communication with PowerAuth 2.0 Server can be minimal. |
-| encryption_key | TEXT | Base64 encoded key that is used for deriving per-message end-to-end encryption keys in case the message is encrypted. |
-| encryption_key_index | BIGINT(20) | Session index used to derive `encryption_key` from `KEY_TRANSPORT` key. |
+| encryption_key | TEXT | - | Base64 encoded key that is used for deriving per-message end-to-end encryption keys in case the message is encrypted. |
+| encryption_key_index | TEXT | - | Base64 encoded session index (`byte[]`) used to derive `encryption_key` from `KEY_TRANSPORT` key. |
 
 ### Push Service Credentials
 
@@ -80,8 +80,8 @@ Columns:
 |------|------|---------|------|
 | id | BIGINT(20) | primary key, index, autoincrement | Unique credential record ID. |
 | app_id | BIGINT(20) | index | Associated application ID |
-| ios | TEXT | - | Base64 encoded token used for Apple's APNs service. |
-| android | TEXT | - | Base64 encoded token used for Google's FCM service. |
+| ios | TEXT | - | Base64 encoded token (API_KEY) used for Apple's APNs service. |
+| android | TEXT | - | Base64 encoded token (API_KEY) used for Google's FCM service. |
 
 ## Deploying Push Server
 
