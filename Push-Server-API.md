@@ -63,6 +63,8 @@ _Note: Since this endpoint is usually called by the back-end service, it is not 
 }
 ```
 
+_Note: Activation ID is optional._
+
 ### Response
 
 - Status Code: `200`
@@ -175,24 +177,26 @@ Sends a single push message to given user via provided application (optionally t
 
 ```json
 {
-    "userId": "123",
-    "appId": 2,
-    "activationId": "49414e31-f3df-4cea-87e6-f214ca3b8412",
-    "silent": true,
-    "personal": true,
-    "encrypted": false,
-    "message": {
-        "title": "Balance update",
-        "body": "Your balance is now $745.00",
-        "badge": 3,
-        "sound": "riff.wav",
-        "category": "news",
-        "threadId": "123",
-        "validUntil": "2016-10-12T11:20:04Z",
-        "extras": {
-            "_comment": "Any custom data."
-        }
-    }
+	"appId": 2,
+	"push": {
+	    "userId": "123",
+	    "activationId": "49414e31-f3df-4cea-87e6-f214ca3b8412",
+	    "silent": true,
+	    "personal": true,
+	    "encrypted": false,
+	    "message": {
+	        "title": "Balance update",
+	        "body": "Your balance is now $745.00",
+	        "badge": 3,
+	        "sound": "riff.wav",
+	        "category": "news",
+			"collapseKey": "news",
+	        "validUntil": "2016-10-12T11:20:04Z",
+	        "extras": {
+	            "_comment": "Any custom data."
+	        }
+	    }
+	}
 }
 ```
 
@@ -230,27 +234,27 @@ Sends a message message batch - each item in the batch represents a message to g
 
 ```json
 {
+	"app_id": 2,
     "batch": [
-        {
-            "userId": "123",
-            "appId": 2,
-            "activationId": "49414e31-f3df-4cea-87e6-f214ca3b8412",
-            "silent": true,
-            "personal": true,
-            "encrypted": false,
-            "message": {
-                "title": "Balance update",
-                "body": "Your balance is now $745.00",
-                "badge": 3,
-                "sound": "riff.wav",
-                "category": "news",
-                "threadId": "123",
-                "validUntil": "2016-10-12T11:20:04Z",
-                "extras": {
-                    "_comment": "Any custom data."
-                }
-            }
-        }
+		{
+		    "userId": "123",
+		    "activationId": "49414e31-f3df-4cea-87e6-f214ca3b8412",
+		    "silent": true,
+		    "personal": true,
+		    "encrypted": false,
+		    "message": {
+		        "title": "Balance update",
+		        "body": "Your balance is now $745.00",
+		        "badge": 3,
+		        "sound": "riff.wav",
+		        "category": "news",
+				"collapseKey": "news",
+		        "validUntil": "2016-10-12T11:20:04Z",
+		        "extras": {
+		            "_comment": "Any custom data."
+		        }
+		    }
+		}
     ]
 }
 ```
@@ -264,14 +268,17 @@ Sends a message message batch - each item in the batch represents a message to g
 ```json
 {
     "status": "OK",
-    "responseObject": {
-        "failed": [
-            {
-                "userId": "123",
-                "appId": 2,
-                "activationId": "49414e31-f3df-4cea-87e6-f214ca3b8412"
-            }
-        ]
-    }
+    "result": {
+		"ios": {
+			"sent": "1",
+			"failed": "0",
+			"total": "1"
+		},
+		"android": {
+			"sent": "1",
+			"failed": "0",
+			"total": "1"
+		}
+	}
 }
 ```

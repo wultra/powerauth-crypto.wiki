@@ -80,8 +80,38 @@ Columns:
 |------|------|---------|------|
 | id | BIGINT(20) | primary key, index, autoincrement | Unique credential record ID. |
 | app_id | BIGINT(20) | index | Associated application ID |
-| ios | TEXT | - | Base64 encoded token (API_KEY) used for Apple's APNs service. |
+| ios | BLOB | - | Binary representation of P12 file with certificate used for Apple's APNs service. |
+| ios_password | VARCHAR(255) | - | Password used to protect the P12 key. |
 | android | TEXT | - | Base64 encoded token (API_KEY) used for Google's FCM service. |
+
+### Push Messages Database
+
+Table name: `push_message`
+
+Purpose: Stores individual messages that were sent by the push server and their sent status.
+
+Columns:
+
+| Name | Type | Info | Note |
+|------|------|---------|------|
+| id | BIGINT(20) | primary key, index, autoincrement | Unique message record ID. |
+| device_registration_id | INT | index | Associated device registration (device that is used to receive the message), for the purpose of resend on fail operation. |
+| user_id | BIGINT(20) | index | Associated user ID. |
+| activation_id | VARCHAR(37) | index | PowerAuth 2.0 activation ID. |
+| silent | INT | - | Flag indicating if the message was "silent" (0 = NO, 1 = YES) |
+| personal | INT | - | Flag indicating if the message was "personal" - sent only on active devices (0 = NO, 1 = YES) |
+| encrypted | INT | - | Flag indicating if the message was "encrypted" (0 = NO, 1 = YES) |
+| message_body | TEXT | - | Payload of the message in a unified server format. This format is later translated in a platform specific payload. |
+| timestamp_created | DATETIME | - | Date and time when the record was created. |
+| status | INT | - | Value indicating message send status. (-1 = FAILED, 0 = PENDING, 1 = SENT) |
+
+## Setting up APNL
+
+PowerAuth 2.0 Push Server uses [Pushy](https://github.com/relayrides/pushy) to send notifications. Since Pushy uses the new HTTP/2 interface for sending APNs messages, underlying server must support this protocol. As a result, Java runtime / application container must support HTTP/2 as well.
+
+### APNL and Tomcat 8.0
+
+Put `apnl-boot` library in `${CATALINA_HOME}/lib` folder and make sure to start Tomcat with `-Xbootclasspath/p:${CATALINA_HOME}/lib/alpn-boot.jar` parameters, so that the library is on classpath.
 
 ## Deploying Push Server
 

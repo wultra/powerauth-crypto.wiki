@@ -39,7 +39,9 @@ KEY_TRANSPORT_PARTIAL = KDF_INTERNAL(`KEY_TRANSPORT`, `SESSION_INDEX`)
 KEY_TRANSPORT_ENCRYPTION = KDF_INTERNAL(KEY_TRANSPORT_PARTIAL, AD_HOC_INDEX)
 ```
 
-The nice thing about this approach is that PowerAuth 2.0 Server is able to provide the `KEY_TRANSPORT_PARTIAL` and `SESSION_INDEX` to server application that integrates with it without exposing the underlying `KEY_TRANSPORT` master key. The server application can then generate ad-hoc transport key with random `AD_HOC_INDEX` and use it for data encryption.
+The nice thing about this approach is that PowerAuth 2.0 Server is able to provide the `KEY_TRANSPORT_PARTIAL` and `SESSION_INDEX` to server application that integrates with it without exposing the underlying `KEY_TRANSPORT` master key. The server application can then generate ad-hoc transport key with random `AD_HOC_INDEX` and use it for data encryption, as shown on the following image:
+
+<img src="https://raw.githubusercontent.com/lime-company/lime-security-powerauth/master/powerauth-docs/export/e2e-two-step-derivation.png" width="100%"/>
 
 ## Data Encryption and Decryption
 
@@ -65,6 +67,10 @@ KEY_TRANSPORT_PARTIAL = KDF_INTERNAL(`KEY_TRANSPORT`, `SESSION_INDEX`)
 KEY_TRANSPORT_ENCRYPTION = KDF_INTERNAL(KEY_TRANSPORT_PARTIAL, AD_HOC_INDEX)
 DATA = AES.decrypt(ENCRYPTED_DATA, NONCE, KEY_TRANSPORT_ENCRYPTION)
 ```
+
+## Encrypt-Then-MAC Principle
+
+As a part of the encryption, MAC of the encrypted data is computed and sent alongside the encrypted data. We use "Encrypt-then-MAC" principle, and we use `KEY_TRANSPORT_MAC = KDF.derive(KEY_TRANSPORT, 1)` as a shared MAC key.
 
 ## Standard Request and Response Payloads
 
