@@ -63,7 +63,7 @@ As a part of the encryption, MAC of the encrypted data is computed and sent alon
 
 ```java
 MAC_INDEX = Generator.randomBytes(16)
-KEY_TRANSPORT_MAC = KDF_INTERNAL.derive(KEY_TRANSPORT, MAC_INDEX)
+KEY_TRANSPORT_MAC = KDF_INTERNAL.derive(KEY_TRANSPORT_PARTIAL, MAC_INDEX)
 MAC = Mac.hmacSha256(KEY_TRANSPORT_MAC, ENCRYPTED_DATA)
 ```
 
