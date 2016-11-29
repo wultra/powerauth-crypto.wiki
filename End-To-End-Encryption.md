@@ -18,7 +18,7 @@ PowerAuth 2.0 supports "personalized encryption" using a master transport key `K
 
 There are 5 categories of service resources from the security perspective. Each of them can be protected with different combination of encryption mechanisms.
 
-| Resource type | Description | HTTPS | PA2.0 E2EE-NP | PA2.0 E2EE-P |
+| Resource type | Description | HTTPS | E2EE-NP | E2EE-P |
 |---------------|-------------|-------|---------------|--------------|
 | Public | Any resources that are available before login. For banking application, examples could be the currency exchange rates, contacts, or nearby ATMs or branches. These data are generally available and do not require any level of protection besides HTTPS. | YES | NO | NO |
 | Registration | Any resources that are related to the user registration. In case of PowerAuth 2.0 protected banking application, these are resources related to PowerAuth 2.0 Standard RESTful API. These resources must be available for non-authenticated users and after the activation is complete, the identity is established and can be later authenticated. | YES | YES | NO |
