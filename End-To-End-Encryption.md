@@ -1,22 +1,30 @@
-PowerAuth 2.0 supports end-to-end encryption mechanism based on the symmetric key established during the [[PowerAuth 2.0 Client activation|Activation]]. Only one master transport key `KEY_TRANSPORT` is established during the activation. This key is then used to generate ad-hoc key using a key derivation function (KDF).
+PowerAuth 2.0 supports end-to-end encryption mechanism based on a shared symmetric key. This chapter explains the principles of this end-to-end encryption mechanism.
 
-This chapter explains the principles of the key derivation and how the resulting derived keys can be used in end-to-end encryption scheme.
+## Personalized vs. Non-Personalized Encryption
 
-## Authenticated vs. Non-Authenticated Encryption
+"HTTPS" is an example of a "non-personalized encryption" mechanism. Data that are transferred over the HTTPS can be encrypted without any identity being provided beforehand, since ad-hoc keys are established for the purpose of data encryption. While the need to protect resources that are available to anyone anytime can be a subject of discussion, HTTPS has proven to be a great technology for common web, and provides value in cases where people fill sensitive data in before they are authenticated.
 
-"HTTPS" is an example of a "non-authenticated encryption" mechanism. Data that are transferred over the HTTPS can be encrypted without any identity being provided beforehand, since ad-hoc keys are established for the purpose of data encryption. While the need to protect resources that are available to anyone anytime can be a subject of discussion, HTTPS has proven to be a great technology for common web, and provides value in cases where people fill sensitive data in before they are authenticated.
+PowerAuth 2.0 supports its own non-personalized encryption as well. But it also supports a personalized encryption using a key established during the [[activation process|Activation]]. In personalized encryption, data encryption keys are specific for particular parties - a message can be decrypted only on a correct device, for example.
 
-PowerAuth 2.0 end-to-end encryption is an "authenticated encryption" mechanism. It means that the data are encrypted using a key specific for given activation (activated user device, in most cases). As a result, only the data that are available after the user authentication (including the login response data) can be encrypted using PowerAuth 2.0 end-to-end encryption. For the data that are available before login, the encryption key cannot be obtained on the server side, since there is no information on how to look the key u[].
+### PA2.0 Non-Personalized Encryption
+
+PowerAuth 2.0 supports non-personalized encryption using a symmetric transport key derived from `KEY_SERVER_MASTER_PUBLIC` and ephemeral private key. This key is then used as a "transport key", in the same way as with personalized encryption.
+
+### PA2.0 Personalized Encryption
+
+PowerAuth 2.0 supports "personalized encryption" using a master transport key `KEY_TRANSPORT` established during the [[PowerAuth 2.0 Client activation|Activation]]. In this mode of opperation, data are encrypted using a key specific for given activation (activated user device, in most cases) and therefore are readable only on the correct device.
+
+### Encryption Categories
 
 There are 5 categories of service resources from the security perspective. Each of them can be protected with different combination of encryption mechanisms.
 
-| Resource type | Description | HTTPS | PowerAuth 2.0 Encryption |
+| Resource type | Description | HTTPS | PA2.0 Non-Personalized |PA2.0 Personalized |
 |---------------|-------------|-------|---------------|
-| Pubic | Any resources that are available before login. For banking application, examples could be the currency exchange rates, contacts, or nearby ATMs or branches. | YES | NO |
-| Registration | Any resources that are related to the user registration. In case of PowerAuth 2.0 protected banking application, these are resources related to PowerAuth 2.0 Standard RESTful API. These resources must be available for non-authenticated users and after the activation is complete, the identity is established and can be later authenticated. | YES | NO |
-| Authentication | Any resources related to the user authentication. Example could be a `/login` endpoint. These endpoints are interesting, because on the request side, the identity is not yet established and if the authentication is successful, response is authenticated. | YES | Response only |
-| Authenticated | Any resources that are available after the login. Example could be the list of accounts, transaction history, list of cards, etc. | YES | YES |
-| Authenticated & Signed | Any resources that are available after the login and require additional authentication as a proof of execution. Example could be submitting a new payment, signing a contract, etc. | YES | YES |
+| Public | Any resources that are available before login. For banking application, examples could be the currency exchange rates, contacts, or nearby ATMs or branches. These data are generally available and do not require any level of protection besides HTTPS. | YES | NO | NO |
+| Registration | Any resources that are related to the user registration. In case of PowerAuth 2.0 protected banking application, these are resources related to PowerAuth 2.0 Standard RESTful API. These resources must be available for non-authenticated users and after the activation is complete, the identity is established and can be later authenticated. | YES | YES | NO |
+| Authentication | Any resources related to the user authentication. Example could be a `/login` endpoint. These endpoints are interesting, because on the request side, the identity is not yet established and if the authentication is successful, response is authenticated. | YES | YES | Response only |
+| Authenticated | Any resources that are available after the login. Example could be the list of accounts, transaction history, list of cards, etc. | YES | YES | YES |
+| Authenticated & Signed | Any resources that are available after the login and require additional authentication as a proof of execution. Example could be submitting a new payment, signing a contract, etc. | YES | YES | YES |
 
 As you can see, you should **use HTTPS for all your resources**, including PowerAuth 2.0 protected services, simply because it is a good practice.
 
@@ -35,6 +43,8 @@ In order to design a better mechanism, the key used for data encryption uses the
 The resulting key is therefore derived using following algorithm:
 
 ```java
+SESSION_INDEX = Generator.randomBytes(16)
+AD_HOC_INDEX = Generator.randomBytes(16)
 KEY_TRANSPORT_PARTIAL = KDF_INTERNAL(`KEY_TRANSPORT`, `SESSION_INDEX`)
 KEY_TRANSPORT_ENCRYPTION = KDF_INTERNAL(KEY_TRANSPORT_PARTIAL, AD_HOC_INDEX)
 ```
@@ -43,34 +53,53 @@ The nice thing about this approach is that PowerAuth 2.0 Server is able to provi
 
 <img src="https://raw.githubusercontent.com/lime-company/lime-security-powerauth/master/powerauth-docs/export/e2e-two-step-derivation.png" width="100%"/>
 
+As a result of the double key derivation principle, encryption is available only after the session is established. For example: After the user authenticates with PowerAuth, login response data and any data after the login can be encrypted using PowerAuth 2.0 end-to-end encryption. For the data that are available before login, the encryption key cannot be obtained on the server side, since there is no information on how to look the correct encryption key up.
+
+**Note: It must be proactively checked that MAC_INDEX, SESSION_INDEX and AD_HOC_INDEX are of a different value.**
+
+## Encrypt-Then-MAC Principle
+
+As a part of the encryption, MAC of the encrypted data is computed and sent alongside the encrypted data. We use "Encrypt-then-MAC" principle. We use following algorithm to compute a MAC:
+
+```java
+MAC_INDEX = Generator.randomBytes(16)
+KEY_TRANSPORT_MAC = KDF_INTERNAL.derive(KEY_TRANSPORT, MAC_INDEX)
+MAC = Mac.hmacSha256(KEY_TRANSPORT_MAC, ENCRYPTED_DATA)
+```
+
+**Note: It must be proactively checked that MAC_INDEX, SESSION_INDEX and AD_HOC_INDEX are of a different value.**
+
 ## Data Encryption and Decryption
 
-Data are encrypted on server using AES algorithm:
+Data are encrypted using AES algorithm:
 
 ```java
 ENCRYPTED_DATA = AES.encrypt(DATA, NONCE, KEY_TRANSPORT_ENCRYPTION)
 ```
 
-In order to allow client to decrypt the data, following information must be sent alongside with encrypted data:
+In order to allow other party to decrypt the data, following information must be sent alongside with encrypted data:
 
 - `ENCRYPTED_DATA`
 - `SESSION_INDEX`
 - `AD_HOC_INDEX`
 - `NONCE`
 
-Client decryption algorithm then goes as follows:
+For the purpose of data authentication, MAC information must be sent as well:
+
+- `MAC`
+- `MAC_INDEX`
+
+Client must first compute the `KEY_TRANSPORT_MAC` and then verify the MAC signature of the data, stopping on failure.
+
+Decryption algorithm then goes as follows:
 
 ```java
 // KEY_TRANSPORT was fetched from the device storage.
 // See [[key derivation chapter|Key-Derivation]] for details.
-KEY_TRANSPORT_PARTIAL = KDF_INTERNAL(`KEY_TRANSPORT`, `SESSION_INDEX`)
+KEY_TRANSPORT_PARTIAL = KDF_INTERNAL(KEY_TRANSPORT, SESSION_INDEX)
 KEY_TRANSPORT_ENCRYPTION = KDF_INTERNAL(KEY_TRANSPORT_PARTIAL, AD_HOC_INDEX)
 DATA = AES.decrypt(ENCRYPTED_DATA, NONCE, KEY_TRANSPORT_ENCRYPTION)
 ```
-
-## Encrypt-Then-MAC Principle
-
-As a part of the encryption, MAC of the encrypted data is computed and sent alongside the encrypted data. We use "Encrypt-then-MAC" principle, and we use `KEY_TRANSPORT_MAC = KDF.derive(KEY_TRANSPORT, 1)` as a shared MAC key.
 
 ## Standard Request and Response Payloads
 
@@ -81,13 +110,28 @@ PowerAuth 2.0 Libraries use following standard payload format for encrypted requ
 ```json
 {
     "requestObject": {
+        "type": "encrypted-nonpersonalized",
         "encryptedData": "VGhlc2UgYXJlIGVuY3J5cHRlZCBkYXRh",
+        "mac": "IGVuY3J5cHRlZCBkYXRhVGhlc2UgYXJl",
         "sessionIndex": "MTIzNDU2Nzg5MDEyMzQ1Ng==",
         "adHocIndex": "MTIzNDU2Nzg5MGFiY2RlZg==",
-        "nonce": "YWJjZGVmYWJjZGVmYWJjZA=="
+        "macIndex": "Nzg5MGMTIzNDU2FiY2RlZg==",
+        "nonce": "YWJjZGVmYWJjZGVmYWJjZA==",
+        "ephemeralPublicKey": "mYWJjZGVmYWJjZAYWJjZGVmYWJjZGVmYWJjZA=="
     }
 }
 ```
+
+| Field | Description |
+|-------|-------------|
+| `type`  | Type of the field, can be `encrypted-nonpersonalized` or `encrypted-personalized` |
+| `encryptedData` | Data encrypted with a transport key derived using the double derivation principle |
+| `mac` | Encrypted data signature |
+| `sessionIndex` | Key index specific for given session, used in the KDF for AES encryption |
+| `adHocIndex` | Key index specific for given request, used in the KDF for AES encryption |
+| `macIndex` | Key index used for given request, used in the KDF for MAC signature compitation |
+| `nonce` | A nonce value, used as IV for the AES encryption |
+| `ephemeralPublicKey` | A key used for deriving temporary secret in case of `encryption-nonpersonalized` encryption type, the value is `null` in case of `encryption-personalized` encryption type |
 
 ### Response
 
@@ -95,10 +139,16 @@ PowerAuth 2.0 Libraries use following standard payload format for encrypted requ
 {
     "status": "OK",
     "responseObject": {
+        "type": "encrypted-nonpersonalized",
         "encryptedData": "VGhlc2UgYXJlIGVuY3J5cHRlZCBkYXRh",
+        "mac": "IGVuY3J5cHRlZCBkYXRhVGhlc2UgYXJl",
         "sessionIndex": "MTIzNDU2Nzg5MDEyMzQ1Ng==",
         "adHocIndex": "MTIzNDU2Nzg5MGFiY2RlZg==",
-        "nonce": "YWJjZGVmYWJjZGVmYWJjZA=="
+        "macIndex": "Nzg5MGMTIzNDU2FiY2RlZg==",
+        "nonce": "YWJjZGVmYWJjZGVmYWJjZA==",
+        "ephemeralPublicKey": "mYWJjZGVmYWJjZAYWJjZGVmYWJjZGVmYWJjZA=="
     }
 }
 ```
+
+Fields have the same meaning as in the request, see above.
