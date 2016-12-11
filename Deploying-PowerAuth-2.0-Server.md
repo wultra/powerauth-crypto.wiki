@@ -158,4 +158,17 @@ spring.datasource.jndi-name=java:/jdbc/powerauth
 
 ### Issues with Bouncy Castle provider
 
-PowerAuth 2.0 uses Bouncy Castle as a Java cryptography provider. As a result, you should [install unlimited policy files in your JVM](http://www.bouncycastle.org/wiki/display/JA1/Provider+Installation). Also, some restrictive servers, such as Wildfly, [might require proper module setup](https://developer.jboss.org/thread/175395) to make Bouncy Castle work. Please follow the instructions provided by your server vendor on how to work with Bouncy Castle.
+PowerAuth 2.0 uses Bouncy Castle as a Java cryptography provider - this library is bundled in the WAR package. As a result, you need to [install unlimited policy files in your JVM](http://www.bouncycastle.org/wiki/display/JA1/Provider+Installation) and follow the instructions provided by your server vendor on specifics related to working with the Bouncy Castle library.
+
+#### Wildfly
+
+In order to make PowerAuth 2.0 Server work on Wildfly, you need to enable the Bouncy Castle module on the server, by adding the `<global-modules>` element in the `standalone.xml` file:
+
+```xml
+<subsystem xmlns="urn:jboss:domain:ee:4.0">
+    <!-- ... -->
+    <global-modules>
+        <module name="org.bouncycastle" slot="main"/>
+    </global-modules>
+</subsystem>
+```
