@@ -11,7 +11,3 @@ In order to integrate PowerAuth 2.0 Server with your internet banking, follow th
 Mobile banking applications usually connect to a RESTful APIs with some end-points protected by authentication. In order to enable authentication with PowerAuth 2.0, you need to integrate PowerAuth 2.0 Server with your mobile banking API using ready to use high-level libraries.
 
 In order to integrate PowerAuth 2.0 Server with your mobile banking API, follow the tutorial on [[Integration with mobile banking API|Mobile-Banking-API]].
-
-## Integration with push server
-
-Simple push server is an optional component of the PowerAuth 2.0 application stack. It supports sending push notifications via APNs (Apple) or FCM (Google) services. In order to implement processes of device registration and sending push messages, follow our tutorial on [[Integration with Push Server RESTful API|Push-Server-Integration]].
