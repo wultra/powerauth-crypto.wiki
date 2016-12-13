@@ -12,7 +12,6 @@
 **Deployment Tutorials**
 
 - [[PowerAuth 2.0 Server|Deploying-PowerAuth-2.0-Server]]
-- [[PowerAuth 2.0 Admin|Deploying-PowerAuth-2.0-Admin]]
 - [[PowerAuth 2.0 REST API|Deploying-PowerAuth-2.0-Standard-RESTful-API]]
 - [[PowerAuth 2.0 CMD Client|Using-PowerAuth-2.0-Reference-Client]]
 
