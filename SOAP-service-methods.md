@@ -32,6 +32,10 @@ Following methods are published using the service:
     - createIntegration
     - getIntegrationList
     - removeIntegration
+- Callback URL management
+    - createCallbackUrl
+    - getCallbackUrlList
+    - removeCallbackUrl
 
 ## System status
 
@@ -655,6 +659,81 @@ Remove integration with given ID.
 | `String` | `id` | ID of an integration to be removed. |
 | `Boolean` | `removed` | Flag specifying if an integration was removed or not. |
 
+### Method 'createCallbackUrl'
+
+Creates a callback URL with given parameters.
+
+#### Request
+
+`CreateCallbackUrlRequest`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `Long` | `applicationId` | Associated application ID. |
+| `String` | `name` | Callback URL name, for visual identification. |
+| `String` | `callbackUrl` | Callback URL that should be notified about activation status updates. |
+
+#### Response
+
+`CreateCallbackUrlResponse`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `String` | `id` | Callback URL identifier (UUID4). |
+| `Long` | `applicationId` | Associated application ID. |
+| `String` | `name` | Callback URL name, for visual identification. |
+| `String` | `callbackUrl` | Callback URL that should be notified about activation status updates. |
+
+### Method 'getCallbackUrlList'
+
+Get the list of all callbacks for given application.
+
+#### Request
+
+`GetCallbackUrlListRequest`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `Long` | `applicationId` | Application ID for which to fetch callback URLs. |
+
+#### Response
+
+`GetCallbackUrlListResponse`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `CallbackUrlList[]` | `callbackUrlList` | Callback URL list. |
+
+`GetCallbackUrlListResponse.CallbackUrlList`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `String` | `id` | Callback URL identifier (UUID4). |
+| `Long` | `applicationId` | Associated application ID. |
+| `String` | `name` | Callback URL name, for visual identification. |
+| `String` | `callbackUrl` | Callback URL that should be notified about activation status updates. |
+
+### Method 'removeCallbackUrl'
+
+Remove callback URL with given ID.
+
+#### Request
+
+`RemoveCallbackUrlRequest`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `String` | `id` | ID of an callback URL to be removed. |
+
+#### Response
+
+`RemoveCallbackUrlResponse`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `String` | `id` | ID of an callback URL to be removed. |
+| `Boolean` | `removed` | Flag specifying if a callback URL was removed or not. |
+
 ## Used enums
 
 This chapter lists all enums used by PowerAuth 2.0 Server SOAP service.
@@ -671,6 +750,8 @@ This chapter lists all enums used by PowerAuth 2.0 Server SOAP service.
 When adding documentation for a new method, use this template:
 
 ### Method 'methodName'
+
+Lorem ipsum description.
 
 #### Request
 

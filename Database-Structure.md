@@ -108,7 +108,7 @@ Columns:
 | note | TEXT | - | Additional information about the validation result. |
 | timestamp_created | DATETIME | - | A timestamp of the validation attempt. |
 
-### Integration credentials table
+### Integration Credentials Table
 
 Table name: `pa_integration`
 
@@ -122,3 +122,18 @@ Columns:
 | name | VARCHAR(255) | - | Integration name, anything that visually identifies the associated application. |
 | client_token | VARCHAR(37) | - | Integration username, UUID Level 4 format. |
 | client_secret | VARCHAR(37) | - | Integration password, UUID Level 4 format. |
+
+### Application Callback URL Table
+
+Table name: `pa_application_callback`
+
+Purpose: Stores callback URLs - per-application endpoints that are notified whenever an activation status changes.
+
+Columns:
+
+| Name | Type | Info | Note |
+|------|------|---------|------|
+| id | VARCHAR(37) | primary key | Unique callback URL identifier, UUID Level 4 format. |
+| application_id | BIGINT(20) | foreign key: pa\_application.id | Associated application ID. |
+| name | VARCHAR(255) | - | Callback name, anything that visually identifies the callback purpose. |
+| callback_url | TEXT | - | Callback URL value, any URL that can receive activation update callback. |
