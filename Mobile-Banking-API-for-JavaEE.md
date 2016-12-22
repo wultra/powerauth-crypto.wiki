@@ -3,7 +3,7 @@
 ```xml
 <dependency>
     <groupId>io.getlime.security</groupId>
-    <artifactId>powerauth-restful-security-spring</artifactId>
+    <artifactId>powerauth-restful-security-javaee</artifactId>
     <version>0.13.0</version>
 </dependency>
 ```
