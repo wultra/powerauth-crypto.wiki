@@ -26,12 +26,10 @@ All error responses that are produced by the PowerAuth 2.0 Standard RESTful API 
 ```json
 {
 	"status": "ERROR",
-	"responseObject": [
-		{
-			"code": "ERROR_CODE",
-			"message": "ERROR_MESSAGE_IN_ENGLISH"
-		}
-	]
+	"responseObject": {
+		"code": "ERROR_CODE",
+		"message": "ERROR_MESSAGE_IN_ENGLISH"
+	}
 }
 ```
 

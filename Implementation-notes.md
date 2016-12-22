@@ -79,7 +79,7 @@ This format matches the `ACTIVATION_ID_SHORT` format.
 
 _Note: A single `ACTIVATION_OTP` must be valid only for a limited period of time (activation time window), that should be rather short (in minutes at most). Also, the activation OTP can be used only once - the moment client application sends and receives the encrypted public keys, it must be marked as "already used"._
 
-## Entering values in client applications
+## Entering Values in Client Application
 
 Entering `ACTIVATION_ID_SHORT`, `ACTIVATION_OTP` and `ACTIVATION_SIGNATURE` can be expedited for example by using QR code for the storage. PowerAuth 2.0 defines using following format of information:
 

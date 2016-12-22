@@ -1,6 +1,6 @@
 The goal of this chapter is to define used functions related to cryptography and data manipulation. The definitions crafted in this chapter are then used in pseudo-codes in documentation. You can learn more about actual implementation of following functions in the "Implementation Notes" section.
 
-## Cryptographic functions
+## Cryptographic Functions
 
 Following basic cryptography algorithms and parameters are used in the PowerAuth 2.0 cryptography description:
 
@@ -26,7 +26,7 @@ Following basic cryptography algorithms and parameters are used in the PowerAuth
 - **KDF_INTERNAL** - A second key derivation function for the algorithm internal purposes used to derive a symmetric key with specific "index" (in this case, byte[16]) from a given master key. Uses HMAC-SHA256 to derive the new key in following way: `index` used as HMAC-SHA256 key, provided symmetric key `masterKey` is converted to key byres used as HMAC-SHA256 data, resulting 32B long byte array is then XORed on per-byte basis to obtain 16B ling byte array (0th with 16th, 1st with 17th, etc.).
 	- `SecretKey derivedKey = KDF_INTERNAL.derive(SecretKey masterKey, byte[] index)`
 
-## Helper functions
+## Helper Functions
 
 These functions are used in the pseudo-codes:
 

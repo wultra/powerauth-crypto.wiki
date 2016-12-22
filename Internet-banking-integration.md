@@ -5,15 +5,15 @@ This tutorial shows the way internet banking (or other "master front-end applica
 - **Activation record listing** - Application must be able to lookup and display activation records for given user in order to show what activations does the given user have and to allow performing the activation status management tasks.
 - **Activation status management tasks** - Application must be able to manage states of the given activation - to block, unblock or remove a given activation.
 
-## Prerequisites for the tutorial
+## Prerequisites For the Tutorial
 
 - Running PowerAuth 2.0 Server with available SOAP interface.
 - Knowledge of applications based on Spring Framework.
 - Software: IDE - Spring Tool Suite, Java EE Application Server (Pivotal Server, Tomcat, ...)
 
-## Integration manual
+## Integration Manual
 
-### Add a Maven dependency
+### Add a Maven Dependency
 
 To add a PowerAuth support in your application, add Maven dependency for PowerAuth RESTful Client module in your `pom.xml` file:
 
@@ -96,7 +96,7 @@ public PowerAuthServiceClient powerAuthClient(Jaxb2Marshaller marshaller) {
 
 _Note: For SOAP interface, PowerAuth 2.0 Server uses WS-Security, `UsernameToken` validation (plain text password). The RESTful interface is secured using Basic HTTP Authentication (pre-emptive)._
 
-### Using the PowerAuthServiceClient in your sources
+### Using the PowerAuthServiceClient in Your Sources
 
 In order to use a `PowerAuthServiceClient` instance, you can easily `@autowire` it in your class, for example in your Spring MVC `@Controller`, like this:
 
@@ -113,7 +113,7 @@ public class AuthenticationController {
 }
 ```
 
-### Obtaining the new activation data
+### Obtaining the New Activation Data
 
 To generate a new activation data for a given user ID, call the `initActivation` method of the `PowerAuthServiceClient` instance.
 
@@ -141,7 +141,7 @@ request.setTimestampActivationExpire(xmlCalendarWithDate(expireBefore)); // opti
 InitActivationResponse response = powerAuthServiceClient.initActivation(request);
 ```
 
-### Committing activation
+### Committing Activation
 
 To commit an activation with given `activationId`, call the `commitActivation` method of the `PowerAuthServiceClient` instance. You should allow committing an activation as soon as it changes it's state from `CREATED` (initial state) to `OTP_USED` (state after the key exchange is complete).
 
@@ -158,7 +158,7 @@ request.setActivationId(activationId)
 CommitActivationResponse response = powerAuthServiceClient.commitActivation(request);
 ```
 
-### Getting the list and detail for the given activation
+### Getting the List and Detail For the Given Activation
 
 To get the list of activations for a given user ID, call the `getActivationListForUser` method of the `PowerAuthServiceClient` instance. Use this method to display the list of activations in a user interface, for the purpose of activation management. Each activation contains following attributes:
 
@@ -199,7 +199,7 @@ request.setActivationId(activationId)
 GetActivationStatusResponse response = powerAuthServiceClient.getActivationStatus(request);
 ```
 
-### Blocking, unblocking and removing activation
+### Blocking, Unblocking and Removing Activation
 
 To block an activation with given `activationId`, call the `blockActivation` method of the `PowerAuthServiceClient` instance. Only activations in `ACTIVE` state can be blocked.
 
@@ -246,7 +246,7 @@ request.setActivationId(activationId)
 RemoveActivationResponse response = powerAuthServiceClient.removeActivation(request);
 ```
 
-### Getting the signature audit records
+### Getting the Signature Audit Records
 
 To get the list of performed signature attempts for a given user ID, call the `getSignatureAuditLog` method of the `PowerAuthServiceClient` instance. Use this method to display the list of performed signature attempts, for example in a back-office user interface. This is especially useful for the purpose of security auditing and customer support. Each signature audit record contains following attributes:
 

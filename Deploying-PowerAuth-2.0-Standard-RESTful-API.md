@@ -39,7 +39,7 @@ The default configuration works best with Apache Tomcat server running on defaul
 
 To deploy PowerAuth 2.0 Standard RESTful API to Apache Tomcat, simply copy the WAR file in your `webapps` folder or deploy it using the "Tomcat Web Application Manager" application (usually deployed on default Tomcat address `http://localhost:8080/manager`).
 
-## Deploying PowerAuth 2.0 Standard RESTful API outside the container
+## Deploying PowerAuth 2.0 Standard RESTful API Outside the Container
 
 You can also execute WAR file directly using the following command:
 

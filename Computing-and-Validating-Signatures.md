@@ -2,7 +2,7 @@ While PowerAuth 2.0 can be used for signing any type of data, the main objective
 
 In practical deployment, Intermediate Server Application is responsible for building the normalized data for the purpose of computing the signature and passing it to PowerAuth 2.0 Server, since it knows details about the networking operation (for example, it knows what endpoint is being signed, what HTTP method it uses, etc.). PowerAuth 2.0 Server can then just simply accept any data and signature and perform signature validation - in ideal world, PowerAuth 2.0 Server should know nothing about the business domain it is used in.
 
-## Computing the signature
+## Computing the Signature
 
 PowerAuth 2.0 signature is in principle multi-factor - it uses all keys as defined in "PowerAuth Key Derivation" chapter. The signature may include one, two or three factors, therefore achieving 1FA, 2FA or 3FA. In order to determine the type of the signature, following constants are used:
 
@@ -65,7 +65,7 @@ X-PowerAuth-Authorization: PowerAuth
 	pa_signature="12345678-12345678-12345678",
 	pa_version="2.0"
 ```
-## Normalized data for HTTP requests
+## Normalized Data for HTTP Requests
 
 Normalized data to be signed are built using the following procedure:
 
@@ -93,7 +93,7 @@ _Note: Note that the `APPLICATION_SECRET` is technically outside the request dat
 	- In case of request with body (such as POST and PUT requests), data from the resource body (bytes) are encoded using Base64 with UTF-8 encoding and appended:
 		- `REQUEST_DATA = BASE64.encode(ByteUtils.getBytes(HTTP['body']))`
 
-## Validating the signature
+## Validating the Signature
 
 PowerAuth 2.0 Server can validate the signature using the following mechanism:
 

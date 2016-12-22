@@ -15,19 +15,19 @@ A typical use-case for PowerAuth 2.0 protocol would be assuring the security of 
 - [[Implementation details|Implementation-notes]]
 - [[List of used keys|List-of-used-keys]]
 
-## Deployment tutorials
+## Deployment Tutorials
 
 - [[Deploying PowerAuth 2.0 Server|Deploying-PowerAuth-2.0-Server]]
 - [[Deploying PowerAuth 2.0 Standard RESTful API|Deploying-PowerAuth-2.0-Standard-RESTful-API]]
 - [[Using PowerAuth 2.0 Reference Client|Using-PowerAuth-2.0-Reference-Client]]
 
-## Integration tutorials
+## Integration Tutorials
 
 - [[Overview of system integration|Integration-tutorials]]
 - [[Integrate PowerAuth 2.0 Server with a mobile banking server app|Mobile-Banking-API]]
 - [[Integrate PowerAuth 2.0 Server with an Internet banking server app|Internet-banking-integration]]
 
-## Reference manual
+## Reference Manual
 
 - [[SOAP interface methods|SOAP-service-methods]]
 - [[PowerAuth 2.0 Database Structure|Database-Structure]]

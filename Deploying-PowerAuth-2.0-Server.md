@@ -8,13 +8,13 @@ You can download the latest `powerauth-java-server.war` at the releases page:
 
 - https://github.com/lime-company/lime-security-powerauth/releases
 
-## Adding database connector on classpath
+## Adding Database Connector on Classpath
 
 PowerAuth 2.0 Server supports any JPA 2.0 compatible database engine. In order for the database connectivity to work, you need to add appropriate DB client libraries on your classpath.
 
 For example, when using MySQL with Tomcat, make sure to add `mysql-connector-java-${VERSION}.jar` to the `${CATALINA_HOME}/lib` folder (server restart will be required).
 
-## Creating the database schema
+## Creating the Database Schema
 
 In order for the PowerAuth 2.0 Server to work, you need to have a correct schema in the database. To create the correct database schema, execute these SQL scripts for your database engine (MySQL is used by default):
 
@@ -24,7 +24,7 @@ You can read more about PowerAuth 2.0 Server database schema in following guide:
 
 - [Database Structure](https://github.com/lime-company/lime-security-powerauth/wiki/Database-Structure)
 
-## Connecting PowerAuth 2.0 Server to database
+## Connecting PowerAuth 2.0 Server to Database
 
 The default database connectivity parameters in `powerauth-java-server.war` are following (MySQL defaults):
 
@@ -38,7 +38,7 @@ spring.jpa.hibernate.ddl-auto=none
 
 These parameters are of course only for the testing purposes, they are not suitable for production environment. They should be overridden for your production environment using a standard [Spring database connectivity related properties](https://docs.spring.io/spring-boot/docs/current/reference/html/boot-features-sql.html#boot-features-connect-to-production-database).
 
-## PowerAuth 2.0 Server configuration
+## PowerAuth 2.0 Server Configuration
 
 _(optional)_ Optionally, you may set up following properties in order to configure your PowerAuth 2.0 Server instance:
 
@@ -69,7 +69,7 @@ Values of `ID`, `CLIENT_TOKEN` and `CLIENT_SECRET` must be in UUID Level 4 forma
 
 _Note: For SOAP interface, PowerAuth 2.0 Server uses WS-Security, `UsernameToken` validation (plain text password). The RESTful interface is secured using Basic HTTP Authentication (pre-emptive)._
 
-## Deploying PowerAuth 2.0 Server WAR file
+## Deploying PowerAuth 2.0 Server WAR File
 
 You can deploy PowerAuth 2.0 Server WAR into any Java EE container.
 
@@ -77,7 +77,7 @@ The default configuration works best with Apache Tomcat server running on defaul
 
 To deploy PowerAuth 2.0 Server to Apache Tomcat, simply copy the WAR file in your `webapps` folder or deploy it using the "Tomcat Web Application Manager" application (usually deployed on default Tomcat address `http://localhost:8080/manager`).
 
-## Deploying PowerAuth 2.0 Server outside the container
+## Deploying PowerAuth 2.0 Server Outside the Container
 
 You can also execute PowerAuth 2.0 Server WAR file directly using the following command:
 
@@ -87,9 +87,9 @@ java -jar powerauth-java-server.war
 
 _Note: You can overwrite the port using `-Dserver.port=8090` parameter to avoid port conflicts._
 
-## Generating your first application
+## Generating Your First Application
 
-In order to initialize the database with an application, call PowerAuth 2.0 Server endpoint:
+In order to initialize the database with an application, call PowerAuth 2.0 Server RESTful service endpoint:
 
 ```bash
 $ curl -s -H "Content-Type: application/json" -X POST -d '{ "requestObject": { "applicationName": "DEMO APPLICATION NAME" } }' http://localhost:8080/powerauth-java-server/rest/pa/application/create | json_pp
@@ -137,7 +137,7 @@ You can then use these values in your PowerAuth 2.0 Client application. Read the
 
 ## Troubleshooting
 
-### Issues with database connectivity
+### Issues With Database Connectivity
 
 Note that some database engines (for example MySQL) let you specify the default schema as a part of a URL. Other engines, for example **Oracle**, do not allow this. In order to specify the correct default schema, you need to use a following property:
 
@@ -156,7 +156,7 @@ spring.jpa.hibernate.ddl-auto=none
 spring.datasource.jndi-name=java:/jdbc/powerauth
 ```
 
-### Issues with Bouncy Castle provider
+### Issues With Bouncy Castle Provider
 
 PowerAuth 2.0 uses Bouncy Castle as a Java cryptography provider - this library is bundled in the WAR package. As a result, you need to [install unlimited policy files in your JVM](http://www.bouncycastle.org/wiki/display/JA1/Provider+Installation) and follow the instructions provided by your server vendor on specifics related to working with the Bouncy Castle library.
 
