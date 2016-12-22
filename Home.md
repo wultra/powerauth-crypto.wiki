@@ -6,14 +6,14 @@ A typical use-case for PowerAuth 2.0 protocol would be assuring the security of 
 
 ## PowerAuth 2.0 Specification
 
-- [[Basic definitions|Basic-definitions]]
+- [[Basic Definitions|Basic-definitions]]
 - [[Activation|Activation]]
 - [[Key Derivation|Key-derivation]]
 - [[Computing and Validating Signatures|Computing-and-validating-signatures]]
 - [[End-To-End Encryption|End-To-End-Encryption]]
 - [[Standard RESTful API|Standard-restful-api]]
-- [[Implementation details|Implementation-notes]]
-- [[List of used keys|List-of-used-keys]]
+- [[Implementation Details|Implementation-notes]]
+- [[List of Used Keys|List-of-used-keys]]
 
 ## Deployment Tutorials
 
@@ -23,13 +23,21 @@ A typical use-case for PowerAuth 2.0 protocol would be assuring the security of 
 
 ## Integration Tutorials
 
-- [[Overview of system integration|Integration-tutorials]]
-- [[Integrate PowerAuth 2.0 Server with a mobile banking server app|Mobile-Banking-API]]
-- [[Integrate PowerAuth 2.0 Server with an Internet banking server app|Internet-banking-integration]]
+- [[Overview of System Integration|Integration-tutorials]]
+
+### Spring
+
+- [[Integrate PowerAuth 2.0 Server With a Mobile Banking Server App|Mobile-Banking-API-for-Spring]]
+- [[Integrate PowerAuth 2.0 Server With an Internet Banking Server App|Internet-banking-integration-for-JavaEE]]
+
+### JAX-RS
+
+- [[Integrate PowerAuth 2.0 Server With a Mobile Banking Server App|Mobile-Banking-API-for-Spring]]
+- [[Integrate PowerAuth 2.0 Server With a Mobile Banking Server App|Mobile-Banking-API-for-JavaEE]]
 
 ## Reference Manual
 
-- [[SOAP interface methods|SOAP-service-methods]]
+- [[SOAP Interface Methods|SOAP-service-methods]]
 - [[PowerAuth 2.0 Database Structure|Database-Structure]]
 - [[PowerAuth 2.0 Server Error Codes|Server-Error-Codes]]
 

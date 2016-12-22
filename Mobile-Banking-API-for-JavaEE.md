@@ -1,4 +1,14 @@
+This tutorial shows the way mobile API developers who build their applications with JAX-RS integrate with PowerAuth 2.0 Server.
+
+## Prerequisites for the tutorial
+
+- Running PowerAuth 2.0 Server with available SOAP interface.
+- Knowledge of Java EE applications based on JAX-RS.
+- Software: IDE - Spring Tool Suite, Java EE Application Server (Pivotal Server, Tomcat, ...)
+
 ## Add Maven Dependency
+
+To add PowerAuth 2.0 support in your RESTful API, add Maven dependency for PowerAuth RESTful Security module in your `pom.xml` file:
 
 ```xml
 <dependency>
@@ -8,7 +18,11 @@
 </dependency>
 ```
 
+To read about PowerAuth project Maven modules, visit [[Maven modules|Maven-modules]] documentation.
+
 ## Produce Required Beans
+
+In order to connect to the correct PowerAuth 2.0 Server, you need to add a producer that configures SOAP service endpoint and default application configuration.
 
 ```java
 @Dependent
@@ -31,7 +45,15 @@ public class PowerAuthBeanFactory {
 }
 ```
 
+## Setting Up Credentials
+
+// TODO: Describe SOAP client WS-Security configuration
+
+_Note: For SOAP interface, PowerAuth 2.0 Server uses WS-Security, `UsernameToken` validation (plain text password). The RESTful interface is secured using Basic HTTP Authentication (pre-emptive)._
+
 ## Register Resources
+
+In order to automatically use resources, exception resolvers and filters, you need to register them in your application. For plain JAX-RS application, this is how to do it:
 
 ```java
 @ApplicationPath("/")
@@ -41,12 +63,11 @@ public class JavaEEApplication extends Application {
     public Set<Class<?>> getClasses() {
         Set<Class<?>> resources = new HashSet<>();
 
-        // Your properties
+        // Your resources
         // ...
         // ...
 
         // PowerAuth 2.0 Controllers
-        resources.add(AuthenticationController.class);
         resources.add(ActivationController.class);
         resources.add(SecureVaultController.class);
 
@@ -64,7 +85,43 @@ public class JavaEEApplication extends Application {
 }
 ```
 
+Note that Jersey uses `ResourceConfig` subclass for a similar purpose...
+
+## Custom PowerAuth Application Configuration
+
+_(optional)_
+
+PowerAuth uses the concept of `application ID` and `application secret`. While `applicationId` attribute is transmitted with requests in `X-PowerAuth-Authorization` header, `applicationSecret` is shared implicitly between client and server and is a part of the actual signature value. Applications are a first class citizen in PowerAuth protocol. Intermediate application, however, may influence which applications are accepted by implementing following configuration.
+
+```java
+public class ApplicationConfiguration implements PowerAuthApplicationConfiguration {
+
+  @Override
+  public boolean isAllowedApplicationKey(String applicationKey) {
+    return true; // default implementation
+  }
+
+  @Override
+  public Map<String, Object> statusServiceCustomObject() {
+    return null; // default implementation
+  }
+
+}
+```
+
+You can then return instance of this class in the producer method mentioned above, instead of `DefaultApplicationConfiguration` instance.
+
 ## Validate Signatures
+
+In order to validate request signatures, you need to:
+
+- inject a `HttpServletRequest` instance using the `@Context` annotation
+- inject a `PowerAuthAuthenticationProvider` instance
+- add `@HeaderParam(value = PowerAuthHttpHeader.HEADER_NAME) String authHeader` in resource methods
+
+Then, you can process the header and request using the authentication provider.
+
+Here is the source code example:
 
 ```java
 @Path("pa/signature")

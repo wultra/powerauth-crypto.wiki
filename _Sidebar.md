@@ -18,7 +18,8 @@
 **Integration Tutorials**
 
 - [[Overview|Integration-Tutorials]]
-- [[Mobile Banking API|Mobile-Banking-API]]
+- [[Mobile Banking API (Spring)|Mobile-Banking-API-for-Spring]]
+- [[Mobile Banking API (JAX-RS)|Mobile-Banking-API-for-JavaEE]]
 - [[Internet Banking|Internet-Banking-Integration]]
 
 **Reference Manual**

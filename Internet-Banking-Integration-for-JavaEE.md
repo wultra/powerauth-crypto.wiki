@@ -1,14 +1,9 @@
-This tutorial shows the way internet banking (or other "master front-end application") developers integrate with PowerAuth 2.0 Server. There are several tasks a master front-end application must usually perform:
-
-- **Activation initialization** - Application must be able to generate a new activation data, in order to allow PowerAuth 2.0 Client to start the activation flow.
-- **Activation commit** - As soon as the PowerAuth 2.0 Client application finishes the key exchange and user authorizes the exchange in the master front-end application (for example by rewriting an SMS code or code from a HW token), master fromt-end application must commit the activation to make it active and useable for request signing.
-- **Activation record listing** - Application must be able to lookup and display activation records for given user in order to show what activations does the given user have and to allow performing the activation status management tasks.
-- **Activation status management tasks** - Application must be able to manage states of the given activation - to block, unblock or remove a given activation.
+This tutorial shows the way internet banking (or other "master front-end application") developers integrate with PowerAuth 2.0 Server.
 
 ## Prerequisites For the Tutorial
 
 - Running PowerAuth 2.0 Server with available SOAP interface.
-- Knowledge of applications based on Spring Framework.
+- Knowledge of Java EE applications based on JAX-RS.
 - Software: IDE - Spring Tool Suite, Java EE Application Server (Pivotal Server, Tomcat, ...)
 
 ## Integration Manual
@@ -20,7 +15,7 @@ To add a PowerAuth support in your application, add Maven dependency for PowerAu
 ```xml
 <dependency>
     <groupId>io.getlime.security</groupId>
-    <artifactId>powerauth-java-client</artifactId>
+    <artifactId>powerauth-java-client-axis</artifactId>
     <version>0.13.0</version>
 </dependency>
 ```
@@ -29,86 +24,42 @@ To read about PowerAuth project Maven modules, visit [[Maven modules|Maven-modul
 
 ### Configure PowerAuth SOAP Service
 
-In order to connect to the correct PowerAuth 2.0 Server, you need to add following configuration:
+In order to connect to the correct PowerAuth 2.0 Server, you need to add following producer class:
 
 ```java
-@Configuration
-@ComponentScan(basePackages = {"io.getlime"})
-public class PowerAuthWebServiceConfiguration {
+@Dependent
+public class PowerAuthBeanFactory {
 
-	@Bean
-	public Jaxb2Marshaller marshaller() {
-		Jaxb2Marshaller marshaller = new Jaxb2Marshaller();
-		marshaller.setContextPath("io.getlime.powerauth.soap");
-		return marshaller;
-	}
-
-	@Bean
-	public PowerAuthServiceClient powerAuthClient(Jaxb2Marshaller marshaller) {
-		PowerAuthServiceClient client = new PowerAuthServiceClient();
-		client.setDefaultUri("http://localhost:8080/powerauth-java-server/soap");
-		client.setMarshaller(marshaller);
-		client.setUnmarshaller(marshaller);
-		return client;
-	}
+    @Produces
+    public PowerAuthServiceClient buildClient() {
+        try {
+            return new PowerAuthServiceClient("http://localhost:8080/powerauth-java-server/soap");
+        } catch (AxisFault axisFault) {
+            return null;
+        }
+    }
 
 }
 ```
 
 ### Setting Up Credentials
 
-_(optional)_ In case PowerAuth 2.0 Server uses a [restricted access flag in the server configuration](https://github.com/lime-company/lime-security-powerauth/wiki/Deploying-PowerAuth-2.0-Server#enabling-powerauth-20-server-security), you need to configure credentials for the WS-Security so that your client can connect to the SOAP service - modify your `PowerAuthWebServiceConfiguration` to include `Wss4jSecurityInterceptor` bean, like so:
-
-```java
-@Value("${powerauth.service.security.clientToken}")
-private String clientToken;
-
-@Value("${powerauth.service.security.clientSecret}")
-private String clientSecret;
-
-@Bean
-public Wss4jSecurityInterceptor securityInterceptor(){
-    Wss4jSecurityInterceptor wss4jSecurityInterceptor = new Wss4jSecurityInterceptor();
-    wss4jSecurityInterceptor.setSecurementActions("UsernameToken");
-    wss4jSecurityInterceptor.setSecurementUsername(clientToken);
-    wss4jSecurityInterceptor.setSecurementPassword(clientSecret);
-    wss4jSecurityInterceptor.setSecurementPasswordType(WSConstants.PW_TEXT);
-    return wss4jSecurityInterceptor;
-}
-
-// ...
-
-@Bean
-public PowerAuthServiceClient powerAuthClient(Jaxb2Marshaller marshaller) {
-    PowerAuthServiceClient client = new PowerAuthServiceClient();
-    client.setDefaultUri(powerAuthServiceUrl);
-    client.setMarshaller(marshaller);
-    client.setUnmarshaller(marshaller);
-    // ****
-    // HERE ==> Add interceptors for the security
-    // ****
-    client.setInterceptors(new ClientInterceptor[] {
-            securityInterceptor()
-    });
-    return client;
-}
-```
+//TODO: Describe SOAP client WS-Security configuration
 
 _Note: For SOAP interface, PowerAuth 2.0 Server uses WS-Security, `UsernameToken` validation (plain text password). The RESTful interface is secured using Basic HTTP Authentication (pre-emptive)._
 
 ### Using the PowerAuthServiceClient in Your Sources
 
-In order to use a `PowerAuthServiceClient` instance, you can easily `@autowire` it in your class, for example in your Spring MVC `@Controller`, like this:
+In order to use a `PowerAuthServiceClient` instance, you can easily `@Inject` it in your class, for example in your resource class, like this:
 
 ```java
-@Controller
-@RequestMapping(value = "/ib/settings")
-public class AuthenticationController {
+@Path(value = "/ib/settings")
+public class IBSettingsResource {
 
-    @Autowired
+    @Inject
     private PowerAuthServiceClient powerAuthServiceClient;
 
-    // ... Controller code
+    // ... Resource code
 
 }
 ```

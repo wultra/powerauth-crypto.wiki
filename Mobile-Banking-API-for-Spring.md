@@ -1,28 +1,14 @@
-This tutorial shows the way mobile API developers integrate with PowerAuth 2.0 Server. There are several tasks mobile API service must perform in order for the PowerAuth to work:
-
-- **Activation flow** - Mobile API must publish activation related endpoints for standard PowerAuth 2.0 API, so that client is able to perform PowerAuth key exchange. See "Standard RESTful API" chapter for details.
-- **Vault unlocking** - Mobile API must publish secure vault unlocking endpoints for standard PowerAuth 2.0 API, so that client is able to unlock vault and retrieve original device private key.
-- **Request signing** - Mobile API must call PowerAuth 2.0 Server for all endpoints that should validate the signature.
+This tutorial shows the way mobile API developers who build their applications on top of Spring framework can integrate with PowerAuth 2.0 Server.
 
 ## Prerequisites for the tutorial
 
 - Running PowerAuth 2.0 Server with available SOAP interface.
-- Knowledge of applications based on Spring Framework.
+- Knowledge of Java EE applications based on Spring Framework.
 - Software: IDE - Spring Tool Suite, Java EE Application Server (Pivotal Server, Tomcat, ...)
 
-## Integration manual
+## Add a Maven dependency
 
-### Create a new project
-
-Start Spring Tool Suite and select `File > New > Spring Starter Project`.
-
-Name the project for example `mobile-banking-api-java` and configure your project (see image below). Click `Next`.
-
-Select `Core > Security`, `Web > Web` and `Web > WS`. Click `Finish` and wait for Maven to do all the necessary setup work.
-
-### Add a Maven dependency
-
-To add PowerAuth support in your RESTful API, add Maven dependency for PowerAuth RESTful Security module in your `pom.xml` file:
+To add PowerAuth 2.0 support in your RESTful API, add Maven dependency for PowerAuth RESTful Security module in your `pom.xml` file:
 
 ```xml
 <dependency>
@@ -34,7 +20,7 @@ To add PowerAuth support in your RESTful API, add Maven dependency for PowerAuth
 
 To read about PowerAuth project Maven modules, visit [[Maven modules|Maven-modules]] documentation.
 
-### Configure PowerAuth SOAP Service
+## Configure PowerAuth SOAP Service
 
 In order to connect to the correct PowerAuth 2.0 Server, you need to add following configuration:
 
@@ -62,7 +48,7 @@ public class PowerAuthWebServiceConfiguration {
 }
 ```
 
-### Setting Up Credentials
+## Setting Up Credentials
 
 _(optional)_ In case PowerAuth 2.0 Server uses a [restricted access flag in the server configuration](https://github.com/lime-company/lime-security-powerauth/wiki/Deploying-PowerAuth-2.0-Server#enabling-powerauth-20-server-security), you need to configure credentials for the WS-Security so that your client can connect to the SOAP service - modify your `PowerAuthWebServiceConfiguration` to include `Wss4jSecurityInterceptor` bean, like so:
 
@@ -103,7 +89,7 @@ public PowerAuthServiceClient powerAuthClient(Jaxb2Marshaller marshaller) {
 
 _Note: For SOAP interface, PowerAuth 2.0 Server uses WS-Security, `UsernameToken` validation (plain text password). The RESTful interface is secured using Basic HTTP Authentication (pre-emptive)._
 
-### Register a PowerAuth components
+## Register PowerAuth Components
 
 As a part of the PowerAuth integration setup, you need to register following components by registering appropriate `@Beans` and by adding these components to the Spring life-cycle in your `WebMvcConfigurerAdapter`:
 
@@ -126,7 +112,6 @@ public class WebApplicationConfig extends WebMvcConfigurerAdapter {
     FilterRegistrationBean registrationBean = new FilterRegistrationBean();
     registrationBean.setFilter(new PowerAuthRequestFilter());
     registrationBean.setMatchAfter(true);
-    registrationBean.addUrlPatterns("/secured/*");
     return registrationBean;
   }
 
@@ -151,7 +136,7 @@ public class WebApplicationConfig extends WebMvcConfigurerAdapter {
 
 And finally, the `FilterRegistrationBean` (with the `PowerAuthRequestFilter` filter) is a technical component that passes the HTTP request body as an attribute of `HttpServletRequest`, so that it can be used for signature validation.
 
-### Register a PowerAuth application registry
+### Register a PowerAuth Application Configuration
 
 _(optional)_
 
