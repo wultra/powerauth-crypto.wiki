@@ -14,7 +14,7 @@ To add PowerAuth 2.0 support in your RESTful API, add Maven dependency for Power
 <dependency>
     <groupId>io.getlime.security</groupId>
     <artifactId>powerauth-restful-security-javaee</artifactId>
-    <version>0.13.0</version>
+    <version>${powerauth.version}</version>
 </dependency>
 ```
 
@@ -148,7 +148,7 @@ public class AuthenticationController {
         // ##EXAMPLE: ... or you can grab a user ID like this and use it for querying back-end:
         // ##EXAMPLE: String userId = apiAuthentication.getUserId();
 
-        PowerAuthApiAuthenticationBase auth = authenticationProvider.validateRequestSignature(
+        PowerAuthApiAuthentication auth = authenticationProvider.validateRequestSignature(
                 request,
                 "/pa/signature/validate",
                 authHeader

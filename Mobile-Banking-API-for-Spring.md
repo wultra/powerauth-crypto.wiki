@@ -12,9 +12,9 @@ To add PowerAuth 2.0 support in your RESTful API, add Maven dependency for Power
 
 ```xml
 <dependency>
-  <groupId>io.getlime.security</groupId>
-  <artifactId>powerauth-restful-security</artifactId>
-  <version>0.13.0</version>
+    <groupId>io.getlime.security</groupId>
+    <artifactId>powerauth-restful-security</artifactId>
+    <version>${powerauth.version}</version>
 </dependency>
 ```
 
@@ -26,24 +26,27 @@ In order to connect to the correct PowerAuth 2.0 Server, you need to add followi
 
 ```java
 @Configuration
-@ComponentScan(basePackages = {"io.getlime.rest"})
+@ComponentScan(basePackages = {"io.getlime.security.powerauth"})
 public class PowerAuthWebServiceConfiguration {
 
-  @Bean
-  public Jaxb2Marshaller marshaller() {
-    Jaxb2Marshaller marshaller = new Jaxb2Marshaller();
-    marshaller.setContextPath("io.getlime.powerauth.soap");
-    return marshaller;
-  }
+    @Value("${powerauth.service.url}")
+    private String powerAuthServiceUrl;
 
-  @Bean
-  public PowerAuthServiceClient powerAuthClient(Jaxb2Marshaller marshaller) {
-    PowerAuthServiceClient client = new PowerAuthServiceClient();
-    client.setDefaultUri("http://localhost:8080/powerauth-java-server/soap");
-    client.setMarshaller(marshaller);
-    client.setUnmarshaller(marshaller);
-    return client;
-  }
+    @Bean
+    public Jaxb2Marshaller marshaller() {
+        Jaxb2Marshaller marshaller = new Jaxb2Marshaller();
+        marshaller.setContextPath("io.getlime.powerauth.soap");
+        return marshaller;
+    }
+
+    @Bean
+    public PowerAuthServiceClient powerAuthClient(Jaxb2Marshaller marshaller) {
+        PowerAuthServiceClient client = new PowerAuthServiceClient();
+        client.setDefaultUri(powerAuthServiceUrl);
+        client.setMarshaller(marshaller);
+        client.setUnmarshaller(marshaller);
+        return client;
+    }
 
 }
 ```
@@ -81,7 +84,7 @@ public PowerAuthServiceClient powerAuthClient(Jaxb2Marshaller marshaller) {
     // HERE ==> Add interceptors for the security
     // ****
     client.setInterceptors(new ClientInterceptor[] {
-            securityInterceptor()
+        securityInterceptor()
     });
     return client;
 }
@@ -97,35 +100,35 @@ As a part of the PowerAuth integration setup, you need to register following com
 @Configuration
 public class WebApplicationConfig extends WebMvcConfigurerAdapter {
 
-  @Bean
-  public PowerAuthWebArgumentResolver powerAuthWebArgumentResolver() {
-    return new PowerAuthWebArgumentResolver();
-  }
+    @Bean
+    public PowerAuthWebArgumentResolver powerAuthWebArgumentResolver() {
+        return new PowerAuthWebArgumentResolver();
+    }
 
-  @Bean
-  public PowerAuthInterceptor powerAuthInterceptor() {
-    return new PowerAuthInterceptor();
-  }
+    @Bean
+    public PowerAuthInterceptor powerAuthInterceptor() {
+        return new PowerAuthInterceptor();
+    }
 
-  @Bean
-  public FilterRegistrationBean powerAuthFilterRegistration () {
-    FilterRegistrationBean registrationBean = new FilterRegistrationBean();
-    registrationBean.setFilter(new PowerAuthRequestFilter());
-    registrationBean.setMatchAfter(true);
-    return registrationBean;
-  }
+    @Bean
+    public FilterRegistrationBean powerAuthFilterRegistration () {
+        FilterRegistrationBean registrationBean = new FilterRegistrationBean();
+        registrationBean.setFilter(new PowerAuthRequestFilter());
+        registrationBean.setMatchAfter(true);
+        return registrationBean;
+    }
 
-  @Override
-  public void addInterceptors(InterceptorRegistry registry) {
-    registry.addInterceptor(powerAuthInterceptor());
-    super.addInterceptors(registry);
-  }
+    @Override
+    public void addInterceptors(InterceptorRegistry registry) {
+        registry.addInterceptor(powerAuthInterceptor());
+        super.addInterceptors(registry);
+    }
 
-  @Override
-  public void addArgumentResolvers(List<HandlerMethodArgumentResolver> argumentResolvers) {
-    argumentResolvers.add(powerAuthWebArgumentResolver());
-    super.addArgumentResolvers(argumentResolvers);
-  }
+    @Override
+    public void addArgumentResolvers(List<HandlerMethodArgumentResolver> argumentResolvers) {
+        argumentResolvers.add(powerAuthWebArgumentResolver());
+        super.addArgumentResolvers(argumentResolvers);
+    }
 
 }
 ```
@@ -146,15 +149,15 @@ PowerAuth uses the concept of `application ID` and `application secret`. While `
 @Configuration
 public class ApplicationConfiguration implements PowerAuthApplicationConfiguration {
 
-  @Override
-  public boolean isAllowedApplicationKey(String applicationKey) {
-    return true; // suggested default implementation
-  }
+    @Override
+    public boolean isAllowedApplicationKey(String applicationKey) {
+        return true; // suggested default implementation
+    }
 
-  @Override
-  public Map<String, Object> statusServiceCustomObject() {
-    return null; // suggested default implementation
-  }
+    @Override
+    public Map<String, Object> statusServiceCustomObject() {
+        return null; // suggested default implementation
+    }
 
 }
 ```
@@ -176,16 +179,16 @@ Create a security configuration class `SecurityConfig` extending `WebSecurityCon
 @EnableWebSecurity
 public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
-  @Autowired
-  private PowerAuthApiAuthenticationEntryPoint apiAuthenticationEntryPoint;
+    @Autowired
+    private PowerAuthApiAuthenticationEntryPoint apiAuthenticationEntryPoint;
 
-  @Override
-  protected void configure(HttpSecurity http) throws Exception {
-    http.authorizeRequests().antMatchers("/secured/**").fullyAuthenticated();
-    http.httpBasic().disable();
-    http.csrf().disable();
-    http.exceptionHandling().authenticationEntryPoint(apiAuthenticationEntryPoint);
-  }
+    @Override
+    protected void configure(HttpSecurity http) throws Exception {
+        http.authorizeRequests().antMatchers("/secured/**").fullyAuthenticated();
+        http.httpBasic().disable();
+        http.csrf().disable();
+        http.exceptionHandling().authenticationEntryPoint(apiAuthenticationEntryPoint);
+    }
 
 }
 ```
@@ -201,15 +204,15 @@ _Note: Controllers that establish a session must not be on a context that is pro
 @RequestMapping(value = "session")
 public class AuthenticationController {
 
-  @RequestMapping(value = "login", method = RequestMethod.POST)
-  @PowerAuth(resourceId = "/session/login")
-  public @ResponseBody PowerAuthAPIResponse<String> login(PowerAuthApiAuthentication apiAuthentication) {
+    @RequestMapping(value = "login", method = RequestMethod.POST)
+    @PowerAuth(resourceId = "/session/login")
+    public @ResponseBody PowerAuthAPIResponse<String> login(PowerAuthApiAuthentication apiAuthentication) {
 
-      String userId = apiAuthentication.getUserId(); // use userId if needed ...
-      SecurityContextHolder.getContext().setAuthentication(apiAuthentication);
-      return new PowerAuthAPIResponse<String>("OK", null);
+        String userId = apiAuthentication.getUserId(); // use userId if needed ...
+        SecurityContextHolder.getContext().setAuthentication((Authentiction) apiAuthentication);
+        return new PowerAuthAPIResponse<String>("OK", "User " + userId);
 
-  }
+    }
 
 }
 ```
@@ -221,29 +224,29 @@ In case you need a more low-level access to the signature verification, you can 
 @RequestMapping(value = "session")
 public class AuthenticationController {
 
-  @Autowired
-  private PowerAuthAuthenticationProvider authenticationProvider;
+    @Autowired
+    private PowerAuthAuthenticationProvider authenticationProvider;
 
-  @RequestMapping(value = "login", method = RequestMethod.POST)
-  public @ResponseBody PowerAuthAPIResponse<String> login(
-  @RequestHeader(value = "X-PowerAuth-Authorization", required = true) String signatureHeader,
-  HttpServletRequest servletRequest) throws Exception {
+    @RequestMapping(value = "login", method = RequestMethod.POST)
+    public @ResponseBody PowerAuthAPIResponse<String> login(
+    @RequestHeader(value = "X-PowerAuth-Authorization", required = true) String signatureHeader,
+    HttpServletRequest servletRequest) throws Exception {
 
-    PowerAuthApiAuthentication apiAuthentication = authenticationProvider.validateRequestSignature(
-      "POST",
-      "Any data".getBytes("UTF-8"),
-      "/session/login",
-      signatureHeader
-    );
+        PowerAuthApiAuthentication apiAuthentication = authenticationProvider.validateRequestSignature(
+        "POST",
+        "Any data".getBytes("UTF-8"),
+        "/session/login",
+        signatureHeader
+        );
 
-    if (apiAuthentication != null && apiAuthentication.getUserId() != null) {
-      SecurityContextHolder.getContext().setAuthentication(apiAuthentication);
-      return new PowerAuthAPIResponse<String>("OK", null);
-    } else {
-      throw new PowerAuthAuthenticationException("USER_NOT_AUTHENTICATED");
+        if (apiAuthentication != null && apiAuthentication.getUserId() != null) {
+            SecurityContextHolder.getContext().setAuthentication((Authentication) apiAuthentication);
+            return new PowerAuthAPIResponse<String>("OK", "User " + userId);
+        } else {
+            throw new PowerAuthAuthenticationException("USER_NOT_AUTHENTICATED");
+        }
+
     }
-
-  }
 
 }
 ```
