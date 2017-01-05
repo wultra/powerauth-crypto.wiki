@@ -118,11 +118,11 @@ PowerAuth 2.0 Libraries use following standard payload format for encrypted requ
         "adHocIndex": "MTIzNDU2Nzg5MGFiY2RlZg==",
         "macIndex": "Nzg5MGMTIzNDU2FiY2RlZg==",
         "nonce": "YWJjZGVmYWJjZGVmYWJjZA==",
+        "mac": "IGVuY3J5cHRlZCBkYXRhVGhlc2UgYXJl",
         "ephemeralPublicKey": "mYWJjZGVmYWJjZAYWJjZGVmYWJjZGVmYWJjZA=="
     },
     "requestObject": {
-        "encryptedData": "VGhlc2UgYXJlIGVuY3J5cHRlZCBkYXRh",
-        "mac": "IGVuY3J5cHRlZCBkYXRhVGhlc2UgYXJl"
+        "encryptedData": "VGhlc2UgYXJlIGVuY3J5cHRlZCBkYXRh"
     }
 }
 ```
@@ -151,11 +151,11 @@ PowerAuth 2.0 Libraries use following standard payload format for encrypted requ
         "adHocIndex": "MTIzNDU2Nzg5MGFiY2RlZg==",
         "macIndex": "Nzg5MGMTIzNDU2FiY2RlZg==",
         "nonce": "YWJjZGVmYWJjZGVmYWJjZA==",
+        "mac": "IGVuY3J5cHRlZCBkYXRhVGhlc2UgYXJl",
         "ephemeralPublicKey": "mYWJjZGVmYWJjZAYWJjZGVmYWJjZGVmYWJjZA=="
     },
     "responseObject": {
-        "encryptedData": "VGhlc2UgYXJlIGVuY3J5cHRlZCBkYXRh",
-        "mac": "IGVuY3J5cHRlZCBkYXRhVGhlc2UgYXJl"
+        "encryptedData": "VGhlc2UgYXJlIGVuY3J5cHRlZCBkYXRh"
     }
 }
 }
@@ -175,11 +175,11 @@ Fields have the same meaning as in the request, see above.
         "sessionIndex": "MTIzNDU2Nzg5MDEyMzQ1Ng==",
         "adHocIndex": "MTIzNDU2Nzg5MGFiY2RlZg==",
         "macIndex": "Nzg5MGMTIzNDU2FiY2RlZg==",
-        "nonce": "YWJjZGVmYWJjZGVmYWJjZA=="
+        "nonce": "YWJjZGVmYWJjZGVmYWJjZA==",
+        "mac": "IGVuY3J5cHRlZCBkYXRhVGhlc2UgYXJl"
     },
     "requestObject": {
-        "encryptedData": "VGhlc2UgYXJlIGVuY3J5cHRlZCBkYXRh",
-        "mac": "IGVuY3J5cHRlZCBkYXRhVGhlc2UgYXJl"
+        "encryptedData": "VGhlc2UgYXJlIGVuY3J5cHRlZCBkYXRh"
     }
 }
 ```
@@ -206,11 +206,11 @@ Fields have the same meaning as in the request, see above.
         "sessionIndex": "MTIzNDU2Nzg5MDEyMzQ1Ng==",
         "adHocIndex": "MTIzNDU2Nzg5MGFiY2RlZg==",
         "macIndex": "Nzg5MGMTIzNDU2FiY2RlZg==",
-        "nonce": "YWJjZGVmYWJjZGVmYWJjZA=="
+        "nonce": "YWJjZGVmYWJjZGVmYWJjZA==",
+        "mac": "IGVuY3J5cHRlZCBkYXRhVGhlc2UgYXJl"
     },
     "responseObject": {
-        "encryptedData": "VGhlc2UgYXJlIGVuY3J5cHRlZCBkYXRh",
-        "mac": "IGVuY3J5cHRlZCBkYXRhVGhlc2UgYXJl"
+        "encryptedData": "VGhlc2UgYXJlIGVuY3J5cHRlZCBkYXRh"
     }
 }
 }
