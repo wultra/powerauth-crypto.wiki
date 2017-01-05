@@ -111,17 +111,15 @@ PowerAuth 2.0 Libraries use following standard payload format for encrypted requ
 
 ```json
 {
-    "encryptionContext": {
-        "type": "nonpersonalized",
+    "encryption":  "nonpersonalized",
+    "requestObject": {
         "applicationKey": "UNfS0VZX3JhbmRvbQ==",
         "sessionIndex": "MTIzNDU2Nzg5MDEyMzQ1Ng==",
         "adHocIndex": "MTIzNDU2Nzg5MGFiY2RlZg==",
         "macIndex": "Nzg5MGMTIzNDU2FiY2RlZg==",
         "nonce": "YWJjZGVmYWJjZGVmYWJjZA==",
+        "ephemeralPublicKey": "mYWJjZGVmYWJjZAYWJjZGVmYWJjZGVmYWJjZA==",
         "mac": "IGVuY3J5cHRlZCBkYXRhVGhlc2UgYXJl",
-        "ephemeralPublicKey": "mYWJjZGVmYWJjZAYWJjZGVmYWJjZGVmYWJjZA=="
-    },
-    "requestObject": {
         "encryptedData": "VGhlc2UgYXJlIGVuY3J5cHRlZCBkYXRh"
     }
 }
@@ -144,17 +142,15 @@ PowerAuth 2.0 Libraries use following standard payload format for encrypted requ
 ```json
 {
     "status": "OK",
-    "encryptionContext": {
-        "type": "nonpersonalized",
+    "encryption":  "nonpersonalized",
+    "responseObject": {
         "applicationKey": "UNfS0VZX3JhbmRvbQ==",
         "sessionIndex": "MTIzNDU2Nzg5MDEyMzQ1Ng==",
         "adHocIndex": "MTIzNDU2Nzg5MGFiY2RlZg==",
         "macIndex": "Nzg5MGMTIzNDU2FiY2RlZg==",
         "nonce": "YWJjZGVmYWJjZGVmYWJjZA==",
+        "ephemeralPublicKey": "mYWJjZGVmYWJjZAYWJjZGVmYWJjZGVmYWJjZA==",
         "mac": "IGVuY3J5cHRlZCBkYXRhVGhlc2UgYXJl",
-        "ephemeralPublicKey": "mYWJjZGVmYWJjZAYWJjZGVmYWJjZGVmYWJjZA=="
-    },
-    "responseObject": {
         "encryptedData": "VGhlc2UgYXJlIGVuY3J5cHRlZCBkYXRh"
     }
 }
@@ -168,16 +164,14 @@ Fields have the same meaning as in the request, see above.
 
 ```json
 {
-    "encryptionContext": {
-        "type": "personalized",
+    "encryption": "personalized",
+    "requestObject": {
         "activationId": "c564e700-7e86-4a87-b6c8-a5a0cc89683f",
         "sessionIndex": "MTIzNDU2Nzg5MDEyMzQ1Ng==",
         "adHocIndex": "MTIzNDU2Nzg5MGFiY2RlZg==",
         "macIndex": "Nzg5MGMTIzNDU2FiY2RlZg==",
         "nonce": "YWJjZGVmYWJjZGVmYWJjZA==",
-        "mac": "IGVuY3J5cHRlZCBkYXRhVGhlc2UgYXJl"
-    },
-    "requestObject": {
+        "mac": "IGVuY3J5cHRlZCBkYXRhVGhlc2UgYXJl",
         "encryptedData": "VGhlc2UgYXJlIGVuY3J5cHRlZCBkYXRh"
     }
 }
@@ -199,16 +193,14 @@ Fields have the same meaning as in the request, see above.
 ```json
 {
     "status": "OK",
-    "encryptionContext": {
-        "type": "nonpersonalized",
+    "encryption": "personalized",
+    "responseObject": {
         "activationId": "c564e700-7e86-4a87-b6c8-a5a0cc89683f",
         "sessionIndex": "MTIzNDU2Nzg5MDEyMzQ1Ng==",
         "adHocIndex": "MTIzNDU2Nzg5MGFiY2RlZg==",
         "macIndex": "Nzg5MGMTIzNDU2FiY2RlZg==",
         "nonce": "YWJjZGVmYWJjZGVmYWJjZA==",
-        "mac": "IGVuY3J5cHRlZCBkYXRhVGhlc2UgYXJl"
-    },
-    "responseObject": {
+        "mac": "IGVuY3J5cHRlZCBkYXRhVGhlc2UgYXJl",
         "encryptedData": "VGhlc2UgYXJlIGVuY3J5cHRlZCBkYXRh"
     }
 }
