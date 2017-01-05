@@ -158,7 +158,6 @@ PowerAuth 2.0 Libraries use following standard payload format for encrypted requ
         "encryptedData": "VGhlc2UgYXJlIGVuY3J5cHRlZCBkYXRh"
     }
 }
-}
 ```
 
 Fields have the same meaning as in the request, see above.
@@ -212,7 +211,6 @@ Fields have the same meaning as in the request, see above.
     "responseObject": {
         "encryptedData": "VGhlc2UgYXJlIGVuY3J5cHRlZCBkYXRh"
     }
-}
 }
 ```
 
