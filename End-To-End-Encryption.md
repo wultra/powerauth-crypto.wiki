@@ -105,49 +105,114 @@ DATA = AES.decrypt(ENCRYPTED_DATA, NONCE, KEY_TRANSPORT_ENCRYPTION)
 
 PowerAuth 2.0 Libraries use following standard payload format for encrypted requests and responses (values are Base64 encoded).
 
-### Request
+### Non-Personalized Encryption
+
+#### Request
 
 ```json
 {
-    "requestObject": {
-        "type": "encrypted-nonpersonalized",
-        "encryptedData": "VGhlc2UgYXJlIGVuY3J5cHRlZCBkYXRh",
-        "mac": "IGVuY3J5cHRlZCBkYXRhVGhlc2UgYXJl",
+    "encryption": {
+        "type": "nonpersonalized",
+        "applicationKey": "UNfS0VZX3JhbmRvbQ==",
         "sessionIndex": "MTIzNDU2Nzg5MDEyMzQ1Ng==",
         "adHocIndex": "MTIzNDU2Nzg5MGFiY2RlZg==",
         "macIndex": "Nzg5MGMTIzNDU2FiY2RlZg==",
         "nonce": "YWJjZGVmYWJjZGVmYWJjZA==",
         "ephemeralPublicKey": "mYWJjZGVmYWJjZAYWJjZGVmYWJjZGVmYWJjZA=="
+    },
+    "requestObject": {
+        "encryptedData": "VGhlc2UgYXJlIGVuY3J5cHRlZCBkYXRh",
+        "mac": "IGVuY3J5cHRlZCBkYXRhVGhlc2UgYXJl"
     }
 }
 ```
 
 | Field | Description |
 |-------|-------------|
-| `type`  | Type of the field, can be `encrypted-nonpersonalized` or `encrypted-personalized` |
+| `type`  | Type of the field, `nonpersonalized` in case of non-personalized encryption |
+| `applicationKey`  | Identifier of the application version |
 | `encryptedData` | Data encrypted with a transport key derived using the double derivation principle |
 | `mac` | Encrypted data signature |
 | `sessionIndex` | Key index specific for given session, used in the KDF for AES encryption |
 | `adHocIndex` | Key index specific for given request, used in the KDF for AES encryption |
 | `macIndex` | Key index used for given request, used in the KDF for MAC signature compitation |
 | `nonce` | A nonce value, used as IV for the AES encryption |
-| `ephemeralPublicKey` | A key used for deriving temporary secret in case of `encryption-nonpersonalized` encryption type, the value is `null` in case of `encryption-personalized` encryption type |
+| `ephemeralPublicKey` | A key used for deriving temporary secret in case of `nonpersonalized` encryption type |
 
-### Response
+#### Response
 
 ```json
 {
     "status": "OK",
-    "responseObject": {
-        "type": "encrypted-nonpersonalized",
-        "encryptedData": "VGhlc2UgYXJlIGVuY3J5cHRlZCBkYXRh",
-        "mac": "IGVuY3J5cHRlZCBkYXRhVGhlc2UgYXJl",
+    "encryptionContext": {
+        "type": "nonpersonalized",
+        "applicationKey": "UNfS0VZX3JhbmRvbQ==",
         "sessionIndex": "MTIzNDU2Nzg5MDEyMzQ1Ng==",
         "adHocIndex": "MTIzNDU2Nzg5MGFiY2RlZg==",
         "macIndex": "Nzg5MGMTIzNDU2FiY2RlZg==",
         "nonce": "YWJjZGVmYWJjZGVmYWJjZA==",
         "ephemeralPublicKey": "mYWJjZGVmYWJjZAYWJjZGVmYWJjZGVmYWJjZA=="
+    },
+    "responseObject": {
+        "encryptedData": "VGhlc2UgYXJlIGVuY3J5cHRlZCBkYXRh",
+        "mac": "IGVuY3J5cHRlZCBkYXRhVGhlc2UgYXJl"
     }
+}
+}
+```
+
+Fields have the same meaning as in the request, see above.
+
+### Personalized Encryption
+
+#### Request
+
+```json
+{
+    "encryption": {
+        "type": "personalized",
+        "activationId": "c564e700-7e86-4a87-b6c8-a5a0cc89683f",
+        "sessionIndex": "MTIzNDU2Nzg5MDEyMzQ1Ng==",
+        "adHocIndex": "MTIzNDU2Nzg5MGFiY2RlZg==",
+        "macIndex": "Nzg5MGMTIzNDU2FiY2RlZg==",
+        "nonce": "YWJjZGVmYWJjZGVmYWJjZA=="
+    },
+    "requestObject": {
+        "encryptedData": "VGhlc2UgYXJlIGVuY3J5cHRlZCBkYXRh",
+        "mac": "IGVuY3J5cHRlZCBkYXRhVGhlc2UgYXJl"
+    }
+}
+```
+
+| Field | Description |
+|-------|-------------|
+| `type`  | Type of the field, `personalized` in case of personalized encryption |
+| `activationId`  | Identifier of the activation |
+| `encryptedData` | Data encrypted with a transport key derived using the double derivation principle |
+| `mac` | Encrypted data signature |
+| `sessionIndex` | Key index specific for given session, used in the KDF for AES encryption |
+| `adHocIndex` | Key index specific for given request, used in the KDF for AES encryption |
+| `macIndex` | Key index used for given request, used in the KDF for MAC signature compitation |
+| `nonce` | A nonce value, used as IV for the AES encryption |
+
+#### Response
+
+```json
+{
+    "status": "OK",
+    "encryptionContext": {
+        "type": "nonpersonalized",
+        "activationId": "c564e700-7e86-4a87-b6c8-a5a0cc89683f",
+        "sessionIndex": "MTIzNDU2Nzg5MDEyMzQ1Ng==",
+        "adHocIndex": "MTIzNDU2Nzg5MGFiY2RlZg==",
+        "macIndex": "Nzg5MGMTIzNDU2FiY2RlZg==",
+        "nonce": "YWJjZGVmYWJjZGVmYWJjZA=="
+    },
+    "responseObject": {
+        "encryptedData": "VGhlc2UgYXJlIGVuY3J5cHRlZCBkYXRh",
+        "mac": "IGVuY3J5cHRlZCBkYXRhVGhlc2UgYXJl"
+    }
+}
 }
 ```
 
