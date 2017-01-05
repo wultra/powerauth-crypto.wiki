@@ -111,7 +111,7 @@ PowerAuth 2.0 Libraries use following standard payload format for encrypted requ
 
 ```json
 {
-    "encryption": {
+    "encryptionContext": {
         "type": "nonpersonalized",
         "applicationKey": "UNfS0VZX3JhbmRvbQ==",
         "sessionIndex": "MTIzNDU2Nzg5MDEyMzQ1Ng==",
@@ -169,7 +169,7 @@ Fields have the same meaning as in the request, see above.
 
 ```json
 {
-    "encryption": {
+    "encryptionContext": {
         "type": "personalized",
         "activationId": "c564e700-7e86-4a87-b6c8-a5a0cc89683f",
         "sessionIndex": "MTIzNDU2Nzg5MDEyMzQ1Ng==",
