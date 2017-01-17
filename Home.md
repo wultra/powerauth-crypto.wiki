@@ -28,12 +28,12 @@ A typical use-case for PowerAuth 2.0 protocol would be assuring the security of 
 ### Spring
 
 - [[Integrate PowerAuth 2.0 Server With a Mobile Banking Server App|Mobile-Banking-API-for-Spring]]
-- [[Integrate PowerAuth 2.0 Server With an Internet Banking Server App|Internet-banking-integration-for-JavaEE]]
+- [[Integrate PowerAuth 2.0 Server With an Internet Banking Server App|Internet-banking-integration-for-Spring]]
 
 ### JAX-RS
 
-- [[Integrate PowerAuth 2.0 Server With a Mobile Banking Server App|Mobile-Banking-API-for-Spring]]
 - [[Integrate PowerAuth 2.0 Server With a Mobile Banking Server App|Mobile-Banking-API-for-JavaEE]]
+- [[Integrate PowerAuth 2.0 Server With an Internet Banking Server App|Internet-banking-integration-for-JavaEE]]
 
 ## Reference Manual
 
