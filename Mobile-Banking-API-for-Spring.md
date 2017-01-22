@@ -20,6 +20,38 @@ To add PowerAuth 2.0 support in your RESTful API, add Maven dependency for Power
 
 To read about PowerAuth project Maven modules, visit [[Maven modules|Maven-modules]] documentation.
 
+## Register Bouncy Castle Provider
+
+This step is technically required only in case your server uses end-to-end encryption, but performing it anyway will not cause any harm. First, make sure you include Bouncy Castle libraries in your dependencies:
+
+```xml
+<dependency>
+    <groupId>org.bouncycastle</groupId>
+    <artifactId>bcprov-ext-jdk15on</artifactId>
+    <version>1.55</version>
+</dependency>
+```
+
+Then, you can then register Bouncy Castle provider in your `SpringBootServletInitializer` (or an equivalent class in case you do not use Spring Boot):
+
+```java
+public class ServletInitializer extends SpringBootServletInitializer {
+
+    @Override
+    protected SpringApplicationBuilder configure(SpringApplicationBuilder application) {
+
+        // Register BC provider
+        Security.addProvider(new BouncyCastleProvider());
+
+        // Tell PowerAuth components to use BC provider
+        PowerAuthConfiguration.INSTANCE.setKeyConvertor(CryptoProviderUtilFactory.getCryptoProviderUtils());
+
+        return application.sources(PowerAuthApiJavaApplication.class);
+    }
+
+}
+```
+
 ## Configure PowerAuth SOAP Service
 
 In order to connect to the correct PowerAuth 2.0 Server, you need to add following configuration:
