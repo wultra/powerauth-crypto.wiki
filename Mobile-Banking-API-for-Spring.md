@@ -138,8 +138,8 @@ public class WebApplicationConfig extends WebMvcConfigurerAdapter {
     }
 
     @Bean
-    public PowerAuthInterceptor powerAuthInterceptor() {
-        return new PowerAuthInterceptor();
+    public PowerAuthAnnotationInterceptor powerAuthInterceptor() {
+        return new PowerAuthAnnotationInterceptor();
     }
 
     @Bean
