@@ -1,6 +1,6 @@
 **PowerAuth 2.0 Specification**
 
-- [[Overview|Specification]]
+- [[Overview|PowerAuth-2.0-Specification]]
 - [[Basic Definitions|Basic-Definitions]]
 - [[Activation|Activation]]
 - [[Key Derivation|Key-Derivation]]
