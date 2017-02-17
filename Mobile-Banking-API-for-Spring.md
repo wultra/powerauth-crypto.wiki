@@ -95,7 +95,7 @@ private String clientToken;
 private String clientSecret;
 
 @Bean
-public Wss4jSecurityInterceptor securityInterceptor(){
+public Wss4jSecurityInterceptor securityInterceptor() {
     Wss4jSecurityInterceptor wss4jSecurityInterceptor = new Wss4jSecurityInterceptor();
     wss4jSecurityInterceptor.setSecurementActions("UsernameToken");
     wss4jSecurityInterceptor.setSecurementUsername(clientToken);
@@ -115,9 +115,8 @@ public PowerAuthServiceClient powerAuthClient(Jaxb2Marshaller marshaller) {
     // ****
     // HERE ==> Add interceptors for the security
     // ****
-    client.setInterceptors(new ClientInterceptor[] {
-        securityInterceptor()
-    });
+    ClientInterceptor interceptor = securityInterceptor();
+    client.setInterceptors(new ClientInterceptor[] { interceptor });
     return client;
 }
 ```
@@ -194,14 +193,14 @@ public class ApplicationConfiguration implements PowerAuthApplicationConfigurati
 }
 ```
 
-### Set up Spring Security
+### Set Up Spring Security
 
 _(optional)_
 
 Create a security configuration class `SecurityConfig` extending `WebSecurityConfigurerAdapter`. The configuration we will use:
 
 - disable default Basic HTTP authentication
-- disables CSRF (we don't need it for REST)
+- disables CSRF (we don''t need it for REST)
 - register your authentication entry point (if someone tries to visit our API without prior authentication, show error)
 - secures all REST endpoints with `/secured/` prefix
 
@@ -276,6 +275,73 @@ public class AuthenticationController {
             return new PowerAuthAPIResponse<String>("OK", "User " + userId);
         } else {
             throw new PowerAuthAuthenticationException("USER_NOT_AUTHENTICATED");
+        }
+
+    }
+
+}
+```
+
+## Use End-To-End Encryption
+
+You can use end-to-end encryption to add an additional encryption layer on top of the basic HTTPS encryption to protect the request body contents better.
+
+End-to-end encryption provided by PowerAuth 2.0 uses `POST` method for all data transport and it requires predefined request / response structure. See [[End-To-End-Encryption|specialized chapter on end-to-end encryption]] to learn more about how end-to-end encryption works under the hood.
+
+### Non-Personalized End-To-End Encryption
+
+To use non-personalized (application specific) encryption, use following pattern:
+
+```java
+@Controller
+@RequestMapping(value = "encrypted")
+public class EncryptedController {
+
+    private EncryptorFactory encryptorFactory;
+
+    @Autowired
+    public void setEncryptorFactory(EncryptorFactory encryptorFactory) {
+        this.encryptorFactory = encryptorFactory;
+    }
+
+
+    @RequestMapping(value = "hello", method = RequestMethod.POST)
+    public @ResponseBody PowerAuthApiResponse<NonPersonalizedEncryptedPayloadModel> createNewActivation(@RequestBody PowerAuthApiRequest<NonPersonalizedEncryptedPayloadModel> encryptedRequest) throws PowerAuthActivationException {
+        try {
+
+            // Prepare an encryptor
+            final PowerAuthNonPersonalizedEncryptor encryptor = encryptorFactory.buildNonPersonalizedEncryptor(encryptedRequest);
+            if (encryptor == null) {
+                throw new EncryptionException("Unable to initialize encryptor.");
+            }
+
+            // Decrypt the request object
+            OriginalRequest request = encryptor.decrypt(object, OriginalRequest.class);
+
+            if (request == null) {
+                throw new EncryptionException("Unable to decrypt request object.");
+            }
+
+            // ... do your business logic with OriginalRequest instance
+
+            // Create original response object
+            OriginalResponse response = new OriginalResponse();
+            response.setAttribute1("attribute1");
+            response.setAttribute2("attribute2");
+            response.setAttribute3("attribute3");
+
+            // Encrypt response object
+            final PowerAuthApiResponse<NonPersonalizedEncryptedPayloadModel> encryptedResponse = encryptor.encrypt(response);
+
+            if (encryptedResponse == null) {
+                throw new EncryptionException("Unable to encrypt response object.");
+            }
+
+            // Return response
+            return encryptedResponse;
+
+        } catch (IOException e) {
+            throw new PowerAuthActivationException();
         }
 
     }

@@ -40,7 +40,7 @@ public class JavaEEApplication extends Application {
 
     public JavaEEApplication() {
         super();
-        
+
         // Register BC provider
         Security.addProvider(new BouncyCastleProvider());
 
@@ -197,5 +197,70 @@ public class AuthenticationController {
         }
 
     }
+}
+```
+
+## Use End-To-End Encryption
+
+You can use end-to-end encryption to add an additional encryption layer on top of the basic HTTPS encryption to protect the request body contents better.
+
+End-to-end encryption provided by PowerAuth 2.0 uses `POST` method for all data transport and it requires predefined request / response structure. See [[End-To-End-Encryption|specialized chapter on end-to-end encryption]] to learn more about how end-to-end encryption works under the hood.
+
+### Non-Personalized End-To-End Encryption
+
+To use non-personalized (application specific) encryption, use following pattern:
+
+```java
+@Path("pa/custom/activation")
+@Produces(MediaType.APPLICATION_JSON)
+public class EncryptedController {
+
+    @Inject
+    private EncryptorFactory encryptorFactory;
+
+    @POST
+    @Path("create")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
+    public PowerAuthApiResponse<NonPersonalizedEncryptedPayloadModel> createNewActivation( PowerAuthApiRequest<NonPersonalizedEncryptedPayloadModel> encryptedRequest) throws PowerAuthActivationException {
+        try {
+
+            // Prepare an encryptor
+            final PowerAuthNonPersonalizedEncryptor encryptor = encryptorFactory.buildNonPersonalizedEncryptor(encryptedRequest);
+            if (encryptor == null) {
+                throw new EncryptionException("Unable to initialize encryptor.");
+            }
+
+            // Decrypt the request object
+            OriginalRequest request = encryptor.decrypt(object, OriginalRequest.class);
+
+            if (request == null) {
+                throw new EncryptionException("Unable to decrypt request object.");
+            }
+
+            // ... do your business logic with OriginalRequest instance
+
+            // Create original response object
+            OriginalResponse response = new OriginalResponse();
+            response.setAttribute1("attribute1");
+            response.setAttribute2("attribute2");
+            response.setAttribute3("attribute3");
+
+            // Encrypt response object
+            final PowerAuthApiResponse<NonPersonalizedEncryptedPayloadModel> encryptedResponse = encryptor.encrypt(response);
+
+            if (encryptedResponse == null) {
+                throw new EncryptionException("Unable to encrypt response object.");
+            }
+
+            // Return response
+            return encryptedResponse;
+
+        } catch (IOException e) {
+            throw new PowerAuthActivationException();
+        }
+
+    }
+
 }
 ```
