@@ -13,4 +13,4 @@ PowerAuth 2.0 source code includes following Maven modules under a single parent
 
 Maven modules have following dependencies:
 
-<img src="https://raw.githubusercontent.com/lime-company/lime-security-powerauth/master/powerauth-docs/export/maven-modules.png" width="100%"/>
+[[/resources/images/arch_maven_modules.png]]
