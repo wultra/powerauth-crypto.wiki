@@ -4,41 +4,41 @@ Following methods are published using the service:
 
 - System Status
     - [getSystemStatus](#method-getsystemstatus)
-    - getErrorCodeList
+    - [getErrorCodeList]](#method-geterrorcodelist)
 - Application Management
-    - getApplicationList
-    - getApplicationDetail
-    - createApplication
-    - createApplicationVersion
-    - unsupportApplicationVersion
-    - supportApplicationVersion
+    - [getApplicationList](#method-getapplicationlist)
+    - [getApplicationDetail](#method-getapplicationdetail)
+    - [createApplication](#method-createapplication)
+    - [createApplicationVersion](#method-createapplicationversion)
+    - [unsupportApplicationVersion](#method-unsupportapplicationversion)
+    - [supportApplicationVersion](#method-supportapplicationversion)
 - Activation Management
-    - getActivationListForUser
-    - initActivation
-    - prepareActivation
-    - commitActivation
-    - getActivationStatus
-    - removeActivation
-    - blockActivation
-    - unblockActivation
+    - [getActivationListForUser](#method-getactivationlistforuser)
+    - [initActivation](#method-initactivation)
+    - [prepareActivation](#method-prepareactivation)
+    - [commitActivation](#method-commitactivation)
+    - [getActivationStatus](#method-getactivationstatus)
+    - [removeActivation](#method-removeactivation)
+    - [blockActivation](#method-blockactivation)
+    - [unblockActivation](#method-unblockactivation)
 - Signature Verification
-    - verifySignature
-    - verifyECDSASignature
+    - [verifySignature](#method-verifysignature)
+    - [verifyECDSASignature](#method-verifyecdsasignature)
 - Vault Unlocking
-    - vaultUnlock
+    - [vaultUnlock](#method-vaultunlock)
 - Signature Audit Log
-    - getSignatureAuditLog
+    - [getSignatureAuditLog](#method-getsignatureauditlog)
 - Integration Management
-    - createIntegration
-    - getIntegrationList
-    - removeIntegration
+    - [createIntegration](#method-createintegration)
+    - [getIntegrationList](#method-getintegrationlist)
+    - [removeIntegration](#method-removeintegration)
 - Callback URL Management
-    - createCallbackUrl
-    - getCallbackUrlList
-    - removeCallbackUrl
+    - [createCallbackUrl](#method-createcallbackurl)
+    - [getCallbackUrlList](#method-getcallbckurllist)
+    - [removeCallbackUrl](#method-removecallbackurl)
 - End-To-End Encryption
-    - getNonPersonalizedEncryptionKey
-    - getPersonalizedEncryptionKey
+    - [getNonPersonalizedEncryptionKey](#method-getnonpersonalizedencryptionkey)
+    - [getPersonalizedEncryptionKey](#method-getpersonalizedencryptionkey)
 
 ## System status
 
