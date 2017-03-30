@@ -4,6 +4,7 @@
 - [[Basic Definitions|Basic-Definitions]]
 - [[Activation|Activation]]
 - [[Key Derivation|Key-Derivation]]
+- [[Checking Status|Activation-Status]]
 - [[Signatures|Computing-and-Validating-Signatures]]
 - [[End-To-End Encryption|End-To-End-Encryption]]
 - [[Standard REST API|Standard-RESTful-API]]
