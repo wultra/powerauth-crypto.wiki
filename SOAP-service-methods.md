@@ -4,7 +4,7 @@ Following methods are published using the service:
 
 - System Status
     - [getSystemStatus](#method-getsystemstatus)
-    - [getErrorCodeList]](#method-geterrorcodelist)
+    - [getErrorCodeList](#method-geterrorcodelist)
 - Application Management
     - [getApplicationList](#method-getapplicationlist)
     - [getApplicationDetail](#method-getapplicationdetail)
