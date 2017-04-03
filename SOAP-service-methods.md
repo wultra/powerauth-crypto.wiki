@@ -16,6 +16,7 @@ Following methods are published using the service:
     - [getActivationListForUser](#method-getactivationlistforuser)
     - [initActivation](#method-initactivation)
     - [prepareActivation](#method-prepareactivation)
+    - [createActivation](#method-createactivation)
     - [commitActivation](#method-commitactivation)
     - [getActivationStatus](#method-getactivationstatus)
     - [removeActivation](#method-removeactivation)
@@ -325,6 +326,7 @@ Assure a key exchange between PowerAuth 2.0 Client and PowerAuth 2.0 Server and 
 | `String` | `activationName` | A visual identifier of the activation |
 | `String` | `extras` | Any extra parameter object |
 | `String` | `activationNonce` | A base64 encoded activation nonce |
+| `String` | `ephemeralPublicKey` | A base64 encoded ephemeral public key |
 | `String` | `encryptedDevicePublicKey` | A base64 encoded encrypted device public key |
 | `String` | `applicationKey` | An application key |
 | `String` | `applicationSignature` | An application signature |
@@ -332,6 +334,41 @@ Assure a key exchange between PowerAuth 2.0 Client and PowerAuth 2.0 Server and 
 #### Response
 
 `PrepareActivationResponse`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `String` | `activationId` | A long UUID4 identifier of an activation |
+| `String` | `activationNonce` | A base64 encoded activation nonce |
+| `String` | `ephemeralPublicKey` | A base64 encoded ephemeral public key |
+| `String` | `encryptedServerPublicKey` | A base64 encoded encrypted server public key |
+| `String` | `encryptedServerPublicKeySignature` | A base64 encoded signature of the activation data using Master Server Private Key |
+
+### Method 'createActivation'
+
+Create an activation for given user and application, with provided maximum number of failed attempts and expiration timestamp, including a key exchange between PowerAuth 2.0 Client and PowerAuth 2.0 Server. Prepare the activation to be committed later. After successfully calling this method, activation is in OTP_USED state.
+
+#### Request
+
+`CreateActivationRequest`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `String` | `userId` | User ID |
+| `Long` | `applicationId` | Application ID |
+| `DateTime` | `timestampActivationExpire` | Timestamp after when the activation cannot be completed anymore |
+| `Long` | `maxFailureCount` | How many failures are allowed for this activation |
+| `String` | `identity` | An identity identifier string for this activation |
+| `String` | `activationName` | A visual identifier of the activation |
+| `String` | `extras` | Any extra parameter object |
+| `String` | `activationNonce` | A base64 encoded activation nonce |
+| `String` | `ephemeralPublicKey` | A base64 encoded ephemeral public key |
+| `String` | `encryptedDevicePublicKey` | A base64 encoded encrypted device public key |
+| `String` | `applicationKey` | An application key |
+| `String` | `applicationSignature` | An application signature |
+
+#### Response
+
+`CreateActivationResponse`
 
 | Type | Name | Description |
 |------|------|-------------|
