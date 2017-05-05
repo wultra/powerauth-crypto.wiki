@@ -9,7 +9,8 @@ Following chapters describe the cryptography that is used in PowerAuth 2.0.
 - [[Basic Definitions|Basic-definitions]] - Explains the basic terminology used in the documentation.
 - [[Activation|Activation]] - Describes the activation ("personalization") process.
 - [[Key Derivation|Key-derivation]] - Explains what keys are derived after the base activation key exchange.
-- [[Signatures|Computing-and-validating-signatures]] - Shows how signatures are computed and validated.
+- [[Checking Activation Status|Activation-Status]] - Explains how client can fetch information about given activation.
+- [[Computing and Validating Signatures|Computing-and-validating-signatures]] - Shows how signatures are computed and validated.
 - [[End-To-End Encryption|End-To-End-Encryption]] - Explains personalized and non-personalized encryption.
 - [[List of Used Keys|List-of-used-keys]] - Lists all keys that are used in the PowerAuth 2.0 protocol.
 
