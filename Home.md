@@ -9,6 +9,7 @@ A typical use-case for PowerAuth 2.0 protocol would be assuring the security of 
 - [[Basic Definitions|Basic-definitions]]
 - [[Activation|Activation]]
 - [[Key Derivation|Key-derivation]]
+- [[Checking Activation Status|Activation-Status]]
 - [[Computing and Validating Signatures|Computing-and-validating-signatures]]
 - [[End-To-End Encryption|End-To-End-Encryption]]
 - [[Standard RESTful API|Standard-restful-api]]
