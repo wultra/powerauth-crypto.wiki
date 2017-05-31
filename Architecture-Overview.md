@@ -1,4 +1,4 @@
-PowerAuth 2.0 architecture is designed in such way the deployment can be very simple, but at the same time allows complex deployment alongside of other authentication methods.
+PowerAuth 2.0 architecture is designed so that the deployment can be very simple, but at the same time allows complex deployment alongside of other authentication methods (as a part of the central authentication / authorization component).
 
 ## Architecture Diagram
 
