@@ -18,7 +18,7 @@ A typical use-case for PowerAuth 2.0 protocol would be assuring the security of 
 
 ## Deployment Tutorials
 
-- [[Architecture Overview|Architecture-Overview]]
+- [[Deployment Checklist|Deployment-Checklist]]
 - [[Deploying PowerAuth 2.0 Server|Deploying-PowerAuth-2.0-Server]]
 - [[Deploying PowerAuth 2.0 Standard RESTful API|Deploying-PowerAuth-2.0-Standard-RESTful-API]]
 - [[Using PowerAuth 2.0 Reference Client|Using-PowerAuth-2.0-Reference-Client]]
