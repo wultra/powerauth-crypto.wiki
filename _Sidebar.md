@@ -11,25 +11,19 @@
 - [[Implementation Details|Implementation-Notes]]
 - [[List of Used Keys|List-of-Used-Keys]]
 
-**Deployment Tutorials**
+**Deployment**
 
-- [[PowerAuth 2.0 Server|Deploying-PowerAuth-2.0-Server]]
-- [[PowerAuth 2.0 REST API|Deploying-PowerAuth-2.0-Standard-RESTful-API]]
-- [[PowerAuth 2.0 CMD Client|Using-PowerAuth-2.0-Reference-Client]]
+- [[Deployment Checklist|Deployment-Checklist]]
+- [[Architecture Overview|Architecture-Overview]]
 
-**Integration Tutorials**
+**Applications**
 
-- [[Overview|Integration-Tutorials]]
-- [[Mobile Banking API (Spring)|Mobile-Banking-API-for-Spring]]
-- [[Mobile Banking API (JAX-RS)|Mobile-Banking-API-for-JavaEE]]
-- [[Internet Banking (Spring)|Internet-banking-integration-for-Spring]]
-- [[Internet Banking (JAX-RS)|Internet-banking-integration-for-JavaEE]]
-
-**Reference Manual**
-
-- [[SOAP Interface Methods|SOAP-Service-Methods]]
-- [[Database Structure|Database-Structure]]
-- [[Error Codes|Server-Error-Codes]]
+- [PowerAuth Server](https://github.com/lime-company/powerauth-server)
+- [PowerAuth Admin](https://github.com/lime-company/powerauth-admin)
+- [PowerAuth Push Server](https://github.com/lime-company/powerauth-push-server)
+- [PowerAuth Command-Line Tool](https://github.com/lime-company/lime-security-powerauth-cmd)
+- [PowerAuth Mobile SDK for iOS and Android](https://github.com/lime-company/lime-security-powerauth-mobile-sdk)
+- [Integration Libraries for RESTful APIs](https://github.com/lime-company/powerauth-restful-integration)
 
 **Development**
 
