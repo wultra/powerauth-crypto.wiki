@@ -21,9 +21,9 @@
 - [PowerAuth Server](https://github.com/lime-company/powerauth-server)
 - [PowerAuth Admin](https://github.com/lime-company/powerauth-admin)
 - [PowerAuth Push Server](https://github.com/lime-company/powerauth-push-server)
-- [PowerAuth Command-Line Tool](https://github.com/lime-company/lime-security-powerauth-cmd)
-- [PowerAuth Mobile SDK for iOS and Android](https://github.com/lime-company/lime-security-powerauth-mobile-sdk)
-- [Integration Libraries for RESTful APIs](https://github.com/lime-company/powerauth-restful-integration)
+- [PowerAuth CMD Tool](https://github.com/lime-company/lime-security-powerauth-cmd)
+- [PowerAuth Mobile SDK](https://github.com/lime-company/lime-security-powerauth-mobile-sdk)
+- [SDK for RESTful APIs](https://github.com/lime-company/powerauth-restful-integration)
 
 **Development**
 
