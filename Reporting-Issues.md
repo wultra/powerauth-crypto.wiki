@@ -40,7 +40,7 @@ You can save your time as well as ours and it will lead to fast solution.
 
 ## Use Attachments
 
-Don't paste large files into the description. Copy the exception stack-trace or server log into a file, then attach this file.
+Don't paste large files into the description. Copy the exception stack-trace or server log into a file, then attach this file. Keep attachments by the issue, avoid sharing them via separate channels (e-mail, Slack, ...).
 
 ## Read "How To Ask Questions The Smart Way"
 
