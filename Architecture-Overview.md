@@ -21,7 +21,7 @@ PowerAuth 2.0 Deplyment requires installation of just one easy to deploy compone
     - The core server component that manages activated devices, enables the activation process, verifies signatures and keeps system configuration.
     - Component communicates using SOAP or REST services.
     - Documentation:
-        - [[Deploying PowerAuth 2.0 Server|Deploying-PowerAuth-2.0-Server]]
+        - [Deploying PowerAuth 2.0 Server](https://github.com/lime-company/powerauth-server/wiki/Deploying-PowerAuth-Server)
 - PowerAuth 2.0 Admin _(optional)_
     - Simple GUI admin for managing the PowerAuth 2.0 Server.
     - Documentation:
@@ -41,12 +41,12 @@ To simplify deployment, PowerAuth 2.0 brings ready-to-use libraries for Java EE 
 
 - Easy to use PowerAuth 2.0 Server SOAP service client (Axis2 or Spring-WS)
     - Documentation:
-        - [[Internet Banking Integration for Spring|Internet-Banking-Integration-for-Spring]]
-        - [[Internet Banking Integration for Java EE|Internet-Banking-Integration-for-JavaEE]]
+        - [SOAP Service Client for Spring](https://github.com/lime-company/powerauth-server/wiki/Configuring-SOAP-Client-for-Spring)
+        - [SOAP Service Client for Axis2](https://github.com/lime-company/powerauth-server/wiki/Configuring-SOAP-Client-for-Axis2)
 - High-level integration libraries that publish all required services and simplify signature validation (Java EE or Spring)
     - Documentation:
-        - [[Mobile Banking API for Spring|Mobile-Banking-API-for-Spring]]
-        - [[Mobile Banking API for Java EE|Mobile-Banking-API-for-JavaEE]]
+        - [RESTful API Security for Spring](https://github.com/lime-company/powerauth-restful-integration/wiki/RESTful-API-for-Spring)
+        - [RESTful API Security for JAX-RS](https://github.com/lime-company/powerauth-restful-integration/wiki/RESTful-API-for-JavaEE)
 
 ### Our Mobile SDK for iOS or Android
 
