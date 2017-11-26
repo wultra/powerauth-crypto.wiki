@@ -30,6 +30,10 @@ A typical use-case for PowerAuth 2.0 protocol would be assuring the security of 
 - [PowerAuth Mobile SDK for iOS and Android](https://github.com/lime-company/lime-security-powerauth-mobile-sdk)
 - [Integration Libraries for RESTful APIs](https://github.com/lime-company/powerauth-restful-integration)
 
+## Releases
+
+- [[List of Releases|Releases]]
+
 # Development
 
 In order to start developing PowerAuth 2.0, read our [[Developer documentation|Development]].
