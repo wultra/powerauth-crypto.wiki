@@ -29,3 +29,7 @@
 
 - [[Development|Development]]
 - [[Reporting Issues|Reporting-Issues]]
+
+**Releases**
+
+- [[List of Releases|Releases]]
