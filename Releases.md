@@ -25,10 +25,10 @@ In order to consolidate the information about the current versions, we have intr
 
 ### Technical Dependencies
 
-| Component | Library Name Version | Description |
+| Component | Library Name | Version | Description |
 |---|---|---|---|
-| PowerAuth Cryptography | `powerauth-java-crypto.jar` | 0.17.0 |
-| PowerAuth HTTP Utilities | `powerauth-java-http.jar` | 0.17.0 |
-| PowerAuth Cryptography Provider | `powerauth-java-prov.jar` | 0.17.0 |
+| PowerAuth Cryptography | `powerauth-java-crypto.jar` | 0.17.0 | Core cryptography implementation of the PowerAuth protocol. |
+| PowerAuth HTTP Utilities | `powerauth-java-http.jar` | 0.17.0 | Utilities used for binding PowerAuth cryptography to HTTP technology. |
+| PowerAuth Cryptography Provider | `powerauth-java-prov.jar` | 0.17.0 | Abstraction on top of cryptography providers, so that Bouncy Castle can be switched to other implementation more easily |
 | PowerAuth Command-Line Tool Library | `powerauth-java-cmd-lib.jar` | 0.17.0 |
-| PowerAuth RESTful Security Base Support | `powerauth-restful-security-base.jar` | 0.17.0 |
+| PowerAuth RESTful Security Base Support | `powerauth-restful-security-base.jar` | 0.17.0 | Base classes for RESTful API security, shared between JAX-RS and Spring implementations. |
