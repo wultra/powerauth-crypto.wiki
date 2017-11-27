@@ -8,4 +8,6 @@ In order to consolidate the information about the current versions, we have intr
     - `Y` is the minor version. Upgraded with each release that contains some changes.
     - `Z` is the bugfix version. Upgraded in case a hotfix is needed in some `X.Y.*` version.
 
+## List of Releases
+
 - [[PowerAuth 2017.11]]
