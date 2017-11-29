@@ -28,3 +28,16 @@
 | PowerAuth Cryptography Provider | `powerauth-java-prov.jar` | 0.17.0 | Abstraction on top of cryptography providers, so that Bouncy Castle can be switched to other implementation more easily |
 | PowerAuth Command-Line Tool Library | `powerauth-java-cmd-lib.jar` | 0.17.0 |
 | PowerAuth RESTful Security Base Support | `powerauth-restful-security-base.jar` | 0.17.0 | Base classes for RESTful API security, shared between JAX-RS and Spring implementations. |
+
+## Known Issues When Updating From Older Versions
+
+In case you are updating from older versions of PA stack, you might meet following issues:
+
+- In case you are using custom activation, Android libraries before 0.17.0 will have issue with missing `encryption` attribute on network response during the activation process. You can workaround this issue by creating custom `MyEncryptedObjectResponse` that extends `ObjectResponse` and adds single field `encryption` with fixed value `nonpersonalized`, like so:
+
+```java
+public class MyEncryptedObjectResponse<T> extends ObjectResponse<T> {
+    private String encryption = "nonpersonalized";
+    // ... getters and setters 
+}
+```
