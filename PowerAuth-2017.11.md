@@ -28,6 +28,7 @@
 | PowerAuth Cryptography Provider | `powerauth-java-prov.jar` | 0.17.0 | Abstraction on top of cryptography providers, so that Bouncy Castle can be switched to other implementation more easily |
 | PowerAuth Command-Line Tool Library | `powerauth-java-cmd-lib.jar` | 0.17.0 |
 | PowerAuth RESTful Security Base Support | `powerauth-restful-security-base.jar` | 0.17.0 | Base classes for RESTful API security, shared between JAX-RS and Spring implementations. |
+| Lime Java Networking Objects | `rest-model-base.jar` | 1.0.2 | Base classes for RESTful API networking, shared across all Lime back-end projects. |
 
 ## Known Issues When Updating From Older Versions
 
