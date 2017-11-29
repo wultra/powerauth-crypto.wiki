@@ -5,7 +5,16 @@
 | PowerAuth Server | `powerauth-java-server.war` | 0.17.0 | Core back-end component for PowerAuth stack. |
 | PowerAuth Admin | `powerauth-java-server.war` | 0.17.0 | Administration console for PowerAuth Server. |
 | PowerAuth Push Server | `powerauth-push-server.war` | 0.17.0 | Simple to deploy push server for APNS and FCM |
+
+### Utilities
+
+| Component | Application Name | Version | Description |
+|---|---|---|---|
 | PowerAuth Command Line Tool | `powerauth-java-cmd.jar` | 0.17.0 | Command line tool for integration testing |
+
+### Mobile Libraries
+
+- TODO: @hvge
 
 ### Back-End Integration Libraries
 
