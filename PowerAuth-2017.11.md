@@ -14,7 +14,10 @@
 
 ### Mobile Libraries
 
-- TODO: @hvge
+| Component | Package Name | Version | Description |
+|---|---|---|---|
+| PowerAuth for IOS | `PowerAuth2` or `PowerAuth2-Debug` | 0.17.0 | A client library for IOS |
+| PowerAuth for Android | `io.getlime.security.powerauth:powerauth-android-sdk` | 0.17.0 | A client library for Android |
 
 ### Back-End Integration Libraries
 
