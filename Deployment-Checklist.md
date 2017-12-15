@@ -6,7 +6,7 @@ Typical PowerAuth 2.0 deployment for mobile banking application follows this seq
 - [ ] Install PowerAuth 2.0 Server
     - [Deploying PowerAuth 2.0 Server](https://github.com/lime-company/powerauth-server/wiki/Deploying-PowerAuth-Server)
 - [ ] Deploy PowerAuth 2.0 Admin _(optional, but recommended)_
-    - [Deploying PowerAuth 2.0 Admin](https://github.com/lime-company/lime-security-powerauth-admin/wiki/Deploying-PowerAuth-2.0-Admin)
+    - [Deploying PowerAuth 2.0 Admin](https://github.com/lime-company/lime-security-powerauth-admin/wiki/Deploying-PowerAuth-Admin)
 - [ ] Integrate PowerAuth 2.0 Server with your mobile banking API
     - [Mobile Banking API for Spring](https://github.com/lime-company/powerauth-restful-integration/wiki/RESTful-API-for-Spring)
     - [Mobile Banking API for JAX-RS](https://github.com/lime-company/powerauth-restful-integration/wiki/RESTful-API-for-JavaEE)
