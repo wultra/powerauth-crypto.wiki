@@ -3,8 +3,8 @@
 | Component | Application Name | Version | Description |
 |---|---|---|---|
 | PowerAuth Server | `powerauth-java-server.war` | 0.17.0 | Core back-end component for PowerAuth stack. |
-| PowerAuth Admin | `powerauth-java-server.war` | 0.17.0 | Administration console for PowerAuth Server. |
-| PowerAuth Push Server | `powerauth-push-server.war` | 0.17.0 | Simple to deploy push server for APNS and FCM |
+| PowerAuth Admin | `powerauth-admin.war` | 0.17.0 | Administration console for PowerAuth Server. |
+| PowerAuth Push Server | `powerauth-push-server.war` | 0.17.1 | Simple to deploy push server for APNS and FCM |
 
 ### Utilities
 
@@ -16,8 +16,8 @@
 
 | Component | Package Name | Version | Description |
 |---|---|---|---|
-| PowerAuth for IOS | `PowerAuth2` or `PowerAuth2-Debug` | 0.17.0 | A client library for IOS |
-| PowerAuth for Android | `io.getlime.security.powerauth:powerauth-android-sdk` | 0.17.0 | A client library for Android |
+| PowerAuth for IOS | `PowerAuth2` or `PowerAuth2-Debug` | 0.17.2 | A client library for IOS |
+| PowerAuth for Android | `io.getlime.security.powerauth:powerauth-android-sdk` | 0.17.2 | A client library for Android |
 
 ### Back-End Integration Libraries
 
