@@ -18,7 +18,7 @@
 |---|---|---|---|
 | IOS | `PowerAuth2` or `PowerAuth2-Debug` | 0.17.3 | A client library for IOS |
 | watchOS | `PowerAuth2ForWatch` | 0.17.3 | A limited library for watchOS |
-| IOS App Extensions | `PowerAuth2ForWatch` | 0.17.3 | A limited library for IOS App Extensions |
+| IOS App Extensions | `PowerAuth2ForExtensions` | 0.17.3 | A limited library for IOS App Extensions |
 | Android | `io.getlime.security.powerauth:powerauth-android-sdk` | 0.17.2 | A client library for Android |
 
 ### Back-End Integration Libraries
