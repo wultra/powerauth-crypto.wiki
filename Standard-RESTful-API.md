@@ -250,7 +250,12 @@ _Note: Both the signature calculation / validation and `KEY_ENCRYPTION_VAULT_TRA
 - Headers:
     - `Content-Type: application/json`
     - `X-PowerAuth-Authorization: PowerAuth ...`
-- Body: empty
+- Body:
+{
+    "requestObject": {
+        "vaultUnlockedReason": "NOT_SPECIFIED"
+    }
+}
 
 ### Response
 
