@@ -9,6 +9,8 @@ Following endpoints are published in PowerAuth 2.0 Standard RESTful API:
 - [`/pa/activation/create`](#initiate-activation) - Create a new activation, perform a key exchange based on short activation ID.
 - [`/pa/activation/status`](#activation-status) - Query for an activation status.
 - [`/pa/activation/remove`](#activation-remove) - Remove an activation (requires authentication).
+- [`/pa/token/create`](#create-token) - Create a token (requires authentication).
+- [`/pa/token/remove`](#remove-token) - Remove a token (requires authentication).
 - [`/pa/vault/unlock`](#vault-unlock) - Get a key to unlock secure vault (requires authentication).
 
 ## Error handling
@@ -179,7 +181,6 @@ This endpoint also returns a `customObject` object with custom application speci
 }
 ```
 
-
 ## Activation remove
 
 Remove an activation with given ID, set it's status to REMOVED. Activation can be removed only after successful verification of the signature.
@@ -215,6 +216,109 @@ In order to construct the PowerAuth 2.0 Client signature, use `/pa/activation/re
 ```json
 {
     "status": "OK"
+}
+```
+
+## Create token
+
+Create a static token which can be used for repeated requests to data resources which support token based authentication.
+
+The request contains:
+   - `ephemeralPublicKey` - a base-64 encoded ephemeral public key which is used for response encryption using ECIES scheme.
+
+In case the PowerAuth signature is verified correctly, the server returns a response which contains encrypted ECIES envelope:
+   - `mac` - MAC signature of the response
+   - `encryptedData` - data encrypted using ECIES scheme
+
+The encrypted data payload contains following object:
+
+```json
+{ 
+   "token_id": "d6561669-34d6-4fee-8913-89477687a5cb",  
+   "token_secret": "VqAXEhziiT27lxoqREjtcQ=="
+}
+```
+
+<table>
+    <tr>
+        <td>Method</td>
+        <td><code>POST</code></td>
+    </tr>
+    <tr>
+        <td>Resource URI</td>
+        <td><code>/pa/token/create</code></td>
+    </tr>
+</table>
+
+### Request
+
+- Headers
+    - `Content-Type: application/json`
+    - `X-PowerAuth-Authorization: PowerAuth ...`
+- Body:
+```json
+{
+    "requestObject": {
+        "ephemeralPublicKey": "AhntJuqdqTli2sOwb3GtGR7qD0jElYpVI2AlpyNGOiH4"
+    }
+}
+```
+
+#### Response
+
+- Status code: `200`
+- Headers
+    - `Content-Type: application/json`
+
+```json
+{
+    "requestObject": {
+        "mac": "xvJ1Zq0mOtgvVqbspLhWMt2NJaTDZ5GkPBbcDxXRB9M=",
+        "encryptedData": "6jeU9S2FeN5i+OWsTWh/iA5Tx5e9JKFW0u1D062lFsMRIQwcNJZYkPoxWXQDIHdT5OIQrxMe4+qH+pNec5HlzBacZPAy3fB3fCc25OJAoXIaBOTatVbAcsuToseNanIX3+ZNcyxIEVj16OoawPhm1w==",
+    }
+}
+```
+
+## Remove token
+
+Remove a previously created token.
+
+<table>
+    <tr>
+        <td>Method</td>
+        <td><code>POST</code></td>
+    </tr>
+    <tr>
+        <td>Resource URI</td>
+        <td><code>/pa/token/remove</code></td>
+    </tr>
+</table>
+
+### Request
+
+- Headers
+    - `Content-Type: application/json`
+    - `X-PowerAuth-Authorization: PowerAuth ...`
+- Body:
+```json
+{
+    "requestObject": {
+        "tokenId": "d6561669-34d6-4fee-8913-89477687a5cb"
+    }
+}
+```
+
+#### Response
+
+- Status code: `200`
+- Headers
+    - `Content-Type: application/json`
+
+```json
+{
+    "requestObject": {
+        "tokenId": "d6561669-34d6-4fee-8913-89477687a5cb"
+    }
 }
 ```
 
