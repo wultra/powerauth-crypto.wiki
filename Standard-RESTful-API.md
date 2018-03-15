@@ -224,11 +224,11 @@ In order to construct the PowerAuth 2.0 Client signature, use `/pa/activation/re
 Create a static token which can be used for repeated requests to data resources which support token based authentication.
 
 The request contains:
-   - `ephemeralPublicKey` - a base-64 encoded ephemeral public key which is used for response encryption using ECIES scheme.
+   - `ephemeralPublicKey` - a Base64 encoded ephemeral public key which is used for response encryption using ECIES scheme.
 
 In case the PowerAuth signature is verified correctly, the server returns a response which contains encrypted ECIES envelope:
-   - `mac` - MAC signature of the response
-   - `encryptedData` - data encrypted using ECIES scheme
+   - `mac` - MAC signature of the response, Base64 encoded
+   - `encryptedData` - data encrypted using ECIES scheme, Base64 encoded
 
 The encrypted data payload contains following object:
 
