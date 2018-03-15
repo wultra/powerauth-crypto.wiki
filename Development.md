@@ -19,8 +19,9 @@ You can build all PowerAuth Java projects using similar steps:
 - [PowerAuth Admin](https://github.com/lime-company/powerauth-admin)
 - [PowerAuth Push Server](https://github.com/lime-company/powerauth-push-server)
 - [PowerAuth CMD Tool](https://github.com/lime-company/powerauth-cmd-tool)
+- [PowerAuth Crypto](https://github.com/lime-company/powerauth-crypto)
+- [PowerAuth Web Flow](https://github.com/lime-company/powerauth-webflow)
 - [SDK for RESTful APIs](https://github.com/lime-company/powerauth-restful-integration)
-
 
 _Note: Make sure you are creating a new Maven project in your IDE, not just a freeform project from existing sources. Maven is required for dependency management and for proper project building (for example, `powerauth-server` project uses [`jaxb2-maven-plugin`](http://www.mojohaus.org/jaxb2-maven-plugin/Documentation/v2.2/) to generate SOAP/REST transport object from an XSD file, etc.)._
 
