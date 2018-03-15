@@ -14,7 +14,7 @@ To create a deployable .war file, use the following shell command:
 $ mvn package
 ```
 
-You can build other PowerAuth Java projects using similar steps:
+You can build all PowerAuth Java projects using similar steps:
 - [PowerAuth Server](https://github.com/lime-company/powerauth-server)
 - [PowerAuth Admin](https://github.com/lime-company/powerauth-admin)
 - [PowerAuth Push Server](https://github.com/lime-company/powerauth-push-server)
