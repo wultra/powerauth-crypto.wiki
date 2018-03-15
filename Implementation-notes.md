@@ -130,7 +130,7 @@ All communication should be carried over a properly secured channel, such as HTT
 
 ## Lifecycle of the "Master key pair"
 
-Server sends it's encrypted public key `C_KEY_SERVER_PUBLIC` to the client with a signature `C_KEY_SERVER_PUBLIC`. This signature is created using the server's "Master Private Key" `KEY_SERVER_MASTER_PRIVATE`. Since the same key is used for all activations, the "latent private key fingerprints" may accumulate over the time, making it simpler to attack the private key. Therefore, it is important to select the proper trusted certification authority to issue the keys and renew the key after certain time period. Usually, this also requires timely update of the clients that bundle the "Master Public Key".
+Server sends it's encrypted public key `C_KEY_SERVER_PUBLIC` to the client with a signature `SERVER_DATA_SIGNATURE`. This signature is created using the server's "Master Private Key" `KEY_SERVER_MASTER_PRIVATE`. Since the same key is used for all activations, the "latent private key fingerprints" may accumulate over the time, making it simpler to attack the private key. Therefore, it is important to select the proper trusted certification authority to issue the keys and renew the key after certain time period. Usually, this also requires timely update of the clients that bundle the "Master Public Key".
 
 ## Signing Data Using Master Private Key
 
