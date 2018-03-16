@@ -358,7 +358,7 @@ _Note: Both the signature calculation / validation and `KEY_ENCRYPTION_VAULT_TRA
 ```json
 {
     "requestObject": {
-        "vaultUnlockedReason": "NOT_SPECIFIED"
+        "reason": "NOT_SPECIFIED"
     }
 }
 ```
