@@ -355,6 +355,7 @@ _Note: Both the signature calculation / validation and `KEY_ENCRYPTION_VAULT_TRA
     - `Content-Type: application/json`
     - `X-PowerAuth-Authorization: PowerAuth ...`
 - Body:
+
 ```json
 {
     "requestObject": {
@@ -362,6 +363,14 @@ _Note: Both the signature calculation / validation and `KEY_ENCRYPTION_VAULT_TRA
     }
 }
 ```
+
+You can provide any "reason" for vault unlocking. Our SDKs use following states by default:
+
+- `PASSWORD_VALIDATE` - call was used to simply validate a password.
+- `PASSWORD_CHANGE` - call was used to validate a password because of a password change.
+- `ADD_BIOMETRY` - call was used to enable biometric authentication.
+- `FETCH_ENCRYPTION_KEY` - call was used to fetch a generic data encryption key.
+- `SIGN_WITH_DEVICE_PRIVATE_KEY` - call was used to unlock device private key used for ECDSA signatures.
 
 ### Response
 
