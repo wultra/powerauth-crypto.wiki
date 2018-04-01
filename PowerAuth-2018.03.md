@@ -1,6 +1,8 @@
 ## Migration guides
 
-- [Migration from PowerAuth Server version 0.17.0 to version 0.18.0](https://github.com/lime-company/powerauth-server/wiki/PowerAuth-Server-0.18.0)
+Before updating to 0.18.0, please follow these migration guides:
+
+- [PowerAuth Server - Migration from version 0.17.0 to version 0.18.0](https://github.com/lime-company/powerauth-server/wiki/PowerAuth-Server-0.18.0)
 
 ## Components for version 0.18.0
 
