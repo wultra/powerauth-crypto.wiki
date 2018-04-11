@@ -3,6 +3,7 @@
 Before updating to 0.18.0, please follow these migration guides:
 
 - [PowerAuth Server - Migration from version 0.17.0 to version 0.18.0](https://github.com/lime-company/powerauth-server/wiki/PowerAuth-Server-0.18.0)
+- [PowerAuth Web Flow - Migration from version 0.18.0 to version 0.19.0](https://github.com/lime-company/powerauth-webflow/wiki/Migration-Instructions#instructions-for-migration-from-version-0180-to-0190)
 
 ## Components for version 0.18.0
 
