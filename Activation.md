@@ -31,7 +31,7 @@ After the key exchange is initiated, an activation record is created in the data
 
 Following diagram shows transitions between activation states in more detail:
 
-![Activation Lifecycle](https://github.com/lime-company/powerauth-crypto/wiki/resources/images/arch_big_picture.png)
+![Activation Lifecycle](https://github.com/lime-company/powerauth-crypto/wiki/resources/images/arch_activation_lifecycle.png)
 
 ## Activation User Flow
 
