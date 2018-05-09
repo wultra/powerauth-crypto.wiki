@@ -14,7 +14,8 @@ Following components play role in activation:
 - **Intermediate Server Application** - A front-end facing server application (or a set of applications, that we currently view as a single unified system, for the sake of simplicity) that is deployed in demilitarized zone in order to accommodate a communication between PowerAuth 2.0 Client, Master Front-End Application and PowerAuth 2.0 Server. A good example of Intermediate Server Application is a mobile banking RESTful API server.
 - **PowerAuth 2.0 Server** - A server application hidden deep in secure infrastructure, stores activation records, or verifies the request signatures. This application provides services for Intermediate Server Application to implement the PowerAuth 2.0 protocol. An example of a PowerAuth 2.0 Server is a bank identity management system.
 
-[[/resources/images/arch_big_picture.png]]
+![Architecture Overview](https://github.com/lime-company/powerauth-crypto/wiki/resources/images/arch_big_picture.png)
+
 
 ## Activation States
 
@@ -30,7 +31,7 @@ After the key exchange is initiated, an activation record is created in the data
 
 Following diagram shows transitions between activation states in more detail:
 
-[[/resources/images/arch_activation_lifecycle.png]]
+![Activation Lifecycle](https://github.com/lime-company/powerauth-crypto/wiki/resources/images/arch_big_picture.png)
 
 ## Activation User Flow
 
@@ -40,13 +41,15 @@ From the user perspective, PowerAuth 2.0 activation is performed as a sequence o
 
 Following diagram shows example steps in Master Front-End Application - imagine the Internet banking as an example application.
 
-[[/resources/images/ui_internetbanking_activation_web.png]]
+
+![Activation - Web UI Flow](https://github.com/lime-company/powerauth-crypto/wiki/resources/images/ui_internetbanking_activation_web.png)
+
 
 ### PowerAuth 2.0 Client
 
 Following diagram shows example steps in PowerAuth 2.0 Client - imagine the Mobile banking as an example application.
 
-[[/resources/images/ui_internetbanking_activation_mobile.png]]
+![Activation - Mobile UI Flow](https://github.com/lime-company/powerauth-crypto/wiki/resources/images/ui_internetbanking_activation_mobile.png)
 
 ## Activation Flow - Sequence Diagram
 
@@ -58,19 +61,19 @@ For the sake of the simplicity, we have split the process into three diagrams. T
 
 This diagram shows how Master Front-End Application requests the activation data from the PowerAuth 2.0 Server. The process is initiated by the Master Front-End Application (for example, the Internet banking in the web browser) and it also ends here: by displaying the activation data so that they can be entered in the PowerAuth 2.0 Client.
 
-[[/resources/images/sequence_activation_init.png]]
+![Activation Initialization](https://github.com/lime-company/powerauth-crypto/wiki/resources/images/sequence_activation_init.png)
 
 ### Key Exchange
 
 This diagram shows how public keys are exchanged between PowerAuth 2.0 Client and PowerAuth 2.0 Server, and how  master shared secret and PowerAuth Standard Keys are derived. The Master Front-End Application plays no active role in the process of a key exchange.
 
-[[/resources/images/sequence_activation_prepare.png]]
+![Activation Key Exchange](https://github.com/lime-company/powerauth-crypto/wiki/resources/images/sequence_activation_prepare.png)
 
 ### Activation Commit
 
 Finally, the last diagram shows how Master Front-End Application proactively checks the status of the activation and allows it's completion by committing the activation record. A PowerAuth 2.0 Client plays a very little role in this step - it only shows a public key fingerprint so that the key exchange can be confirmed before committing the activation.
 
-[[/resources/images/sequence_activation_commit.png]]
+![Activation Commit](https://github.com/lime-company/powerauth-crypto/wiki/resources/images/sequence_activation_commit.png)
 
 ## Activation Flow - Description
 
