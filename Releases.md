@@ -15,5 +15,5 @@ In order to consolidate the information about the current versions, we have intr
 
 ## List of Releases
 
-- [[PowerAuth 2017.11]]
-- [[PowerAuth 2018.03]]
+- [PowerAuth 2017.11](./PowerAuth-2017.11.html)
+- [PowerAuth 2018.03](./PowerAuth-2018.03.html)

@@ -3,7 +3,7 @@ layout: page
 title: Activation Status
 ---
 
-PowerAuth 2.0 Client may need to check for an activation status, so that it can determine if it should display UI for non-activated state (registration form), blocked state (how to unblock tutorial) or active state (login screen). To facilitate this use-case, PowerAuth 2.0 Standard RESTful API publishes a [[/pa/activation/status|Standard-RESTful-API#activation-status]] endpoint.
+PowerAuth 2.0 Client may need to check for an activation status, so that it can determine if it should display UI for non-activated state (registration form), blocked state (how to unblock tutorial) or active state (login screen). To facilitate this use-case, PowerAuth 2.0 Standard RESTful API publishes a [/pa/activation/status](./Standard-RESTful-API.html#activation-status) endpoint.
 
 ## Flow of the Activation Status Check
 

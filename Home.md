@@ -9,20 +9,20 @@ A typical use-case for PowerAuth 2.0 protocol would be assuring the security of 
 
 ## PowerAuth 2.0 Specification
 
-- [[Basic Definitions|Basic-definitions]]
-- [[Activation|Activation]]
-- [[Key Derivation|Key-derivation]]
-- [[Checking Activation Status|Activation-Status]]
-- [[Computing and Validating Signatures|Computing-and-validating-signatures]]
-- [[End-To-End Encryption|End-To-End-Encryption]]
-- [[Standard RESTful API|Standard-restful-api]]
-- [[Implementation Details|Implementation-notes]]
-- [[List of Used Keys|List-of-used-keys]]
+- [Basic Definitions](./Basic-definitions.html)
+- [Activation](./Activation.html)
+- [Key Derivation](./Key-derivation.html)
+- [Checking Activation Status](./Activation-Status.html)
+- [Computing and Validating Signatures](./Computing-and-validating-signatures.html)
+- [End-To-End Encryption](./End-To-End-Encryption.html)
+- [Standard RESTful API](./Standard-restful-api.html)
+- [Implementation Details](./Implementation-notes.html)
+- [List of Used Keys](./List-of-used-keys.html)
 
 ## Deployment
 
-- [[Deployment Checklist|Deployment-Checklist]]
-- [[Architecture Overview|Architecture-Overview]]
+- [Deployment Checklist](./Deployment-Checklist.html)
+- [Architecture Overview](./Architecture-Overview.html)
 
 ## Applications
 
@@ -35,8 +35,8 @@ A typical use-case for PowerAuth 2.0 protocol would be assuring the security of 
 
 ## Releases
 
-- [[List of Releases|Releases]]
+- [List of Releases](./Releases.html)
 
 # Development
 
-In order to start developing PowerAuth 2.0, read our [[Developer documentation|Development]].
+In order to start developing PowerAuth 2.0, read our [Developer documentation](./Development.html).
