@@ -1,3 +1,8 @@
+---
+layout: page
+title: Development
+---
+
 PowerAuth projects can be easily build using Maven with JDK 7 or 8.
 
 To build PowerAuth server, use the following shell commands:

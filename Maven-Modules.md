@@ -1,3 +1,8 @@
+---
+layout: page
+title: Maven Modules
+---
+
 PowerAuth 2.0 source code includes following Maven modules under a single parent project:
 
 - `powerauth-java-prov` - A technical module exporting an interface for a generic provider implementation. This is needed in order to be able to have the same cryptography module for Java SE / Java EE and Android (that requires SpongyCastle).

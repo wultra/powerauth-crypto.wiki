@@ -1,3 +1,8 @@
+---
+layout: page
+title: PowerAuth Software Releases
+---
+
 In order to consolidate the information about the current versions, we have introduced new "Product versions" and prepared a table where product versions are mapped to library and application technical versions.
 
 - Naming for the product versions is following: `PowerAuth YYYY.MM`, where:

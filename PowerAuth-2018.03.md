@@ -1,3 +1,8 @@
+---
+layout: page
+title: PowerAuth 2018.03
+---
+
 ## Migration guides
 
 Before updating to 0.18.0, please follow these migration guides:

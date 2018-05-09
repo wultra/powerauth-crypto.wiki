@@ -1,3 +1,8 @@
+---
+layout: page
+title: Deployment Checklist
+---
+
 Typical PowerAuth 2.0 deployment for mobile banking application follows this sequence of steps:
 
 - [ ] Prepare the environment and database

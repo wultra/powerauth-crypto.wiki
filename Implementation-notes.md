@@ -1,3 +1,8 @@
+---
+layout: page
+title: Implementation Notes
+---
+
 Following implementation notes use simplified Java code with definitions from the "Definitions" section or a simple pseudo-code to get the point across quicker.
 
 ## Used Cryptography

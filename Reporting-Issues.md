@@ -1,3 +1,8 @@
+---
+layout: page
+title: Reporting Issues
+---
+
 In the ideal world, people read what you write. Try to help them understand your message by making your issue reports readable and to the point.
 
 ## One Problem, One Issue

@@ -1,3 +1,8 @@
+---
+layout: page
+title: End-to-End Encryption
+---
+
 PowerAuth 2.0 supports end-to-end encryption mechanism based on a shared symmetric key. This chapter explains the principles of this end-to-end encryption mechanism.
 
 ## Personalized vs. Non-Personalized Encryption

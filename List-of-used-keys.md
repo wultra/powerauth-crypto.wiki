@@ -1,3 +1,8 @@
+---
+layout: page
+title: List of Used Keys
+---
+
 Following keys are used in the PowerAuth 2.0 cryptography scheme.
 
 <table>

@@ -1,3 +1,8 @@
+---
+layout: page
+title: PowerAuth 2017.11
+---
+
 ### Back-End Applications
 
 | Component | Application Name | Version | Description |
@@ -53,6 +58,6 @@ In case you are updating from older versions of PA stack, you might meet followi
 ```java
 public class MyEncryptedObjectResponse<T> extends ObjectResponse<T> {
     private String encryption = "nonpersonalized";
-    // ... getters and setters 
+    // ... getters and setters
 }
 ```
