@@ -9,7 +9,7 @@ PowerAuth 2.0 architecture is designed so that the deployment can be very simple
 
 Following diagram captures the basic deployment strategy for the PowerAuth 2.0 technology.
 
-[[/resources/images/arch_overview.png]]
+![Architecture Overview](https://github.com/lime-company/powerauth-crypto/wiki/resources/images/arch_overview.png)
 
 As you can see, there are only couple components present:
 
