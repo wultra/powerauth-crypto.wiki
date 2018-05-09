@@ -29,8 +29,8 @@ A typical use-case for PowerAuth 2.0 protocol would be assuring the security of 
 - [PowerAuth Server](https://github.com/lime-company/powerauth-server)
 - [PowerAuth Admin](https://github.com/lime-company/powerauth-admin)
 - [PowerAuth Push Server](https://github.com/lime-company/powerauth-push-server)
-- [PowerAuth Command-Line Tool](https://github.com/lime-company/lime-security-powerauth-cmd)
-- [PowerAuth Mobile SDK for iOS and Android](https://github.com/lime-company/lime-security-powerauth-mobile-sdk)
+- [PowerAuth Command-Line Tool](https://github.com/lime-company/powerauth-cmd-tool)
+- [PowerAuth Mobile SDK for iOS and Android](https://github.com/lime-company/powerauth-mobile-sdk)
 - [Integration Libraries for RESTful APIs](https://github.com/lime-company/powerauth-restful-integration)
 
 ## Releases

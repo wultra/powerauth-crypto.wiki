@@ -30,7 +30,7 @@ PowerAuth 2.0 Deplyment requires installation of just one easy to deploy compone
 - PowerAuth 2.0 Admin _(optional)_
     - Simple GUI admin for managing the PowerAuth 2.0 Server.
     - Documentation:
-        - [Deploying PowerAuth 2.0 Admin](https://github.com/lime-company/lime-security-powerauth-admin/wiki/Deploying-PowerAuth-2.0-Admin)
+        - [Deploying PowerAuth 2.0 Admin](https://github.com/lime-company/powerauth-admin/wiki/Deploying-PowerAuth-Admin)
 
 ### Your Back-End Components
 
@@ -58,5 +58,5 @@ To simplify deployment, PowerAuth 2.0 brings ready-to-use libraries for Java EE 
 You can integrate PowerAuth 2.0 easily with your mobile app using our high-level SDK.
 
 - Documentation:
-    - [PowerAuth SDK for iOS](https://github.com/lime-company/lime-security-powerauth-mobile-sdk/wiki/PowerAuth-SDK-for-iOS)
-    - [PowerAuth SDK for Android](https://github.com/lime-company/lime-security-powerauth-mobile-sdk/wiki/PowerAuth-SDK-for-Android)
+    - [PowerAuth SDK for iOS](https://github.com/lime-company/powerauth-mobile-sdk/wiki/PowerAuth-SDK-for-iOS)
+    - [PowerAuth SDK for Android](https://github.com/lime-company/powerauth-mobile-sdk/wiki/PowerAuth-SDK-for-Android)
