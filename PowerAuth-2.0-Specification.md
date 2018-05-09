@@ -11,17 +11,17 @@ The protocol also supports end-to-end encryption and secure storage. Unlike the 
 
 Following chapters describe the cryptography that is used in PowerAuth 2.0.
 
-- [Basic Definitions](./Basic-definitions.html) - Explains the basic terminology used in the documentation.
-- [Activation](./Activation.html) - Describes the activation ("personalization") process.
-- [Key Derivation](./Key-derivation.html) - Explains what keys are derived after the base activation key exchange.
-- [Checking Activation Status](./Activation-Status.html) - Explains how client can fetch information about given activation.
-- [Computing and Validating Signatures](./Computing-and-Validating-Signatures.html) - Shows how signatures are computed and validated.
-- [End-To-End Encryption](./End-To-End-Encryption.html) - Explains personalized and non-personalized encryption.
-- [List of Used Keys](./List-of-Used-Keys.html) - Lists all keys that are used in the PowerAuth 2.0 protocol.
+- [Basic Definitions](./Basic-definitions) - Explains the basic terminology used in the documentation.
+- [Activation](./Activation) - Describes the activation ("personalization") process.
+- [Key Derivation](./Key-derivation) - Explains what keys are derived after the base activation key exchange.
+- [Checking Activation Status](./Activation-Status) - Explains how client can fetch information about given activation.
+- [Computing and Validating Signatures](./Computing-and-Validating-Signatures) - Shows how signatures are computed and validated.
+- [End-To-End Encryption](./End-To-End-Encryption) - Explains personalized and non-personalized encryption.
+- [List of Used Keys](./List-of-Used-Keys) - Lists all keys that are used in the PowerAuth 2.0 protocol.
 
 These additional chapters provide additional insight in the practical protocol implementation.
 
-- [Standard RESTful API](./Standard-Restful-Api.html)
-- [Implementation Details](./Implementation-Notes.html)
+- [Standard RESTful API](./Standard-Restful-Api)
+- [Implementation Details](./Implementation-Notes)
 
 For any questions related to the protocol, please write to hello@powerauth.com.

@@ -139,7 +139,7 @@ After that, it proceeds with key derivation. See a separate chapter "PowerAuth K
 
 ## Activation status
 
-Get the status of an activation with given activation ID. The PowerAuth 2.0 Server response contains an encrypted activation status blob. More information about the format of status blob and encryption can be found in the [chapter on activation status cryptography](./Activation-Status.html).
+Get the status of an activation with given activation ID. The PowerAuth 2.0 Server response contains an encrypted activation status blob. More information about the format of status blob and encryption can be found in the [chapter on activation status cryptography](./Activation-Status).
 
 This endpoint also returns a `customObject` object with custom application specific data. This object may be used for example to provide service specific data (current timestamp, info about service status, ...) in order to minimize number of required request in practical deployments (for example, mobile banking needs to ask for the service status data on application launch).
 

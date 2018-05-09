@@ -1,20 +1,20 @@
 **PowerAuth 2.0 Specification**
 
-- [Overview](./PowerAuth-2.0-Specification.html)
-- [Basic Definitions](./Basic-Definitions.html)
-- [Activation](./Activation.html)
-- [Key Derivation](./Key-Derivation.html)
-- [Checking Status](./Activation-Status.html)
-- [Signatures](./Computing-and-Validating-Signatures.html)
-- [End-To-End Encryption](./End-To-End-Encryption.html)
-- [Standard REST API](./Standard-RESTful-API.html)
-- [Implementation Details](./Implementation-Notes.html)
-- [List of Used Keys](./List-of-Used-Keys.html)
+- [Overview](./PowerAuth-2.0-Specification)
+- [Basic Definitions](./Basic-Definitions)
+- [Activation](./Activation)
+- [Key Derivation](./Key-Derivation)
+- [Checking Status](./Activation-Status)
+- [Signatures](./Computing-and-Validating-Signatures)
+- [End-To-End Encryption](./End-To-End-Encryption)
+- [Standard REST API](./Standard-RESTful-API)
+- [Implementation Details](./Implementation-Notes)
+- [List of Used Keys](./List-of-Used-Keys)
 
 **Deployment**
 
-- [Deployment Checklist](./Deployment-Checklist.html)
-- [Architecture Overview](./Architecture-Overview.html)
+- [Deployment Checklist](./Deployment-Checklist)
+- [Architecture Overview](./Architecture-Overview)
 
 **Applications**
 
@@ -28,9 +28,9 @@
 
 **Development**
 
-- [Development](./Development.html)
-- [Reporting Issues](./Reporting-Issues.html)
+- [Development](./Development)
+- [Reporting Issues](./Reporting-Issues)
 
 **Releases**
 
-- [List of Releases](./Releases.html)
+- [List of Releases](./Releases)

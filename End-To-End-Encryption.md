@@ -9,7 +9,7 @@ PowerAuth 2.0 supports end-to-end encryption mechanism based on a shared symmetr
 
 "HTTPS" is an example of a "non-personalized encryption" mechanism. Data that are transferred over the HTTPS can be encrypted without any identity being provided beforehand, since ad-hoc keys are established for the purpose of data encryption. While the need to protect resources that are available to anyone anytime can be a subject of discussion, HTTPS has proven to be a great technology for common web, and provides value in cases where people fill sensitive data in before they are authenticated.
 
-PowerAuth 2.0 supports its own non-personalized encryption as well. But it also supports a personalized encryption using a key established during the [activation process](./Activation.html). In personalized encryption, data encryption keys are specific for particular parties - a message can be decrypted only on a correct device, for example.
+PowerAuth 2.0 supports its own non-personalized encryption as well. But it also supports a personalized encryption using a key established during the [activation process](./Activation). In personalized encryption, data encryption keys are specific for particular parties - a message can be decrypted only on a correct device, for example.
 
 ### Non-Personalized Encryption (E2EE-NP)
 
@@ -17,7 +17,7 @@ PowerAuth supports non-personalized encryption using a symmetric transport key d
 
 ### Personalized Encryption (E2EE-P)
 
-PowerAuth supports "personalized encryption" using a master transport key `KEY_TRANSPORT` established during the [PowerAuth Client activation](./Activation.html). In this mode of opperation, data are encrypted using a key specific for given activation (activated user device, in most cases) and therefore are readable only on the correct device.
+PowerAuth supports "personalized encryption" using a master transport key `KEY_TRANSPORT` established during the [PowerAuth Client activation](./Activation). In this mode of opperation, data are encrypted using a key specific for given activation (activated user device, in most cases) and therefore are readable only on the correct device.
 
 ### Encryption Categories
 
@@ -100,7 +100,7 @@ Decryption algorithm then goes as follows:
 
 ```java
 // KEY_TRANSPORT was fetched from the device storage.
-// See [key derivation chapter](Key-Derivation.html) for details.
+// See [key derivation chapter](Key-Derivation) for details.
 KEY_TRANSPORT_PARTIAL = KDF_INTERNAL(KEY_TRANSPORT, SESSION_INDEX)
 KEY_TRANSPORT_ENCRYPTION = KDF_INTERNAL(KEY_TRANSPORT_PARTIAL, AD_HOC_INDEX)
 DATA = AES.decrypt(ENCRYPTED_DATA, NONCE, KEY_TRANSPORT_ENCRYPTION)
