@@ -50,13 +50,13 @@ The resulting key is therefore derived using following algorithm:
 ```java
 SESSION_INDEX = Generator.randomBytes(16)
 AD_HOC_INDEX = Generator.randomBytes(16)
-KEY_TRANSPORT_PARTIAL = KDF_INTERNAL(`KEY_TRANSPORT`, `SESSION_INDEX`)
+KEY_TRANSPORT_PARTIAL = KDF_INTERNAL(KEY_TRANSPORT, SESSION_INDEX)
 KEY_TRANSPORT_ENCRYPTION = KDF_INTERNAL(KEY_TRANSPORT_PARTIAL, AD_HOC_INDEX)
 ```
 
 The nice thing about this approach is that PowerAuth 2.0 Server is able to provide the `KEY_TRANSPORT_PARTIAL` and `SESSION_INDEX` to server application that integrates with it without exposing the underlying `KEY_TRANSPORT` master key. The server application can then generate ad-hoc transport key with random `AD_HOC_INDEX` and use it for data encryption, as shown on the following image:
 
-[[/resources/images/arch_e2e_two_step_derivation.png]]
+![End-to-End Encryption](https://github.com/lime-company/powerauth-crypto/wiki/resources/images/arch_e2e_two_step_derivation.png)
 
 As a result of the double key derivation principle, encryption is available only after the session is established. For example: After the user authenticates with PowerAuth, login response data and any data after the login can be encrypted using PowerAuth 2.0 end-to-end encryption. For the data that are available before login, the encryption key cannot be obtained on the server side, since there is no information on how to look the correct encryption key up.
 
