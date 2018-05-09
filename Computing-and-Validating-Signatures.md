@@ -61,7 +61,7 @@ public String computeSignature(byte[] data, List<SecretKey> signatureKeys, int C
 
 PowerAuth 2.0 Client sends the signature in the HTTP `X-PowerAuth-Authorization` header:
 
-```http
+```
 X-PowerAuth-Authorization: PowerAuth
 	pa_activation_id="7a24c6e9-48e9-43c2-ab4a-aed6270e924d",
 	pa_application_key="Z19gyYaW5kb521fYWN0aXZ==",

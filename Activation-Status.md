@@ -11,13 +11,13 @@ Checking for an activation status is simple. Client needs to prepare a HTTP requ
 
 Following sequence diagram shows the activation status check in more detail.
 
-[[/resources/images/sequence_activation_status.png]]
+![Check Activation Status](https://github.com/lime-company/powerauth-crypto/wiki/resources/images/sequence_activation_status.png)
 
 ## Status Blob Format
 
 When obtaining the activation status, application receives the binary status blob. Structure of the 32B long status blob is following:
 
-```java
+```
 0xDEC0DED1 1B:${STATUS} 8B:${CTR} 1B:${FAIL_COUNT} 1B:${MAX_FAIL_COUNT} 17B:${RANDOM_NOISE}
 ```
 
