@@ -9,7 +9,7 @@ PowerAuth supports a standard ECIES encryption (integrated encryption scheme tha
 
 ### ECIES Encryption
 
-Assume we have a public key `KEY_ENC_PUB`, data `DATA_ORIG` to be encrypted and an optional `info` and `sharedInfo` instance (`byte[]`) as an encryption parameter. ECIES encryption works in a following way:
+Assume we have a public key `KEY_ENC_PUB`, data `DATA_ORIG` to be encrypted and an optional `info` and `sharedInfo` instances (`byte[]`) as an encryption parameters. ECIES encryption works in a following way:
 
 1. Generate an ephemeral key pair:
     ```java
@@ -45,7 +45,7 @@ Assume we have a public key `KEY_ENC_PUB`, data `DATA_ORIG` to be encrypted and 
 
 ### ECIES Decryption
 
-Assume we have a private key `KEY_ENC_PRIV`, encrypted data as an instance of the ECIES payload `(DATA_ENCRYPTED, MAC, KEY_EPH_PUB)` and an optional `info` and `sharedInfo` instance (`byte[]`) as an decryption parameter. ECIES dencryption works in a following way:
+Assume we have a private key `KEY_ENC_PRIV`, encrypted data as an instance of the ECIES payload `(DATA_ENCRYPTED, MAC, KEY_EPH_PUB)` and an optional `info` and `sharedInfo` instances (`byte[]`) as an decryption parameters. ECIES decryption works in a following way:
 
 1. Derive base secret key from the private key and ephemeral public key from the ECIES payload (in this step, we do not trim the key to 16b only, we keep all 32b).
     ```java
