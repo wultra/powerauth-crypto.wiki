@@ -100,21 +100,21 @@ public class EciesPayload {
 
 PowerAuth supports end-to-end encryption mechanism based on a shared symmetric key. This chapter explains the principles of this end-to-end encryption mechanism.
 
-## Personalized vs. Non-Personalized Encryption
+### Personalized vs. Non-Personalized Encryption
 
 "HTTPS" is an example of a "non-personalized encryption" mechanism. Data that are transferred over the HTTPS can be encrypted without any identity being provided beforehand, since ad-hoc keys are established for the purpose of data encryption. While the need to protect resources that are available to anyone anytime can be a subject of discussion, HTTPS has proven to be a great technology for common web, and provides value in cases where people fill sensitive data in before they are authenticated.
 
 PowerAuth 2.0 supports its own non-personalized encryption as well. But it also supports a personalized encryption using a key established during the [activation process](./Activation). In personalized encryption, data encryption keys are specific for particular parties - a message can be decrypted only on a correct device, for example.
 
-### Non-Personalized Encryption (E2EE-NP)
+#### Non-Personalized Encryption (E2EE-NP)
 
 PowerAuth supports non-personalized encryption using a symmetric transport key derived from `KEY_SERVER_MASTER_PUBLIC` and ephemeral private key. This key is then used as a "transport key", in the same way as with personalized encryption.
 
-### Personalized Encryption (E2EE-P)
+#### Personalized Encryption (E2EE-P)
 
 PowerAuth supports "personalized encryption" using a master transport key `KEY_TRANSPORT` established during the [PowerAuth Client activation](./Activation). In this mode of opperation, data are encrypted using a key specific for given activation (activated user device, in most cases) and therefore are readable only on the correct device.
 
-### Encryption Categories
+#### Encryption Categories
 
 There are 5 categories of service resources from the security perspective. Each of them can be protected with different combination of encryption mechanisms.
 
@@ -128,7 +128,7 @@ There are 5 categories of service resources from the security perspective. Each 
 
 As you can see, you should **use HTTPS for all your resources**, including PowerAuth 2.0 protected services, simply because it is a good practice.
 
-## Double Key Derivation Principle
+### Double Key Derivation Principle
 
 PowerAuth 2.0 Server is able to reconstruct the `KEY_TRANSPORT` any time. However, using this key for end-to-end encryption directly would be a bad practice, or too computationally intensive. To describe the issue in detail, `KEY_TRANSPORT` must not be used directly, because either:
 
@@ -157,7 +157,7 @@ As a result of the double key derivation principle, encryption is available only
 
 **Note: It must be proactively checked that MAC_INDEX, SESSION_INDEX and AD_HOC_INDEX are of a different value.**
 
-## Encrypt-Then-MAC Principle
+### Encrypt-Then-MAC Principle
 
 As a part of the encryption, MAC of the encrypted data is computed and sent alongside the encrypted data. We use "Encrypt-then-MAC" principle. We use following algorithm to compute a MAC:
 
@@ -169,7 +169,7 @@ MAC = Mac.hmacSha256(KEY_TRANSPORT_MAC, ENCRYPTED_DATA)
 
 **Note: It must be proactively checked that MAC_INDEX, SESSION_INDEX and AD_HOC_INDEX are of a different value.**
 
-## Data Encryption and Decryption
+### Data Encryption and Decryption
 
 Data are encrypted using AES algorithm:
 
@@ -201,13 +201,13 @@ KEY_TRANSPORT_ENCRYPTION = KDF_INTERNAL(KEY_TRANSPORT_PARTIAL, AD_HOC_INDEX)
 DATA = AES.decrypt(ENCRYPTED_DATA, NONCE, KEY_TRANSPORT_ENCRYPTION)
 ```
 
-## Standard Request and Response Payloads
+### Standard Request and Response Payloads
 
 PowerAuth 2.0 Libraries use following standard payload format for encrypted requests and responses (values are Base64 encoded).
 
-### Non-Personalized Encryption
+#### Non-Personalized Encryption
 
-#### Request
+##### Request
 
 ```json
 {
@@ -237,7 +237,7 @@ PowerAuth 2.0 Libraries use following standard payload format for encrypted requ
 | `nonce` | A nonce value, used as IV for the AES encryption |
 | `ephemeralPublicKey` | A key used for deriving temporary secret in case of `nonpersonalized` encryption type |
 
-#### Response
+##### Response
 
 ```json
 {
@@ -258,9 +258,9 @@ PowerAuth 2.0 Libraries use following standard payload format for encrypted requ
 
 Fields have the same meaning as in the request, see above.
 
-### Personalized Encryption
+#### Personalized Encryption
 
-#### Request
+##### Request
 
 ```json
 {
@@ -288,7 +288,7 @@ Fields have the same meaning as in the request, see above.
 | `macIndex` | Key index used for given request, used in the KDF for MAC signature compitation |
 | `nonce` | A nonce value, used as IV for the AES encryption |
 
-#### Response
+##### Response
 
 ```json
 {
