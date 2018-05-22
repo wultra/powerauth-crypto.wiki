@@ -29,7 +29,7 @@ The `ACTIVATION_ID` must be in principle long, universally unique, random and wi
 ```sql
 DO {
     ACTIVATION_ID = UUID_GEN()
-		COUNT = SELECT COUNT(*) FROM ACTIVATION WHERE ACTIVATION.ID = ACTIVATION_ID
+    COUNT = SELECT COUNT(*) FROM ACTIVATION WHERE ACTIVATION.ID = ACTIVATION_ID
 } WHILE (COUNT > 0);
 ```
 
@@ -45,8 +45,8 @@ Since the UUID is too long and inconvenient for practical applications, `ACTIVAT
 
 ```sql
 DO {
-		ACTIVATION_ID_SHORT = BASE32_RANDOM_STRING(5) + "-" + BASE32_RANDOM_STRING(5)
-		COUNT = SELECT COUNT(*) FROM ACTIVATION WHERE (ACTIVATION.STATE = 'CREATED' OR ACTIVATION.STATE = 'OTP_USED') AND ACTIVATION.ID_SHORT = ACTIVATION_ID_SHORT
+    ACTIVATION_ID_SHORT = BASE32_RANDOM_STRING(5) + "-" + BASE32_RANDOM_STRING(5)
+    COUNT = SELECT COUNT(*) FROM ACTIVATION WHERE (ACTIVATION.STATE = 'CREATED' OR ACTIVATION.STATE = 'OTP_USED') AND ACTIVATION.ID_SHORT = ACTIVATION_ID_SHORT
 } WHILE (COUNT > 0);
 ```
 
@@ -116,15 +116,14 @@ Shared key `KEY_MASTER_SECRET` is generated using following algorithm (ECDH):
 
 ```java
 public SecretKey generateSharedKey(PrivateKey privateKey, PublicKey publicKey) throws InvalidKeyException {
-		// we assume BouncyCastle provider
     KeyAgreement keyAgreement = KeyAgreement.getInstance("ECDH", "BC"); // we assume BouncyCastle provider
     keyAgreement.init((Key) privateKey, new ECGenParameterSpec("secp256r1"));
     keyAgreement.doPhase(publicKey, true);
     final byte[] sharedSecret = keyAgreement.generateSecret();
     byte[] resultSecret = new byte[16];
     for (int i = 0; i < 16; i++) {
-    	  resultSecret[i] = (byte) (sharedSecret[i] ^ sharedSecret[i + 16]);
-  	}
+        resultSecret[i] = (byte) (sharedSecret[i] ^ sharedSecret[i + 16]);
+    }
     return convertBytesToSharedSecretKey(resultSecret);
 }
 ```
