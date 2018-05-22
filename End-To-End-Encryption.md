@@ -3,7 +3,102 @@ layout: page
 title: End-to-End Encryption
 ---
 
-PowerAuth 2.0 supports end-to-end encryption mechanism based on a shared symmetric key. This chapter explains the principles of this end-to-end encryption mechanism.
+## Standard ECIES Based End-to-End Encryption
+
+PowerAuth supports a standard ECIES encryption (integrated encryption scheme that uses elliptic curve cryptography) with the standard X9.63 (SHA256) KDF function (that produces 32b long keys).
+
+### ECIES Encryption
+
+Assume we have a public key `KEY_ENC_PUB`, data `DATA_ORIG` to be encrypted and an optional `info` and `sharedInfo` instance (`byte[]`) as an encryption parameter. ECIES encryption works in a following way:
+
+1. Generate an ephemeral key pair:
+    ```java
+    EPH_KEYPAIR = (KEY_EPH_PRIV, KEY_EPH_PUB)`.
+    ```
+2. Derive base secret key (in this step, we do not trim the key to 16b only, we keep all 32b).
+    ```java
+    SecretKey KEY_BASE = ECDH.phase(KEY_EPH_PRIV, KEY_ENC_PUB)
+    ```
+3. Derive a secret key using X9.63 KDF function (using SHA256 internally). When calling the KDF, an optional `info` (`byte[]`) may be included.
+    ```java
+    SecretKey KEY_SECRET = KDF_X9_63_SHA256.derive(KEY_BASE, info)
+    ```
+4. Split the 32b long `KEY_SECRET` to two 16b keys. The first part is used as an encryption key `KEY_ENC`. The second part is used as MAC key `KEY_MAC`.
+    ```java
+    SecretKey KEY_ENC = ByteUtils.subarray(KEY_SECRET, 0, 16);
+    SecretKey KEY_MAC = ByteUtils.subarray(KEY_SECRET, 16, 16);
+    ```
+5. Compute the encrypted data using AES, with zero `iv` value.
+    ```java
+    byte[] iv = ByteUtils.zeroBytes(16);
+    byte[] DATA_ENCRYPTED = AES.encrypt(DATA_ORIG, iv, KEY_ENC)
+    ```
+6. Compute the MAC of encrypted data, include `sharedInfo` if present.
+    ```java
+    byte[] DATA = (sharedInfo == null ? DATA_ENCRYPTED : Bytes.concat(DATA_ENCRYPTED, sharedInfo);
+    byte[] MAC = Mac.hmacSha256(KEY_MAC, DATA)
+    ```
+7. Prepare ECIES payload.
+    ```java
+    ECIESPayload payload = (DATA_ENCRYPTED, MAC, KEY_EPH_PUB)
+    ```
+
+### ECIES Decryption
+
+Assume we have a private key `KEY_ENC_PRIV`, encrypted data as an instance of the ECIES payload `(DATA_ENCRYPTED, MAC, KEY_EPH_PUB)` and an optional `info` and `sharedInfo` instance (`byte[]`) as an decryption parameter. ECIES dencryption works in a following way:
+
+1. Derive base secret key from the private key and ephemeral public key from the ECIES payload (in this step, we do not trim the key to 16b only, we keep all 32b).
+    ```java
+    SecretKey KEY_BASE = ECDH.phase(KEY_ENC_PRIV, KEY_EPH_PUB)
+    ```
+2. Derive a secret key using X9.63 KDF function (using SHA256 internally). When calling the KDF, an optional `info` (`byte[]`) may be included.
+    ```java
+    SecretKey KEY_SECRET = KDF_X9_63_SHA256.derive(KEY_BASE, info)
+    ```
+3. Split the 32b long `KEY_SECRET` to two 16b keys. The first part is used as an encryption key `KEY_ENC`. The second part is used as MAC key `KEY_MAC`.
+    ```java
+    SecretKey KEY_ENC = ByteUtils.subarray(KEY_SECRET, 0, 16);
+    SecretKey KEY_MAC = ByteUtils.subarray(KEY_SECRET, 16, 16);
+    ```
+4. Validate the MAC value in payload against expected MAC value. Include `sharedInfo` if present. If the MAC values are different, terminate the decryption.
+    ```java
+    byte[] DATA = (sharedInfo == null ? DATA_ENCRYPTED : Bytes.concat(DATA_ENCRYPTED, sharedInfo);
+    byte[] MAC_EXPECTED = Mac.hmacSha256(KEY_MAC, DATA);
+    if (MAC_EXPECTED != MAC) {
+        throw EciesException("Invalid MAC"); // terminate the validation with an error
+    }
+    ```
+5. Decrypt the data using AES, with zero `iv` value.
+    ```java
+    byte[] iv = ByteUtils.zeroBytes(16);
+    byte[] DATA_ORIG = AES.decrypt(DATA_ENCRYPTED, iv, KEY_ENC)
+    ```
+
+### Client-Server Implementation
+
+Practical implementation of ECIES encryption in PowerAuth accounts for a typical request-response cycle, since encrypting RESTful API requests and responses is the most common use-case.
+
+Client implementation creates an encryptor object that allows encrypting the request and decrypting the response. When encrypting the request, encryptor object accepts a `byte[]` and a public key (for example, `MASTER_SERVER_PUBLIC_KEY`) and produces an instance of `ECIESPayload` class. After it receives an encrypted response from the server, which is essentially another instance of `ECIESPayload`, it is able to use the original encryption context (the shared encryption keys) to decrypt the response.
+
+Server implementation creates a decryptor object that allows decrypting the original request data and encrypting the response. When server receives an encrypted request, essentially as an `ECIESPayload` instance again, it uses a private key (for example, `MASTER_SERVER_PRIVATE_KEY`) to decrypt the original bytes and uses the encryption context to encrypt a response to the client.
+
+Each encryption context can only be used once, for a single request-response cycle.
+
+### Structure of ECIESPayload
+
+The structure of the `ECIESPayload` is following:
+
+```java
+public class EciesPayload {
+    private byte[] encryptedData;
+    private byte[] mac;
+    private PublicKey ephemeralPublicKey;
+}
+```
+
+## Legacy End-to-End Encryption
+
+PowerAuth supports end-to-end encryption mechanism based on a shared symmetric key. This chapter explains the principles of this end-to-end encryption mechanism.
 
 ## Personalized vs. Non-Personalized Encryption
 
