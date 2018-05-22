@@ -60,3 +60,4 @@ These functions are used in the pseudo-codes:
 	- `byte[] truncatedBytes = ByteUtils.truncate(byte[] bytes, int N)` - Get last N bytes of given byte array.
 	- `int integer = ByteUtils.getInt(byte[4] bytes)` - Get integer from 4 byte long byte array.
 	- `byte[] result = ByteUtils.concat(byte[] a, byte[] b)` - Concatenate two byte arrays - append `b` after `a`.
+        - `byte[] result = ByteUtils.convert32Bto16B(byte[] bytes32, byte[] b)` - Converts 32b long byte array to 16b long array by xor-ing the first 16b with the second 16b, byte-by-byte.
