@@ -98,7 +98,7 @@ public class EciesPayload {
 
 ## Legacy End-to-End Encryption
 
-PowerAuth supports end-to-end encryption mechanism based on a shared symmetric key. This chapter explains the principles of this end-to-end encryption mechanism.
+PowerAuth still supports end-to-end encryption mechanism based on a shared symmetric key. This chapter explains the principles of this end-to-end encryption mechanism. This encryption mechanism is already phased out, therefore you do not need to use it in your systems.
 
 ### Personalized vs. Non-Personalized Encryption
 
