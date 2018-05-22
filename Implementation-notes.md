@@ -9,16 +9,47 @@ Following implementation notes use simplified Java code with definitions from th
 
 A PowerAuth 2.0 key exchange mechanism is based on **ECDH** key exchange algorithm with **P256r1 curve**. Additionally, an **ECDSA** (more specifically, **SHA256withECDSA** algorighm) is used for signing data sent from the service provider using a provider's Master Private Key. After a successful key exchange, both client and server have a shared master secret and they establish a shared counter initialized on 0 (later on, each signature attempt increments this counter). The PowerAuth 2.0 signature is computed using data, shared master secret and counter using the **HMAC** algorithm.
 
-## KDF Algorithm
+## Key Derivation Functions
 
-KDF (Key Derivation Function) is an algorithm used for deriving a secret key from a master secret key using a pseudo-random function. In case of PowerAuth 2.0 protocol, following implementation is used:
+KDF (Key Derivation Function) is an algorithm used for deriving a secret key from a master secret key using a pseudo-random function. PowerAuth uses two types of functions for KDF:
+
+- **KDF** - AES-based KDF function. Works by encrypting fixed `long` index with a random secret master key. This function is handy for situations where developer selects the function index. A human readable index, such as "1", "2", or "1000" can be selected for key derivation.
+- **KDF_INTERNAL** - HMAC-SHA256-based KDF function. Works by computing HMAC-SHA256 of provided `byte[]` index with a random secret master key. This function is used in internal algorithm workings, in situations where readability of the index is not important at all.
+
+### KDF Description
 
 ```java
 public SecretKey kdfDeriveSecretKey(SecretKey secret, long index) {
     byte[] bytes = ByteBuffer.allocate(16).putLong(index).array();
     byte[] iv = new byte[16];
     byte[] encryptedBytes = AES.encrypt(bytes, iv, secret);
-    return new KeyConversion.secretKeyFromBytes(encryptedBytes);
+    byte[] newKeyBytes = ByteUtil.convert32Bto16B(derivedKey32);
+    return KeyConversion.secretKeyFromBytes(newKeyBytes);
+}
+```
+
+### KDF_INTERNAL Description
+
+```java
+public SecretKey deriveSecretKeyHmac(SecretKey secret, byte[] index) {
+    byte[] derivedKey = Mac.hmacSha256(secret, index);
+    byte[] newKeyBytes = ByteUtil.convert32Bto16B(derivedKey32);
+    return KeyConversion.secretKeyFromBytes(newKeyBytes);
+}
+```
+
+For the purpose of completeness, the `ByteUtil.convert32Bto16B()` function is implemented in a following manner:
+
+```java
+public byte[] ByteUtil.convert32Bto16B(byte[] original) {
+    if (original.length != 32) {
+        return null; // error state
+    }
+    byte[] resultSecret = new byte[16];
+    for (int i = 0; i < 16; i++) {
+        resultSecret[i] = (byte) (original[i] ^ original[i + 16]);
+    }
+    return resultSecret;
 }
 ```
 
