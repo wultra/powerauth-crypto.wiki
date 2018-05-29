@@ -37,7 +37,7 @@ For updating to 2018.03, please follow these migration guides:
 | iOS | `PowerAuth2` or `PowerAuth2-Debug` | 0.18.0 | A client library for iOS |
 | watchOS | `PowerAuth2ForWatch` | 0.18.0 | A limited library for watchOS |
 | iOS App Extensions | `PowerAuth2ForExtensions` | 0.18.0 | A limited library for iOS App Extensions |
-| Android | `io.getlime.security.powerauth:powerauth-android-sdk` | 0.18.0 | A client library for Android |
+| Android | `io.getlime.security.powerauth:powerauth-android-sdk` | 0.18.1 | A client library for Android |
 
 ### Back-End Integration Libraries
 
