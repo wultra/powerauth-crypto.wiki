@@ -9,7 +9,7 @@ PowerAuth supports a standard ECIES encryption (integrated encryption scheme tha
 
 ### ECIES Encryption
 
-Assume we have a public key `KEY_ENC_PUB`, data `DATA_ORIG` to be encrypted and an optional `info` and `sharedInfo` instances (`byte[]`) as an encryption parameters. ECIES encryption works in a following way:
+Assume we have a public key `KEY_ENC_PUB`, data `DATA_ORIG` to be encrypted and an optional `info` and `sharedInfo2` instances (`byte[]`) as an encryption parameters. ECIES encryption works in a following way:
 
 1. Generate an ephemeral key pair:
     ```java
@@ -33,9 +33,9 @@ Assume we have a public key `KEY_ENC_PUB`, data `DATA_ORIG` to be encrypted and 
     byte[] iv = ByteUtils.zeroBytes(16);
     byte[] DATA_ENCRYPTED = AES.encrypt(DATA_ORIG, iv, KEY_ENC)
     ```
-6. Compute the MAC of encrypted data, include `sharedInfo` if present.
+6. Compute the MAC of encrypted data, include `sharedInfo2` if present.
     ```java
-    byte[] DATA = (sharedInfo == null ? DATA_ENCRYPTED : Bytes.concat(DATA_ENCRYPTED, sharedInfo);
+    byte[] DATA = (sharedInfo2 == null ? DATA_ENCRYPTED : Bytes.concat(DATA_ENCRYPTED, sharedInfo2);
     byte[] MAC = Mac.hmacSha256(KEY_MAC, DATA)
     ```
 7. Prepare ECIES payload.
@@ -45,7 +45,7 @@ Assume we have a public key `KEY_ENC_PUB`, data `DATA_ORIG` to be encrypted and 
 
 ### ECIES Decryption
 
-Assume we have a private key `KEY_ENC_PRIV`, encrypted data as an instance of the ECIES payload `(DATA_ENCRYPTED, MAC, KEY_EPH_PUB)` and an optional `info` and `sharedInfo` instances (`byte[]`) as an decryption parameters. ECIES decryption works in a following way:
+Assume we have a private key `KEY_ENC_PRIV`, encrypted data as an instance of the ECIES payload `(DATA_ENCRYPTED, MAC, KEY_EPH_PUB)` and an optional `info` and `sharedInfo2` instances (`byte[]`) as an decryption parameters. ECIES decryption works in a following way:
 
 1. Derive base secret key from the private key and ephemeral public key from the ECIES payload (in this step, we do not trim the key to 16b only, we keep all 32b).
     ```java
@@ -60,9 +60,9 @@ Assume we have a private key `KEY_ENC_PRIV`, encrypted data as an instance of th
     SecretKey KEY_ENC = ByteUtils.subarray(KEY_SECRET, 0, 16);
     SecretKey KEY_MAC = ByteUtils.subarray(KEY_SECRET, 16, 16);
     ```
-4. Validate the MAC value in payload against expected MAC value. Include `sharedInfo` if present. If the MAC values are different, terminate the decryption.
+4. Validate the MAC value in payload against expected MAC value. Include `sharedInfo2` if present. If the MAC values are different, terminate the decryption.
     ```java
-    byte[] DATA = (sharedInfo == null ? DATA_ENCRYPTED : Bytes.concat(DATA_ENCRYPTED, sharedInfo);
+    byte[] DATA = (sharedInfo2 == null ? DATA_ENCRYPTED : Bytes.concat(DATA_ENCRYPTED, sharedInfo2);
     byte[] MAC_EXPECTED = Mac.hmacSha256(KEY_MAC, DATA);
     if (MAC_EXPECTED != MAC) {
         throw EciesException("Invalid MAC"); // terminate the validation with an error
