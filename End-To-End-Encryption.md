@@ -19,9 +19,9 @@ Assume we have a public key `KEY_ENC_PUB`, data `DATA_ORIG` to be encrypted and 
     ```java
     SecretKey KEY_BASE = ECDH.phase(KEY_EPH_PRIV, KEY_ENC_PUB)
     ```
-3. Derive a secret key using X9.63 KDF function (using SHA256 internally). When calling the KDF, an optional `info` (`byte[]`) may be included.
+3. Derive a secret key using X9.63 KDF function (using SHA256 internally). When calling the KDF, we use `KEY_EPH_PUB` value (as raw `byte[]`) as an `info` parameter.
     ```java
-    SecretKey KEY_SECRET = KDF_X9_63_SHA256.derive(KEY_BASE, info)
+    SecretKey KEY_SECRET = KDF_X9_63_SHA256.derive(KEY_BASE, KEY_EPH_PUB)
     ```
 4. Split the 32b long `KEY_SECRET` to two 16b keys. The first part is used as an encryption key `KEY_ENC`. The second part is used as MAC key `KEY_MAC`.
     ```java
@@ -51,9 +51,9 @@ Assume we have a private key `KEY_ENC_PRIV`, encrypted data as an instance of th
     ```java
     SecretKey KEY_BASE = ECDH.phase(KEY_ENC_PRIV, KEY_EPH_PUB)
     ```
-2. Derive a secret key using X9.63 KDF function (using SHA256 internally). When calling the KDF, an optional `info` (`byte[]`) may be included.
+2. Derive a secret key using X9.63 KDF function (using SHA256 internally). When calling the KDF, we use `KEY_EPH_PUB` value (as raw `byte[]`) as an `info` parameter.
     ```java
-    SecretKey KEY_SECRET = KDF_X9_63_SHA256.derive(KEY_BASE, info)
+    SecretKey KEY_SECRET = KDF_X9_63_SHA256.derive(KEY_BASE, KEY_EPH_PUB)
     ```
 3. Split the 32b long `KEY_SECRET` to two 16b keys. The first part is used as an encryption key `KEY_ENC`. The second part is used as MAC key `KEY_MAC`.
     ```java
