@@ -13,7 +13,7 @@ Assume we have a public key `KEY_ENC_PUB`, data `DATA_ORIG` to be encrypted and 
 
 1. Generate an ephemeral key pair:
     ```java
-    EPH_KEYPAIR = (KEY_EPH_PRIV, KEY_EPH_PUB)`.
+    EPH_KEYPAIR = (KEY_EPH_PRIV, KEY_EPH_PUB).
     ```
 2. Derive base secret key (in this step, we do not trim the key to 16b only, we keep all 32b).
     ```java
