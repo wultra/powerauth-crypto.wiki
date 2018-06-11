@@ -61,7 +61,7 @@ Client stores these keys in a suitable local storage (iOS Keychain, Android Shar
 
 ## Using the Tokens
 
-When using MAC Token Based Authentication, the authentication is achieved by computing a `token_digest` digest value on a client side that can be later validated on the server side. The algorithm for calculation is in principle the same as for the validation.
+When using MAC Token Based Authentication, the authentication is achieved by computing a `token_digest` digest value on a client side that can be later validated on the server side. The algorithms for calculation and verification of the digest are in principle the same.
 
 The `token_digest` value is computed using a following algorithm:
 
@@ -80,10 +80,11 @@ byte[] data = ByteUtils.concat(ByteUtils.concat(nonce, '&'), timestamp);
 // 'token_secret' is 16B of random data
 SecretKey key = KeyConversion.secretKeyFromBytes(token_secret);
 
+// Compute the digest using HMAC-SHA256
 byte[] token_digest = Mac.hmacSha256(key, data)
 ```
 
-In order to use the token authentication with the call, you need to set following HTTP header to the request:
+In order to use the token authentication with the RESTful API call, you need to set following HTTP header to the request:
 
 ```http
 X-PowerAuth-Token: PowerAuth token_id="${TOKEN_ID}"
@@ -93,13 +94,37 @@ X-PowerAuth-Token: PowerAuth token_id="${TOKEN_ID}"
     version="2.1"
 ```
 
-Meaning of the HTTP header properties is following:
+Transport representation of the HTTP header properties is following:
 
 - `token_id` - Identifier of the token, UUID level 4.
 - `token_digest` - Digest value computed using `token_secret`, `nonce` and `timestamp`, Base64 encoded.
 - `nonce` - Random cryptographic nonce, 16B long, Base64 encoded.
 - `timestamp` - Current timestamp, encoded as Unix timestamp, represented as string.
 - `version` - Protocol version.
+
+## Token Removal
+
+You can remove a token with given ID anytime by sending signed request to the PowerAuth Standard RESTful API endpoint `/pa/token/remove`:
+
+```json
+{
+    "requestObject": {
+        "tokenId": "d6561669-34d6-4fee-8913-89477687a5cb"
+    }
+}
+```
+
+You can use any signature type to authenticate the request.
+
+In case the signature validation is successful and the token is associated with the activation used for computing the signature, the token is removed on the server side. The response object only confirms the removal:
+
+```json
+{
+    "requestObject": {
+        "tokenId": "d6561669-34d6-4fee-8913-89477687a5cb"
+    }
+}
+```
 
 ## Security Considerations
 
