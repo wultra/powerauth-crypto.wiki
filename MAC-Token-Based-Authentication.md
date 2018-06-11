@@ -1,3 +1,8 @@
+---
+layout: page
+title: MAC Token Based Authentication
+---
+
 While standard PowerAuth signatures are suitable for requests where high degree of authenticity and integrity is required, for high volume common access requests, the strong sequentiality caused by use of a counter might be too restricting. Signed requests must be sent one by one, and a request need to wait for the previous one to complete.
 
 This is why PowerAuth also supports a simplified MAC Token Based Authentication. As the name suggests, the authentication is achieved by computing a MAC / digest of a pre-shared token.
