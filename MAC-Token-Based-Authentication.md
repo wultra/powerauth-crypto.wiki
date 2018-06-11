@@ -95,13 +95,11 @@ X-PowerAuth-Token: PowerAuth token_id="${TOKEN_ID}"
 
 Meaning of the HTTP header properties is following:
 
-- `token_id` - Identifier of the token.
+- `token_id` - Identifier of the token, UUID level 4.
 - `token_digest` - Digest value computed using `token_secret`, `nonce` and `timestamp`, Base64 encoded.
 - `nonce` - Random cryptographic nonce, 16B long, Base64 encoded.
 - `timestamp` - Current timestamp, encoded as Unix timestamp, represented as string.
 - `version` - Protocol version.
-
-Data is in following format.
 
 ## Security Considerations
 
