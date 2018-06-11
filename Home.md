@@ -14,6 +14,7 @@ A typical use-case for PowerAuth 2.0 protocol would be assuring the security of 
 - [Key Derivation](./Key-derivation)
 - [Checking Activation Status](./Activation-Status)
 - [Computing and Validating Signatures](./Computing-and-validating-signatures)
+- [MAC Token Based Authentication](./MAC-Token-Based-Authentication)
 - [End-To-End Encryption](./End-To-End-Encryption)
 - [Standard RESTful API](./Standard-restful-api)
 - [Implementation Details](./Implementation-notes)
