@@ -101,6 +101,7 @@ There are couple things you need to keep in ming while using MAC Token Based Aut
 
 - **Data Integrity** - Since the resulting digest do not include any data, it does not prevent data from modification.
 - **Replay Attack** - By default, there is no replay attack check when validating the tokens. You need to implement your own replay attack protection if needed, for example by storing already used values of `nonce` for given `token_id` and disallowing repeated values.
+- **Single Factor** - While the token has an information about the factors used while the token was created, which is handy while distinguishing different grades of information (for example, some more sensitive info may require token that was created using 2FA), the authentication as such uses only a single factor. It does not include PIN/password or biometric information at all.
 
 As a result, you must use MAC Token Based Authentication for read-only operations only. In other words, use the MAC Token Based Authentication to access resources, not to create or modify them. Use 1FA PowerAuth signature for active operations. This way, you avoid having repeated or inconsistent data.
 
