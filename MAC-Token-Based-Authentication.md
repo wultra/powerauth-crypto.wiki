@@ -23,7 +23,7 @@ PrivateKey ephPrivateKey = kp.getPrivate();
 PublicKey ephPublicKey = kp.getPublic();
 ```
 
-Client stores the ephemeral private key from the key pair for the purpose of future response decryption. Then it creates a request object consisting of a single property with a Base64 encoded ephemeral public key.
+The client stores the ephemeral private key from the key pair for the purpose of future response decryption. Then it creates a request object consisting of a single property with a Base64 encoded ephemeral public key.
 
 ```json
 {
@@ -46,7 +46,7 @@ Upon receiving and successfully validating a request authenticated using PowerAu
 }
 ```
 
-Client is able to decrypt response using the private key. The data payload contains following raw response format:
+The client is able to decrypt response using the private key it stored earlier. The decrypted response data payload contains following raw response format:
 
 ```json
 {
@@ -56,6 +56,8 @@ Client is able to decrypt response using the private key. The data payload conta
 ```
 
 The `token_id` value is in UUID level 4 format and it uniquely identifies the token in the system and is sent with every request that requires MAC token based authentication. The `token_secret` value is random 16B encoded as Base64, it is stored on the device and used as a secret key for computing the MAC.
+
+Client stores these keys in a suitable local storage (iOS Keychain, Android Shared Preferences).
 
 ## Using the Tokens
 
