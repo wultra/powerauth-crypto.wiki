@@ -142,5 +142,5 @@ As a result, you must use MAC Token Based Authentication for read-only operation
 Examples:
 
 - MAC Token Based Authentication: Accessing simple information about the account, such as account name, balance of the account and last three transactions, from Apple Watch.
-- PowerAuth 1FA Signature: Creating a small value payment from an iMessage extension.
+- PowerAuth 1FA Signature: Creating a quick small value payment from an iPhone app.
 
