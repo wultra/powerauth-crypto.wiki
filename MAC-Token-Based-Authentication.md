@@ -13,7 +13,7 @@ In order to create a new token, the client application must call a PowerAuth Sta
 
 This endpoint must be called with a standard PowerAuth signature. It can be any type of a signature - 1FA, 2FA or 3FA. The token then implicitly carries the information about the signature it was issued with.
 
-The endpoint uses the same request and response encryption principles as described in a dedicated chapter for [End-to-End Encryption](./End-To-End-Encryption). Since there are no data in the request, and authenticity and integrity of the request is accomplished using the PowerAuth signature, the request does not include MAC value.
+The endpoint uses the same request and response encryption principles as described in a dedicated chapter for [End-to-End Encryption](./End-To-End-Encryption). Since there are no additional data in the request except for the ephemeral public key, and authenticity and integrity of the request is accomplished using the PowerAuth signature, the request does not include MAC value.
 
 The client first generates an ephemeral key pair.
 
