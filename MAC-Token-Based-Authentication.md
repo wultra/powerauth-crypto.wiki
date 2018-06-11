@@ -11,11 +11,11 @@ This is why PowerAuth also supports a simplified MAC Token Based Authentication.
 
 In order to create a new token, the client application must call a PowerAuth Standard RESTful API endpoint `/pa/token/create`.
 
-This endpoint must be called with a standard PowerAuth signature. It can be any type of a signature - 1FA, 2FA or 3FA. The token then implicitly carries the information about the signature it was issued with.
+This endpoint must be called with a standard PowerAuth signature. It can be any type of a signature - 1FA, 2FA or 3FA. The token then implicitly carries the information about the signature it was issued with. Using the PowerAuth signature assures authenticity and integrity of the request data.
 
-The endpoint uses the same request and response encryption principles as described in a dedicated chapter for [End-to-End Encryption](./End-To-End-Encryption). Since there are no additional data in the request except for the ephemeral public key, and authenticity and integrity of the request is accomplished using the PowerAuth signature, the request does not include MAC value.
+The endpoint otherwise uses the same request and response encryption principles as described in a dedicated chapter for [End-to-End Encryption](./End-To-End-Encryption). The difference on the request side is that since there are no data to be encrypted and authenticity and integrity of the request is accomplished using the PowerAuth signature, the request does not need to contain encrypted data and a MAC value. It only contains the ephemeral public key.
 
-The client first generates an ephemeral key pair.
+To look at this topic from the cryptographic perspective, the client first generates an ephemeral key pair.
 
 ```java
 KeyPair kp = KeyGenerator.randomKeyPair();
@@ -23,7 +23,7 @@ PrivateKey ephPrivateKey = kp.getPrivate();
 PublicKey ephPublicKey = kp.getPublic();
 ```
 
-The client stores the ephemeral private key from the key pair for the purpose of future response decryption. Then it creates a request object consisting of a single property with a Base64 encoded ephemeral public key.
+The client stores the ephemeral private key from the key pair for the purpose of future response decryption (it uses `KEY_SERVER_MASTER_PUBLIC` to derive encryption keys). Then the client creates a request object consisting of a single property with a Base64 encoded ephemeral public key.
 
 ```json
 {
