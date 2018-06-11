@@ -35,7 +35,7 @@ The client stores the ephemeral private key from the key pair for the purpose of
 
 As mentioned, the consistency and authenticity of this public key (for example, to protect agains MITM) is achieved via standard PowerAuth data signature sent in the HTTP header.
 
-Upon receiving and successfully validating a request authenticated using PowerAuth signature, server generates a new token for given activation ID and stores information about used signature type and factors with the token. Then, it takes the token value and sends ECIES encrypted response to the client.
+Upon receiving and successfully validating a request authenticated using PowerAuth signature, server generates a new token for given activation ID and stores information about used signature type and factors with the token. Then, it takes the token value and sends ECIES encrypted response to the client, using `KEY_SERVER_MASTER_PRIVATE` key as the base encryption key used with ephemeral public key.
 
 ```json
 {
@@ -46,7 +46,7 @@ Upon receiving and successfully validating a request authenticated using PowerAu
 }
 ```
 
-The client is able to decrypt response using the private key it stored earlier. The decrypted response data payload contains following raw response format:
+The client is able to decrypt response using the private key it stored earlier and `KEY_SERVER_MASTER_PUBLIC`. The decrypted response data payload contains following raw response format:
 
 ```json
 {
