@@ -7,7 +7,7 @@ While standard PowerAuth signatures are suitable for requests where high degree 
 
 This is why PowerAuth also supports a simplified MAC Token Based Authentication. As the name suggests, the authentication is achieved by computing a MAC / digest of a pre-shared token.
 
-## Creating Token
+## Creating a Token
 
 In order to create a new token, the client application must call a PowerAuth Standard RESTful API endpoint `/pa/token/create`.
 
