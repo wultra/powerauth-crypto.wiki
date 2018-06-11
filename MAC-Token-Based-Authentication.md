@@ -7,6 +7,21 @@ While standard PowerAuth signatures are suitable for requests where high degree 
 
 This is why PowerAuth also supports a simplified MAC Token Based Authentication. As the name suggests, the authentication is achieved by computing a MAC / digest of a pre-shared token.
 
+## Security Considerations
+
+There are couple very important things you need to keep in mind while using MAC Token Based Authentication in your APIs:
+
+- **Data Integrity** - Since the resulting digest do not include any request data, it does not prevent data from being modified.
+- **Replay Attack** - By default, there is no replay attack protection when validating the tokens. You need to implement your own replay attack protection in case you need it, for example by storing already used values of `timestamp` and `nonce` for given `token_id` and disallowing repeated values in certain time window.
+- **Single Factor** - While the token has an information about the factors used while the token was created, which is handy while distinguishing different grades of information (for example, some more sensitive info may require token that was created using 2FA), the authentication as such uses only a single factor. It does not include PIN/password or biometric information at all.
+
+As a result, you must use MAC Token Based Authentication for read-only operations only. In other words, use the MAC Token Based Authentication to access resources, not to create or modify them. Use 1FA PowerAuth signature for active operations that create or modify resources. This way, you avoid having repeated or inconsistent data, while allowing access to information that needs to be frequently accessed.
+
+Examples:
+
+- MAC Token Based Authentication: Accessing simple information about the account, such as account name, balance of the account and last three transactions, from Apple Watch.
+- PowerAuth 1FA Signature: Creating a quick small value payment from an iPhone app.
+
 ## Creating a Token
 
 In order to create a new token, the client application must call a PowerAuth Standard RESTful API endpoint `/pa/token/create`.
@@ -128,19 +143,4 @@ In case the signature validation is successful and after validating that the tok
     }
 }
 ```
-
-## Security Considerations
-
-There are couple very important things you need to keep in mind while using MAC Token Based Authentication in your APIs:
-
-- **Data Integrity** - Since the resulting digest do not include any request data, it does not prevent data from being modified.
-- **Replay Attack** - By default, there is no replay attack protection when validating the tokens. You need to implement your own replay attack protection in case you need it, for example by storing already used values of `timestamp` and `nonce` for given `token_id` and disallowing repeated values in certain time window.
-- **Single Factor** - While the token has an information about the factors used while the token was created, which is handy while distinguishing different grades of information (for example, some more sensitive info may require token that was created using 2FA), the authentication as such uses only a single factor. It does not include PIN/password or biometric information at all.
-
-As a result, you must use MAC Token Based Authentication for read-only operations only. In other words, use the MAC Token Based Authentication to access resources, not to create or modify them. Use 1FA PowerAuth signature for active operations that create or modify resources. This way, you avoid having repeated or inconsistent data, while allowing access to information that needs to be frequently accessed.
-
-Examples:
-
-- MAC Token Based Authentication: Accessing simple information about the account, such as account name, balance of the account and last three transactions, from Apple Watch.
-- PowerAuth 1FA Signature: Creating a quick small value payment from an iPhone app.
 
