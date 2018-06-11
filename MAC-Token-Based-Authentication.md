@@ -13,7 +13,7 @@ In order to create a new token, the client application must call a PowerAuth Sta
 
 This endpoint must be called with a standard PowerAuth signature. It can be any type of a signature - 1FA, 2FA or 3FA. The token then implicitly carries the information about the signature it was issued with. Using the PowerAuth signature assures authenticity and integrity of the request data.
 
-The endpoint otherwise uses the same request and response encryption principles as described in a dedicated chapter for [End-to-End Encryption](./End-To-End-Encryption). The difference on the request side is that since there are no data to be encrypted and authenticity and integrity of the request is accomplished using the PowerAuth signature, the request does not need to contain encrypted data and a MAC value. It only contains the ephemeral public key.
+The endpoint then uses the same request and response encryption principles as described in a dedicated chapter for [End-to-End Encryption](./End-To-End-Encryption). The difference on the request side is that since there are no data to be encrypted and authenticity and integrity of the request is accomplished using the PowerAuth signature, the request does not need to contain encrypted data and a MAC value. It only contains the ephemeral public key.
 
 To look at this topic from the cryptographic perspective, the client first generates an ephemeral key pair.
 
@@ -23,7 +23,7 @@ PrivateKey ephPrivateKey = kp.getPrivate();
 PublicKey ephPublicKey = kp.getPublic();
 ```
 
-The client stores the ephemeral private key from the key pair for the purpose of future response decryption (it uses `KEY_SERVER_MASTER_PUBLIC` to derive encryption keys). Then the client creates a request object consisting of a single property with a Base64 encoded ephemeral public key.
+The client stores the ephemeral private key from the key pair for the purpose of future response decryption (it uses the ephemeral private key and `KEY_SERVER_MASTER_PUBLIC` to derive encryption keys). Then the client creates a request object consisting of a single property with a Base64 encoded ephemeral public key.
 
 ```json
 {
@@ -35,7 +35,7 @@ The client stores the ephemeral private key from the key pair for the purpose of
 
 As mentioned, the consistency and authenticity of this public key (for example, to protect agains MITM) is achieved via standard PowerAuth data signature sent in the HTTP header.
 
-Upon receiving and successfully validating a request authenticated using PowerAuth signature, server generates a new token for given activation ID and stores information about used signature type and factors with the token. Then, it takes the token value and sends ECIES encrypted response to the client, using `KEY_SERVER_MASTER_PRIVATE` key as the base encryption key used with ephemeral public key.
+Upon receiving and successfully validating a request authenticated using PowerAuth signature, server generates a new token for given activation ID. Information about used signature type and factors are stored with the token. Then, the server takes the token ID and secret and sends them in an ECIES encrypted response to the client (it uses the ephemeral public key and `KEY_SERVER_MASTER_PRIVATE` to derive encryption keys).
 
 ```json
 {
@@ -46,7 +46,9 @@ Upon receiving and successfully validating a request authenticated using PowerAu
 }
 ```
 
-The client is able to decrypt response using the private key it stored earlier and `KEY_SERVER_MASTER_PUBLIC`. The decrypted response data payload contains following raw response format:
+The client is able to decrypt response using the private key it stored earlier and `KEY_SERVER_MASTER_PUBLIC`.
+
+The decrypted response data payload contains following raw response format:
 
 ```json
 {
@@ -55,26 +57,27 @@ The client is able to decrypt response using the private key it stored earlier a
 }
 ```
 
-The `token_id` value is in UUID level 4 format and it uniquely identifies the token in the system and is sent with every request that requires MAC token based authentication. The `token_secret` value is random 16B encoded as Base64, it is stored on the device and used as a secret key for computing the MAC.
+The `token_id` value is in UUID level 4 format and it uniquely identifies the token in the system and is sent with every request that requires MAC token based authentication. The `token_secret` value is random 16B value encoded as Base64, it is stored on the device and used as a secret key for computing the MAC later.
 
-Client stores these keys in a suitable local storage (iOS Keychain, Android Shared Preferences).
+Client stores both `token_id` and `token_secret` in a suitable local storage (iOS Keychain, Android Shared Preferences).
 
 ## Using the Tokens
 
-When using MAC Token Based Authentication, the authentication is achieved by computing a `token_digest` digest value on a client side that can be later validated on the server side. The algorithms for calculation and verification of the digest are in principle the same.
+When using MAC Token Based Authentication, the authentication of the RESTful API calls is achieved by computing a `token_digest` digest value on a client side that can be later validated on the server side. The algorithms for calculation and verification of the digest are in principle the same.
 
 The `token_digest` value is computed using a following algorithm:
 
 ```java
-// 'timestamp' is a unix timestamp converted to string and
+// '$timestamp' is a unix timestamp converted to string and
 //             then to byte[] using UTF-8 encoding
 long unix_timestamp = getCurrentUnixTimestamp();
 byte[] timestamp = String.valueOf(unix_timestamp).getBytes("UTF-8");
 
-// 'nonce' value is 16B of random data
+// '$nonce' value is 16B of random data
 byte[] nonce = Generator.randomBytes(16);
 
-// 'nonce' is concatenated to 'timestamp' using '&' character
+// '$nonce' is concatenated to '$timestamp' using '&' character:
+//    $nonce + '&' + $timestamp
 byte[] data = ByteUtils.concat(ByteUtils.concat(nonce, '&'), timestamp);
 
 // 'token_secret' is 16B of random data
@@ -96,15 +99,15 @@ X-PowerAuth-Token: PowerAuth token_id="${TOKEN_ID}"
 
 Transport representation of the HTTP header properties is following:
 
-- `token_id` - Identifier of the token, UUID level 4.
+- `token_id` - Identifier of the token, as is - UUID level 4.
 - `token_digest` - Digest value computed using `token_secret`, `nonce` and `timestamp`, Base64 encoded.
 - `nonce` - Random cryptographic nonce, 16B long, Base64 encoded.
-- `timestamp` - Current timestamp, encoded as Unix timestamp, represented as string.
+- `timestamp` - Current timestamp in a Unix timestamp format, represented as string value.
 - `version` - Protocol version.
 
 ## Token Removal
 
-You can remove a token with given ID anytime by sending signed request to the PowerAuth Standard RESTful API endpoint `/pa/token/remove`:
+You can remove a token with given ID anytime by sending a signed request to the PowerAuth Standard RESTful API endpoint `/pa/token/remove`:
 
 ```json
 {
@@ -114,9 +117,9 @@ You can remove a token with given ID anytime by sending signed request to the Po
 }
 ```
 
-You can use any signature type to authenticate the request.
+You can use any signature type to authenticate the token removal request. All signature types are allowed because the tokens are mostly used for a simplified access. Allowing user to restrict the access again should be simple, as long as there is at least some authentication that would prevent removing token to the malicious party (causing DoS to the legitimate user).
 
-In case the signature validation is successful and the token is associated with the activation used for computing the signature, the token is removed on the server side. The response object only confirms the removal:
+In case the signature validation is successful and after validating that the token is associated with the activation used for computing the signature, the token is removed on the server side. The response object only confirms the removal:
 
 ```json
 {
@@ -128,16 +131,16 @@ In case the signature validation is successful and the token is associated with 
 
 ## Security Considerations
 
-There are couple things you need to keep in ming while using MAC Token Based Authentication:
+There are couple very important things you need to keep in mind while using MAC Token Based Authentication in your APIs:
 
-- **Data Integrity** - Since the resulting digest do not include any data, it does not prevent data from modification.
-- **Replay Attack** - By default, there is no replay attack check when validating the tokens. You need to implement your own replay attack protection if needed, for example by storing already used values of `nonce` for given `token_id` and disallowing repeated values.
+- **Data Integrity** - Since the resulting digest do not include any request data, it does not prevent data from being modified.
+- **Replay Attack** - By default, there is no replay attack protection when validating the tokens. You need to implement your own replay attack protection in case you need it, for example by storing already used values of `timestamp` and `nonce` for given `token_id` and disallowing repeated values in certain time window.
 - **Single Factor** - While the token has an information about the factors used while the token was created, which is handy while distinguishing different grades of information (for example, some more sensitive info may require token that was created using 2FA), the authentication as such uses only a single factor. It does not include PIN/password or biometric information at all.
 
-As a result, you must use MAC Token Based Authentication for read-only operations only. In other words, use the MAC Token Based Authentication to access resources, not to create or modify them. Use 1FA PowerAuth signature for active operations. This way, you avoid having repeated or inconsistent data.
+As a result, you must use MAC Token Based Authentication for read-only operations only. In other words, use the MAC Token Based Authentication to access resources, not to create or modify them. Use 1FA PowerAuth signature for active operations that create or modify resources. This way, you avoid having repeated or inconsistent data, while allowing access to information that needs to be frequently accessed.
 
 Examples:
 
-- MAC Token Based Authentication: Accessing simple information about the account, such as name and balance of the main account.
-- PowerAuth 1FA Signature: Creating a small value payment.
+- MAC Token Based Authentication: Accessing simple information about the account, such as account name, balance of the account and last three transactions, from Apple Watch.
+- PowerAuth 1FA Signature: Creating a small value payment from an iMessage extension.
 
