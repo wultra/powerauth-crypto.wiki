@@ -11,7 +11,7 @@ This is why PowerAuth also supports a simplified MAC Token Based Authentication.
 
 There are couple very important things you need to keep in mind while using MAC Token Based Authentication in your APIs:
 
-- **Data Integrity** - Since the resulting digest do not include any request data, it does not prevent data from being modified.
+- **Data Integrity** - Since the resulting digest does not include any request data, it does not prevent data from being modified.
 - **Replay Attack** - By default, there is no replay attack protection when validating the tokens. You need to implement your own replay attack protection in case you need it, for example by storing already used values of `timestamp` and `nonce` for given `token_id` and disallowing repeated values in certain time window.
 - **Single Factor** - While the token has an information about the factors used while the token was created, which is handy while distinguishing different grades of information (for example, some more sensitive info may require token that was created using 2FA), the authentication as such uses only a single factor. It does not include PIN/password or biometric information at all.
 
