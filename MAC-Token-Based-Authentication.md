@@ -61,12 +61,18 @@ Client stores these keys in a suitable local storage (iOS Keychain, Android Shar
 
 ## Using the Tokens
 
-The `token_digest` value is computed using following algorithm:
+When using MAC Token Based Authentication, the authentication is achieved by computing a `token_digest` digest value on a client side that can be later validated on the server side. The algorithm for calculation is in principle the same as for the validation.
+
+The `token_digest` value is computed using a following algorithm:
 
 ```java
-// 'nonce' value is 16B of random data
 // 'timestamp' is a unix timestamp converted to string and then to byte[] using UTF-8 encoding
 byte[] timestamp = String.valueOf(getCurrentUnixTimestamp()).getBytes("UTF-8");
+
+// 'nonce' value is 16B of random data
+byte[] nonce = Generator.randomBytes(16);
+
+// 'nonce' is concatenated to 'timestamp' using '&' character
 byte[] data = ByteUtils.concat(ByteUtils.concat(nonce, '&'), timestamp);
 
 // 'token_secret' is 16B of random data
