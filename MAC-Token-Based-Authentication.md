@@ -23,7 +23,7 @@ PrivateKey ephPrivateKey = kp.getPrivate();
 PublicKey ephPublicKey = kp.getPublic();
 ```
 
-Then it creates a request object consisting of a single property with a Base64 encoded ephemeral public key.
+Client stores the ephemeral private key from the key pair for the purpose of future response decryption. Then it creates a request object consisting of a single property with a Base64 encoded ephemeral public key.
 
 ```json
 {
@@ -33,7 +33,7 @@ Then it creates a request object consisting of a single property with a Base64 e
 }
 ```
 
-As mentioned, the consistency and authenticity of this public key (for example, to protect agains MITM) is achieved via standard PowerAuth data signature sent in the HTTP header. Client stores the ephemeral private key from the key pair for the purpose of future response decryption.
+As mentioned, the consistency and authenticity of this public key (for example, to protect agains MITM) is achieved via standard PowerAuth data signature sent in the HTTP header.
 
 Upon receiving and successfully validating a request authenticated using PowerAuth signature, server generates a new token for given activation ID and stores information about used signature type and factors with the token. Then, it takes the token value and sends ECIES encrypted response to the client.
 
