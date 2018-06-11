@@ -82,6 +82,8 @@ Client implementation creates an encryptor object that allows encrypting the req
 
 Server implementation creates a decryptor object that allows decrypting the original request data and encrypting the response. When server receives an encrypted request, essentially as an `ECIESPayload` instance again, it uses a private key (for example, `MASTER_SERVER_PRIVATE_KEY`) to decrypt the original bytes and uses the encryption context to encrypt a response to the client.
 
+Since the client and server use the same encryption context, the ephemeral public key needs to be only sent with the request from the client. Response may only contain encrypted data and MAC value.
+
 Each encryption context can only be used once, for a single request-response cycle.
 
 ### Structure of ECIESPayload
