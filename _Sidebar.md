@@ -6,6 +6,7 @@
 - [Key Derivation](./Key-Derivation)
 - [Checking Status](./Activation-Status)
 - [Signatures](./Computing-and-Validating-Signatures)
+- [MAC Token Based Authentication](./MAC-Token-Based-Authentication)
 - [End-To-End Encryption](./End-To-End-Encryption)
 - [Standard REST API](./Standard-RESTful-API)
 - [Implementation Details](./Implementation-Notes)
