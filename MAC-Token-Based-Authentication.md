@@ -66,8 +66,10 @@ When using MAC Token Based Authentication, the authentication is achieved by com
 The `token_digest` value is computed using a following algorithm:
 
 ```java
-// 'timestamp' is a unix timestamp converted to string and then to byte[] using UTF-8 encoding
-byte[] timestamp = String.valueOf(getCurrentUnixTimestamp()).getBytes("UTF-8");
+// 'timestamp' is a unix timestamp converted to string and
+//             then to byte[] using UTF-8 encoding
+long unix_timestamp = getCurrentUnixTimestamp();
+byte[] timestamp = String.valueOf(unix_timestamp).getBytes("UTF-8");
 
 // 'nonce' value is 16B of random data
 byte[] nonce = Generator.randomBytes(16);
