@@ -83,8 +83,9 @@ When using MAC Token Based Authentication, the authentication of the RESTful API
 The `token_digest` value is computed using a following algorithm:
 
 ```java
-// '$timestamp' is a unix timestamp converted to string and
-//             then to byte[] using UTF-8 encoding
+// '$timestamp' is a unix timestamp in milliseconds (to achieve required time
+//             precision) converted to string and then to byte[] using UTF-8
+//             encoding
 long unix_timestamp = getCurrentUnixTimestamp();
 byte[] timestamp = String.valueOf(unix_timestamp).getBytes("UTF-8");
 
@@ -117,7 +118,7 @@ Transport representation of the HTTP header properties is following:
 - `token_id` - Identifier of the token, as is - UUID level 4.
 - `token_digest` - Digest value computed using `token_secret`, `nonce` and `timestamp`, Base64 encoded.
 - `nonce` - Random cryptographic nonce, 16B long, Base64 encoded.
-- `timestamp` - Current timestamp in a Unix timestamp format, represented as string value.
+- `timestamp` - Current timestamp in a Unix timestamp format (in milliseconds, to achieve required time precision), represented as string value.
 - `version` - Protocol version.
 
 ## Token Removal
