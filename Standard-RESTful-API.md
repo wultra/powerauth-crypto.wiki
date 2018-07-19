@@ -396,9 +396,9 @@ You can provide any "reason" for vault unlocking. Our SDKs use following states 
 
 ## Validate signature
 
-Validate a PowerAuth signature using X-PowerAuth-Authorization HTTP header.
+Validate a PowerAuth signature using `X-PowerAuth-Authorization` HTTP header.
 
-The HTTP request can use the GET, POST, PUT or DELETE method. 
+The HTTP request can use the `GET`, `POST`, `PUT` or `DELETE` method. 
 
 Following signature types are supported:
 - `possession_knowledge`
