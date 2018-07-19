@@ -427,7 +427,7 @@ The request body should contain data used for computing the signature.
 
 ```json
 { 
-  ... signed request data
+  "... signed request data"
 }
 ```
 
