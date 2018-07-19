@@ -17,6 +17,7 @@ Following endpoints are published in PowerAuth 2.0 Standard RESTful API:
 - [`/pa/token/create`](#create-token) - Create a token (requires authentication).
 - [`/pa/token/remove`](#remove-token) - Remove a token (requires authentication).
 - [`/pa/vault/unlock`](#vault-unlock) - Get a key to unlock secure vault (requires authentication).
+- [`/pa/signature/validate`](#validate-signature) - Validate a signature (requires authentication).
 
 ## Error handling
 
@@ -389,6 +390,71 @@ You can provide any "reason" for vault unlocking. Our SDKs use following states 
         "responseObject": {
             "activationId": "c564e700-7e86-4a87-b6c8-a5a0cc89683f",
             "encryptedVaultEncryptionKey": "QNESF9QVUJMSUNfS0VZX3JhbmRvbQ=="
+        }
+    }
+```
+
+## Validate signature
+
+Validate a PowerAuth signature using X-PowerAuth-Authorization HTTP header.
+
+The HTTP request can use the GET, POST, PUT or DELETE method. 
+
+Following signature types are supported:
+- `possession_knowledge`
+- `possession_biometry`
+- `possession_knowledge_biometry`
+
+The request body should contain data used for computing the signature.
+
+<table>
+    <tr>
+        <td>Method</td>
+        <td><code>GET/POST/PUT/DELETE</code></td>
+    </tr>
+    <tr>
+        <td>Resource URI</td>
+        <td><code>/pa/signature/validate</code></td>
+    </tr>
+</table>
+
+### Request
+
+- Headers:
+    - `Content-Type: application/json`
+    - `X-PowerAuth-Authorization: PowerAuth ...`
+- Body:
+
+```json
+{ 
+  ... signed request data
+}
+```
+
+### Response (validation succeeded)
+
+- Status Code: `200`
+- Headers:
+    - `Content-Type: application/json`
+
+```json
+    {
+        "status": "OK"
+    }
+```
+
+### Response (validation failed)
+
+- Status Code: `401`
+- Headers:
+    - `Content-Type: application/json`
+
+```json
+    {
+        "status": "ERROR",
+        "responseObject": {
+            "code": "POWERAUTH_AUTH_FAIL",
+            "message": "Signature validation failed"
         }
     }
 ```
