@@ -52,7 +52,7 @@ These functions are used in the pseudo-codes:
 - Random data generators.
   - `byte[] randomBytes = Generator.randomBytes(int N)` - Generate N random bytes using a secure random generator.
   - `String randomBase32 Generator.randomBase32String(int N)` - Generate string in Base32 encoding with N characters using a secure random generator.
-  - `String uuid = Generator.randomUUUD()` - Generate a new UUID level 4 and return it in string representation.
+  - `String uuid = Generator.randomUUID()` - Generate a new UUID level 4 and return it in string representation.
 
 - Hashing and MAC functions.
   - `byte[] signature = Mac.hmacSha256(SharedKey key, byte[] message)` - Compute HMAC-SHA256 signature for given message using provided symmetric key.
