@@ -1,7 +1,8 @@
----
-layout: page
-title: Computing and Validating Signatures
----
+***
+**PowerAuth Cryptography documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-crypto/Computing-and-Validating-Signatures**
+
+**Please use the new developer portal to access documentation.**
+***
 
 While PowerAuth 2.0 can be used for signing any type of data, the main objective of the protocol is to allow signing of HTTP requests sent to the server in order to prove consistency, authenticity and integrity (CIA) of the data that were sent in the request.
 

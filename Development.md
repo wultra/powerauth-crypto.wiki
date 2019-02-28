@@ -1,7 +1,8 @@
----
-layout: page
-title: Development
----
+***
+**PowerAuth Cryptography documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-crypto/Development**
+
+**Please use the new developer portal to access documentation.**
+***
 
 PowerAuth projects can be easily build using Maven with JDK 7 or 8.
 

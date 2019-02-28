@@ -1,7 +1,8 @@
----
-layout: page
-title: PowerAuth 2017.11
----
+***
+**PowerAuth Cryptography documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-crypto/PowerAuth-2017.11**
+
+**Please use the new developer portal to access documentation.**
+***
 
 ### Back-End Applications
 

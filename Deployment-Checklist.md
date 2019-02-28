@@ -1,7 +1,8 @@
----
-layout: page
-title: Deployment Checklist
----
+***
+**PowerAuth Cryptography documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-crypto/Deployment-Checklist**
+
+**Please use the new developer portal to access documentation.**
+***
 
 Typical PowerAuth 2.0 deployment for mobile banking application follows this sequence of steps:
 

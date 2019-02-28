@@ -1,7 +1,8 @@
----
-layout: page
-title: MAC Token Based Authentication
----
+***
+**PowerAuth Cryptography documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-crypto/MAC-Token-Based-Authentication**
+
+**Please use the new developer portal to access documentation.**
+***
 
 While standard PowerAuth signatures are suitable for requests where high degree of authenticity and integrity is required, for high volume common access requests, the strong sequentiality caused by use of a counter might be too restricting. Signed requests must be sent one by one, and a request needs to wait for the previous one to complete. This causes both data processing to be slow and the programming task related to request synchronization to be unnecessarily difficult.
 

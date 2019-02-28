@@ -1,7 +1,8 @@
----
-layout: page
-title: PowerAuth Software Releases
----
+***
+**PowerAuth Cryptography documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-crypto/Releases**
+
+**Please use the new developer portal to access documentation.**
+***
 
 In order to consolidate the information about the current versions, we have introduced new "Product versions" and prepared a table where product versions are mapped to library and application technical versions.
 

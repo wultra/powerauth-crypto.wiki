@@ -1,7 +1,8 @@
----
-layout: page
-title: Maven Modules
----
+***
+**PowerAuth Cryptography documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-crypto/Maven-Modules**
+
+**Please use the new developer portal to access documentation.**
+***
 
 PowerAuth 2.0 source code includes following Maven modules under a single parent project:
 

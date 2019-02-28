@@ -1,7 +1,8 @@
----
-layout: page
-title: Activation Status
----
+***
+**PowerAuth Cryptography documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-crypto/Activation-Status**
+
+**Please use the new developer portal to access documentation.**
+***
 
 PowerAuth 2.0 Client may need to check for an activation status, so that it can determine if it should display UI for non-activated state (registration form), blocked state (how to unblock tutorial) or active state (login screen). To facilitate this use-case, PowerAuth 2.0 Standard RESTful API publishes a [/pa/activation/status](./Standard-RESTful-API.html#activation-status) endpoint.
 

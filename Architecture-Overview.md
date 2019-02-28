@@ -1,7 +1,8 @@
----
-layout: page
-title: Architecture Overview
----
+***
+**PowerAuth Cryptography documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-crypto/Architecture-Overview**
+
+**Please use the new developer portal to access documentation.**
+***
 
 PowerAuth 2.0 architecture is designed so that the deployment can be very simple, but at the same time allows complex deployment alongside of other authentication methods (as a part of the central authentication / authorization component).
 

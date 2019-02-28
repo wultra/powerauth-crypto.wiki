@@ -1,7 +1,8 @@
----
-layout: page
-title: Reporting Issues
----
+***
+**PowerAuth Cryptography documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-crypto/Reporting-Issues**
+
+**Please use the new developer portal to access documentation.**
+***
 
 In the ideal world, people read what you write. Try to help them understand your message by making your issue reports readable and to the point.
 

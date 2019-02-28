@@ -1,7 +1,8 @@
----
-layout: page
-title: List of Used Keys
----
+***
+**PowerAuth Cryptography documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-crypto/List-of-Used-Keys**
+
+**Please use the new developer portal to access documentation.**
+***
 
 Following keys are used in the PowerAuth 2.0 cryptography scheme.
 

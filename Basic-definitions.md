@@ -1,7 +1,8 @@
----
-layout: page
-title: Basic Definitions
----
+***
+**PowerAuth Cryptography documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-crypto/Basic-Definitions**
+
+**Please use the new developer portal to access documentation.**
+***
 
 The goal of this chapter is to define used functions related to cryptography and data manipulation. The definitions crafted in this chapter are then used in pseudo-codes in documentation. You can learn more about actual implementation of following functions in the "Implementation Notes" section.
 

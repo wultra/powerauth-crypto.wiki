@@ -1,7 +1,8 @@
----
-layout: page
-title: PowerAuth Standard RESTful API
----
+***
+**PowerAuth Cryptography documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-crypto/Standard-RESTful-API**
+
+**Please use the new developer portal to access documentation.**
+***
 
 In order to assure a standard behavior of various PowerAuth 2.0 implementations, fixed endpoint and request/response structure between PowerAuth 2.0 Client and Intermediate Server Application is specified for the key exchange algorithm.
 

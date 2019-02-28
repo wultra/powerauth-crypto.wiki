@@ -1,7 +1,8 @@
----
-layout: page
-title: Implementation Notes
----
+***
+**PowerAuth Cryptography documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-crypto/Implementation-Notes**
+
+**Please use the new developer portal to access documentation.**
+***
 
 Following implementation notes use simplified Java code with definitions from the "Definitions" section or a simple pseudo-code to get the point across quicker.
 
