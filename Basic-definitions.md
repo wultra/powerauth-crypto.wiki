@@ -1,5 +1,5 @@
 ***
-**PowerAuth Cryptography documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-crypto/Basic-Definitions**
+**PowerAuth Cryptography documentation has been moved to: https://developers.wultra.com/docs/current/powerauth-crypto/Basic-Definitions**
 
 **Please use the new developer portal to access documentation.**
 ***
