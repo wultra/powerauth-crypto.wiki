@@ -1,5 +1,5 @@
 ***
-**PowerAuth Cryptography documentation has been moved to: https://developers.wultra.com/docs/current/powerauth-crypto/Standard-RESTful-API**
+**PowerAuth Cryptography documentation has been moved to: https://developers.wultra.com/docs/develop/powerauth-crypto/Standard-RESTful-API**
 
 **Please use the new developer portal to access documentation.**
 ***

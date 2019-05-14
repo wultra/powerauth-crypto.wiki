@@ -1,5 +1,5 @@
 ***
-**PowerAuth Cryptography documentation has been moved to: https://developers.wultra.com/docs/current/powerauth-crypto/Computing-and-Validating-Signatures**
+**PowerAuth Cryptography documentation has been moved to: https://developers.wultra.com/docs/develop/powerauth-crypto/Computing-and-Validating-Signatures**
 
 **Please use the new developer portal to access documentation.**
 ***

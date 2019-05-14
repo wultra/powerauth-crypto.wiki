@@ -1,5 +1,5 @@
 ***
-**PowerAuth Cryptography documentation has been moved to: https://developers.wultra.com/docs/current/powerauth-crypto/PowerAuth-2018.06**
+**PowerAuth Cryptography documentation has been moved to: https://developers.wultra.com/docs/develop/powerauth-crypto/PowerAuth-2018.06**
 
 **Please use the new developer portal to access documentation.**
 ***
